@@ -550,3 +550,5 @@ pre code { background: none; padding: 0; font-size: inherit; }
 .journey .steps li { display: block; padding: 0 0 0.55rem 0.2rem; border: 0; font-size: 0.9375rem; }
 .journey .steps li:last-child { padding-bottom: 0; border: 0; }
 .journey .steps strong { font-weight: 600; }
+.journey .steps strong { display: block; }
+.journey .step-when { display: block; color: var(--muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; margin-bottom: 0.15rem; }
