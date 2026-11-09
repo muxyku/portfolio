@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community Knowledge Bank · Max Liu</title>
+  <meta name="description" content="A 6 hour hackathon app that turns open learning material into a swipeable feed of cards and quizzes, where every card quotes its source word for word. What I built and how it works.">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Community Knowledge Bank">
+  <meta property="og:description" content="Notes and PDFs turned into a swipeable feed of cards that quote their source.">
+  <meta property="og:image" content="https://muxyku.github.io/portfolio/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../theme.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header wrap">
+    <p class="name"><a href="../../">max liu</a></p>
+    <div class="header-end">
+      <nav aria-label="Elsewhere">
+        <ul>
+          <li><a href="https://github.com/muxyku" rel="me">github</a></li>
+          <li><a href="https://www.linkedin.com/in/max-liu-a9bbb5215/" rel="me">linkedin</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a8.5 8.5 0 1 0 11 11z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <div class="wrap">
+        <p class="crumb"><a href="../../">← all projects</a></p>
+        <header class="page-head">
+          <h1>community knowledge bank</h1>
+          <p class="lede">turns open learning material into a swipeable feed of short cards and quizzes, free for anyone. you paste in notes or drop a pdf, and it makes cards out of it.</p>
+          <dl class="facts">
+            <dt>when</dt><dd>oct 2026, in a 6 hour hackathon</dd>
+            <dt>who</dt><dd>team of 3. i had the upload, discovery, trust and stats side</dd>
+            <dt>built with</dt><dd>next.js, react, typescript, tailwind, supabase, gemini</dd>
+          </dl>
+        </header>
+      </div>
+
+      <figure class="figure">
+        <div class="frame frame--kb">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="../../img/kb-feed-780.webp">
+            <img src="../../img/kb-clip.webp" width="480" height="1038" alt="On a phone: picking topics, then swiping up through the feed of cards, each with its source quote under it." decoding="async">
+          </picture>
+          <img src="../../img/kb-upload-780.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Step 1 of 2 of the upload flow: a large text box to paste notes into, or a drop zone for a md, txt or pdf file.">
+        </div>
+        <figcaption>left: picking topics, swiping through the feed, then tapping source to see the quote in the original text. right: the first step of uploading.</figcaption>
+      </figure>
+
+      <div class="wrap prose">
+        <h2>the idea</h2>
+        <p>courses on sites like coursera cost a few hundred dollars a year, but a lot of the material people learn from is already open. we wanted to turn that open material into something as easy to get through as a social feed, for free.</p>
+        <p>the catch with making cards from text is that they can be wrong. so the main rule was: every card quotes the exact bit of the source it came from, and that quote gets checked against the source word for word. if its not in there, the card gets dropped. you can always tap "source" and see the passage it came from.</p>
+
+        <h2>how it works</h2>
+        <ol>
+          <li><strong>upload.</strong> paste text, or pick a .md, .txt or .pdf. add tags and a licence.</li>
+          <li><strong>split.</strong> the text is split into chunks, breaking at headings where it can.</li>
+          <li><strong>generate.</strong> gemini writes short cards and quiz questions for each chunk, each card with a quote. if the faster model is overloaded it falls back to another one.</li>
+          <li><strong>verify.</strong> every quote is searched for in the source. cards whose quote cant be found get one retry, then theyre dropped. a quiz on a topic with no surviving card is dropped too, since thered be nothing to test.</li>
+          <li><strong>stream.</strong> cards stream to the screen as theyre made, so you watch the bank fill up instead of staring at a spinner.</li>
+          <li><strong>review.</strong> new uploads wait as pending until someone on the review team approves them.</li>
+        </ol>
+        <p>checking a quote "word for word" is harder than it sounds with pdfs. the text gets normalised first: curly quotes become straight ones, runs of whitespace collapse, soft hyphens go, and words split across lines like <code>photo-</code><code>synthesis</code> get joined back up. it also keeps a map back to the original positions, so the source link lands on the right passage.</p>
+
+        <h2>what i built</h2>
+        <p>we split the work into lanes so we wouldnt step on each other, and i had lane c. these are the parts that were mine.</p>
+
+        <h3>upload</h3>
+        <ul>
+          <li>a two step upload flow that takes over the full screen on a phone, with a progress bar across the top.</li>
+          <li>reading pdfs right in the browser, so the word count and length limit apply to pdfs before anything is sent.</li>
+          <li>a chip style tag input.</li>
+          <li>guessing the subject from your tags and title instead of making you pick from a dropdown. its a keyword list per subject (science, technology, business and so on), so tagging something "photosynthesis" files it under science.</li>
+          <li>the live view while a bank generates, reading the stream of cards as they come in.</li>
+        </ul>
+
+        <h3>discovery</h3>
+        <ul>
+          <li>the topic picker you see on your first visit, and the filter bar for topics, level and tags.</li>
+          <li>the feed tabs: fun facts and video, a "learn more" button, and a stepped quiz.</li>
+          <li>random order using a seeded shuffle, so the feed is mixed up but doesnt jump around every time the page re-renders.</li>
+        </ul>
+
+        <h3>trust</h3>
+        <ul>
+          <li>reporting cards. three reports from different devices takes a card out of the feed. the database only allows one report per device per card, and the count is recounted rather than added to, so two people reporting at once cant lose a report.</li>
+          <li>rating a whole bank thumbs up or down, shown as an accuracy percentage.</li>
+        </ul>
+
+        <h3>stats</h3>
+        <ul>
+          <li>the stats page, which compares the cost of learning here with paying for a course, and shows generation numbers. when theres no real data yet it shows a dash instead of a zero, so it never shows a number nobody measured.</li>
+        </ul>
+
+        <h3>making it feel like an app</h3>
+        <ul>
+          <li>a lighter, thumb friendly pass over the whole mobile layout: bottom tab bar, swipe up sheets, toasts, and tap feedback.</li>
+          <li>the colour theme.</li>
+        </ul>
+
+        <h3>the no llm generator</h3>
+        <p>so teammates could test without an api key, theres a mock generator. the first version just took the first few "sentences" of each chunk, so credit lines and links became cards, and pdfs broke mid sentence.</p>
+        <p>i rewrote it to actually find facts:</p>
+        <ul>
+          <li>skip metadata, markdown and link only lines.</li>
+          <li>join pdf lines back into paragraphs, since pdf text breaks at every printed line.</li>
+          <li>spot plain text headings (a short line with no full stop that starts with a capital, after a finished sentence) and use them as topics.</li>
+          <li>split sentences without breaking on things like "e.g." or decimals.</li>
+          <li>pick the most fact like sentences, ones with definitions, numbers or causes, and give them short headlines.</li>
+        </ul>
+        <p>the card text is copied word for word, so every quote still passes the same check as the real generator.</p>
+
+        <aside class="known" aria-labelledby="known-title">
+          <h2 id="known-title">stuff i know about</h2>
+          <ul>
+            <li>we planned a table of real generation cost and time per bank but ran out of hours, so it never got measured numbers.</li>
+            <li>the no llm generator picks sentences, it doesnt understand them. the cards are true but some are boring.</li>
+            <li>the demo mode keeps everything in memory, so it resets on restart and cant back a public site. the real version needs the supabase database set up.</li>
+          </ul>
+        </aside>
+
+        <p class="next">previous: <a href="../endless-fireplace/">endless fireplace</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>no frameworks, no tracking. just html, css and a few lines of js for the dark mode button.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,320 @@
+/* colour lives in the screenshots. the page itself stays grey so the projects do the talking. */
+:root {
+  --surface: #f6f6f4;
+  --ink: #1a1a19;
+  --muted: #5b5b57;
+  --rule: #dcdcd7;
+  --panel: #ebebe7;
+  --code: #ebebe7;
+
+  --measure: 40rem;
+  --wide: 56rem;
+  --gutter: 1rem;
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
+}
+
+/* dark: follows the system unless the toggle has picked one */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #131312;
+    --ink: #ebeae6;
+    --muted: #a3a29d;
+    --rule: #2e2e2c;
+    --panel: #1e1e1c;
+    --code: #1e1e1c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --surface: #131312;
+  --ink: #ebeae6;
+  --muted: #a3a29d;
+  --rule: #2e2e2c;
+  --panel: #1e1e1c;
+  --code: #1e1e1c;
+  color-scheme: dark;
+}
+
+@media (min-width: 40rem) {
+  :root { --gutter: 1.5rem; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+.wrap {
+  max-width: calc(var(--measure) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* links */
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: 6px;
+  z-index: 1;
+}
+.skip:focus { top: 0.75rem; }
+
+/* header */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.9rem;
+}
+.site-header .name { margin: 0; font-weight: 600; }
+.site-header .name a { text-decoration: none; display: inline-block; padding-block: 0.6rem; }
+.header-end { display: flex; align-items: center; gap: 0.75rem; }
+.site-header ul {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-header ul a { display: inline-block; padding-block: 0.6rem; }
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.6rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.theme-toggle:hover { background: var(--panel); }
+.theme-toggle svg { width: 1.25rem; height: 1.25rem; }
+/* show the moon in light mode (turns dark on), the sun in dark mode */
+.theme-toggle .sun { display: none; }
+.theme-toggle[aria-pressed="true"] .sun { display: block; }
+.theme-toggle[aria-pressed="true"] .moon { display: none; }
+
+/* intro */
+.intro { padding-block: 3rem 3.5rem; }
+h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.25rem, 1.6rem + 3vw, 3.25rem);
+  line-height: 1.1;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.intro p { margin: 0 0 0.9rem; max-width: 34rem; }
+.intro p:first-of-type { font-size: 1.25rem; }
+
+.section-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+/* project list */
+.entries {
+  margin: 0 0 3.5rem;
+  padding: 0;
+  list-style: none;
+}
+.entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1rem;
+  align-items: start;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+.entry:last-child { border-bottom: 1px solid var(--rule); }
+@media (min-width: 40rem) {
+  .entry { grid-template-columns: 13rem 1fr; gap: 1.5rem; }
+}
+.thumb {
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb--fireplace { background: #050506; }
+.thumb--kb { background: #f1eadb; }
+
+.entry h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+/* the whole row is the link; the title carries it for screen readers */
+.entry h3 a { text-decoration: none; }
+.entry h3 a::after { content: ""; position: absolute; inset: 0; }
+.entry:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; }
+.entry h3 a:focus-visible { outline: none; }
+.entry:has(a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+.entry p { margin: 0 0 0.4rem; }
+.entry .summary { font-size: 1rem; line-height: 1.5; }
+.meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* about + footer */
+.about { padding-bottom: 3rem; }
+.about p { margin: 0 0 1rem; }
+
+.site-footer {
+  padding-block: 2rem 3rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.site-footer p { margin: 0; }
+
+/* project pages */
+.crumb { margin: 1.5rem 0 2rem; font-size: 0.9375rem; }
+.crumb a { display: inline-block; padding-block: 0.4rem; }
+
+.page-head h1 { margin-bottom: 0.75rem; font-size: clamp(2rem, 1.5rem + 2.5vw, 2.75rem); }
+.page-head .lede { font-size: 1.25rem; line-height: 1.5; margin: 0 0 1rem; }
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1.25rem;
+  margin: 1.5rem 0 0;
+  font-size: 0.9375rem;
+}
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+
+.figure {
+  margin: 2.5rem auto;
+  max-width: calc(var(--wide) + var(--gutter) * 2);
+  padding-inline: var(--gutter);
+}
+.figure img, .figure .frame { border-radius: 14px; width: 100%; }
+.figure figcaption {
+  max-width: var(--measure);
+  margin: 0.75rem auto 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.figure--dark img, .figure--dark .frame { background: #050506; }
+/* the clip is 640 wide, so dont blow it up past what it can hold */
+.figure--dark { max-width: calc(44rem + var(--gutter) * 2); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.frame--kb {
+  background: #f1eadb;
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.75rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 5vw, 3rem) clamp(0.75rem, 4vw, 3rem);
+}
+.frame--kb img {
+  width: min(40vw, 16rem);
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px rgb(60 50 30 / 0.12), 0 12px 32px -12px rgb(60 50 30 / 0.35);
+}
+
+.prose h2 {
+  margin: 3rem 0 0.75rem;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.prose h3 { margin: 2rem 0 0.5rem; font-size: 1.0625rem; font-weight: 600; }
+.prose p { margin: 0 0 1rem; }
+.prose ul, .prose ol { margin: 0 0 1rem; padding-left: 1.2rem; }
+.prose li { margin-bottom: 0.5rem; padding-left: 0.2rem; }
+.prose li::marker { color: var(--muted); }
+code {
+  font-family: var(--mono);
+  font-size: 0.875em;
+  background: var(--code);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+pre {
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.1rem;
+  background: var(--code);
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+pre code { background: none; padding: 0; font-size: inherit; }
+
+/* the honest bit */
+.known {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.1rem 1.25rem 0.4rem;
+  background: var(--panel);
+  border-radius: 12px;
+}
+.known h2 { margin-top: 0; font-size: 1.0625rem; }
+.known ul { font-size: 1rem; }
+
+.next {
+  margin: 3rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9375rem;
+}
+.next a { display: inline-block; padding-block: 0.4rem; }
+
+@media (prefers-contrast: more) {
+  :root { --muted: var(--ink); --rule: var(--ink); }
+  a { text-decoration-color: currentColor; }
+}
+
+@media print {
+  .skip, .site-header nav, .theme-toggle { display: none; }
+}

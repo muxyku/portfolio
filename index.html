@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Max Liu</title>
+  <meta name="description" content="Max Liu, second year computing science student at SIT in Singapore. Things ive built, how they work, and whats still wrong with them.">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Max Liu">
+  <meta property="og:description" content="Things ive built, how they work, and whats still wrong with them.">
+  <meta property="og:image" content="https://muxyku.github.io/portfolio/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header wrap">
+    <p class="name"><a href="./" aria-current="page">max liu</a></p>
+    <div class="header-end">
+      <nav aria-label="Elsewhere">
+        <ul>
+          <li><a href="https://github.com/muxyku" rel="me">github</a></li>
+          <li><a href="https://www.linkedin.com/in/max-liu-a9bbb5215/" rel="me">linkedin</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a8.5 8.5 0 1 0 11 11z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="intro wrap" aria-labelledby="intro-title">
+      <h1 id="intro-title">hi, im max.</h1>
+      <p>im in my second year of computing science at SIT in singapore, on the joint degree with the university of glasgow. i mostly build things that run in a browser.</p>
+      <p>each project has its own page on how i built it and the stuff thats still wrong with it.</p>
+    </section>
+
+    <section class="wrap" aria-labelledby="work-title">
+      <h2 id="work-title" class="section-title">projects</h2>
+      <ul class="entries">
+        <li class="entry">
+          <picture class="thumb thumb--fireplace">
+            <source media="(prefers-reduced-motion: reduce)" srcset="img/fireplace-thumb-still.webp">
+            <img src="img/fireplace-thumb.webp" width="640" height="400" alt="" decoding="async">
+          </picture>
+          <div>
+            <h3><a href="projects/endless-fireplace/">endless fireplace</a></h3>
+            <p class="summary">a fireplace that never goes out, drawn like an old ps2 game. hand written webgl2, no image files, and an hour of real recorded sound that never repeats.</p>
+            <p class="meta">solo · nov 2026 · typescript, webgl2</p>
+          </div>
+        </li>
+        <li class="entry">
+          <picture class="thumb thumb--kb">
+            <source media="(prefers-reduced-motion: reduce)" srcset="img/kb-thumb-still.webp">
+            <img src="img/kb-thumb.webp" width="640" height="400" alt="" loading="lazy" decoding="async">
+          </picture>
+          <div>
+            <h3><a href="projects/knowledge-bank/">community knowledge bank</a></h3>
+            <p class="summary">turns notes and pdfs into a swipeable feed of cards and quizzes. every card quotes its source word for word, or it gets dropped.</p>
+            <p class="meta">6 hour hackathon · team of 3 · oct 2026 · next.js</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="about wrap" aria-labelledby="about-title">
+      <h2 id="about-title" class="section-title">about</h2>
+      <p>second year, BSc (Hons) computing science, SIT and the university of glasgow. based in singapore.</p>
+      <p>the easiest way to reach me is <a href="https://www.linkedin.com/in/max-liu-a9bbb5215/">a message on linkedin</a>. my code is on <a href="https://github.com/muxyku">github</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>no frameworks, no tracking. just html, css and a few lines of js for the dark mode button.</p>
+  </footer>
+</body>
+</html>

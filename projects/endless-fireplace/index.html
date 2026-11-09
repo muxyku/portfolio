@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Endless Fireplace · Max Liu</title>
+  <meta name="description" content="How I built a fireplace website that never goes out: hand written WebGL2 made to look like a PS2 game, textures painted in code, and an hour of real recordings that never repeats.">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Endless Fireplace">
+  <meta property="og:description" content="A fireplace that never goes out, drawn like an old PS2 game.">
+  <meta property="og:image" content="https://muxyku.github.io/portfolio/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../theme.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header wrap">
+    <p class="name"><a href="../../">max liu</a></p>
+    <div class="header-end">
+      <nav aria-label="Elsewhere">
+        <ul>
+          <li><a href="https://github.com/muxyku" rel="me">github</a></li>
+          <li><a href="https://www.linkedin.com/in/max-liu-a9bbb5215/" rel="me">linkedin</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a8.5 8.5 0 1 0 11 11z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <div class="wrap">
+        <p class="crumb"><a href="../../">← all projects</a></p>
+        <header class="page-head">
+          <h1>endless fireplace</h1>
+          <p class="lede">a website thats just a fireplace that never goes out. you pick a stone fireplace, a wood stove or a campfire in the woods, turn on rain or forest sounds if you want, and leave it running.</p>
+          <dl class="facts">
+            <dt>when</dt><dd>nov 2026</dd>
+            <dt>who</dt><dd>just me</dd>
+            <dt>built with</dt><dd>typescript, vite, webgl2, node, ffmpeg</dd>
+            <dt>size</dt><dd>about 5,500 lines, no engine, no 3d or image libraries</dd>
+          </dl>
+        </header>
+      </div>
+
+      <figure class="figure figure--dark">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="../../img/fireplace-1600.webp">
+          <img src="../../img/fireplace-clip.webp" width="640" height="400" alt="The stone fireplace burning, then the settings menu opens and the scene crossfades to a wood stove and then to a campfire in a foggy forest at night." decoding="async">
+        </picture>
+        <figcaption>switching between the three places from the settings menu. each one crossfades in already burning.</figcaption>
+      </figure>
+
+      <div class="wrap prose">
+        <h2>the idea</h2>
+        <!-- TODO(max): one or two lines on why you wanted to make this -->
+        <p>i wanted it to look like an old ps2 game. kinda silent hill 2 vibes, but cosy instead of scary: dark cabin, foggy windows, grainy picture, chunky pixel fire.</p>
+
+        <h2>drawing it like a ps2</h2>
+        <p>theres no three.js or game engine. its one webgl2 context and one animation loop that i wrote myself, and the rooms are just lists of "put a box here, put a log there" built out of boxes and cylinders in code. thats why everything is low poly. its meant to be.</p>
+        <ul>
+          <li><strong>448 lines.</strong> the scene renders at 448 pixels tall, which is the ps2s own frame height, then gets scaled up to your screen. on a portrait phone it keeps the short side at the same density so it doesnt turn into mush.</li>
+          <li><strong>sharp upscaling.</strong> the scale up is "sharp bilinear": blocky pixels with only one pixel of softening at their edges, so its chunky without looking jagged.</li>
+          <li><strong>old tv stuff.</strong> red smears a little to the right like composite video, theres a bit of grain so the fog doesnt band, and a dither thats finer than the ps2s so the pattern doesnt show.</li>
+          <li><strong>dirty colours.</strong> anything that isnt strongly lit and warm gets pulled towards a near monochrome brown grey. only the fire keeps its colour, which is what makes it feel like the light source.</li>
+        </ul>
+
+        <h2>no image files</h2>
+        <p>the site ships zero images. every texture (stone, wall boards, floorboards, bark, charred logs, coals, even the rainy forest you see through the window) gets painted by code when the page loads, at a deliberately small size.</p>
+        <p>the stone wall is worley noise: for each pixel you find the nearest two stone centres, which gives you rounded stones with mortar between them. the top half of each stone gets lit and the bottom falls into shadow, then ridged noise adds hairline cracks. the charred logs use their alpha channel to mark the glowing cracks, so the ember shader knows where to glow.</p>
+        <p>one thing i learned: fine detail looks bad at 448 lines. thin dark lines in the wood grain turned into crawling stripes as the camera moved, so the grain and grooves are kept coarse on purpose.</p>
+
+        <h2>the fire</h2>
+        <p>the fire is a bunch of particles, but drawing them straight to the screen would just look like a pile of orange sprites. so instead they get added up into a separate "heat" buffer first. then that buffer is coloured in a few hard bands from dark red to yellow, like a blackbody ramp. because the heat adds up before its coloured, overlapping sprites merge into one body of fire instead of looking like separate blobs.</p>
+        <ul>
+          <li>the flames are grouped into "tongues": a tall core in the middle and shorter ones around it that shrink towards the edges, all rising off a low bed so the base stays joined up. particles pull in towards their tongues axis as they rise, which tapers them to a point.</li>
+          <li>the flames only update 15 times a second. old games did flipbook fire like that and it just looks right. the light and sparks stay smooth.</li>
+          <li>every so often a log "settles", which sends up a burst of sparks and a quick flare.</li>
+          <li>the heat buffer shares the scenes depth, so the stove door and logs hide the flames properly.</li>
+        </ul>
+
+        <h2>making it never repeat</h2>
+        <p>the whole point is that you can leave it on all night, so nothing can visibly loop. the fire brightness comes from layered noise at speeds that dont line up with each other, so the pattern never comes round again. same with the ember glow, which follows two random walks that keep turning instead of scrolling one way.</p>
+        <p>shadows get worked out once when a scene loads, since nothing in the room moves. but the light position wobbles a tiny bit with the fire, and the shadows are looked up from that wobbling position, so every shadow in the room kind of breathes.</p>
+
+        <h2>the audio</h2>
+        <p>this took the longest. i didnt want ai sounding audio, so each track is an hour of real recordings that people shared for free: radio aporee, freesound uploads mirrored on archive.org, wikimedia commons and a dutch sound archive called beeld en geluid.</p>
+        <p>a node script builds each hour with ffmpeg:</p>
+        <ol>
+          <li>download everything (around 2gb). each file is only ever read by ffmpeg as data.</li>
+          <li>throw out bumps and dropouts by looking for sudden loudness jumps and holes.</li>
+          <li>screen out voices. speech gets louder and quieter 3 to 7 times a second, unlike crackle or steady rain, so anything pulsing like that gets flagged. crickets and wind swell at similar rates, so recordings like that are marked and screened differently. its a screen, not a guarantee, so its still worth listening through.</li>
+          <li>level each take against the others and pull each recordings tone part way to the group average, so a change of microphone doesnt sound like a different room.</li>
+          <li>shuffle the takes and lay them around a circle with equal power crossfades, so the last one fades straight into the first. if theres not a full hour of usable audio it stops instead of repeating anything.</li>
+        </ol>
+        <p>in the browser, the hour is streamed with an audio element instead of decoded into memory. a second element only exists for the moment the hour wraps, to hide the gap while the first one restarts.</p>
+        <p>every recording and who made it is in a json file, and the site has a credits page, because a lot of them are cc by and need attribution.</p>
+
+        <h2>leaving it on all night</h2>
+        <ul>
+          <li>its capped at 30fps, which suits the era and halves the gpu work on 60hz+ screens.</li>
+          <li>it stops drawing completely when the tab is hidden, and picks up where it left off.</li>
+          <li>if a device cant keep up it steps the resolution down. it never steps back up, so it doesnt keep flipping between the two.</li>
+          <li>theres a keep screen awake toggle using the wake lock api. it only says "on" while it actually holds a lock, so it cant lie to you if the browser drops it on low battery.</li>
+        </ul>
+
+        <aside class="known" aria-labelledby="known-title">
+          <h2 id="known-title">stuff i know about</h2>
+          <ul>
+            <li>if you really listen you can hear some of the joins between recordings.</li>
+            <li>keep screen awake depends on your browser. some dont support it, and the settings menu says so.</li>
+            <li>no webgl2 means you get a soft orange glow instead of the room. the sound still works.</li>
+            <li>the mp3s are big (the fire one is 144mb) so it needs hosting that supports range requests. its not online yet.</li>
+          </ul>
+        </aside>
+
+        <p class="next">next: <a href="../knowledge-bank/">community knowledge bank</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>no frameworks, no tracking. just html, css and a few lines of js for the dark mode button.</p>
+  </footer>
+</body>
+</html>
