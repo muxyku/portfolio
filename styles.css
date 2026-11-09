@@ -406,3 +406,141 @@ pre code { background: none; padding: 0; font-size: inherit; }
 @media print {
   .skip, .site-header nav, .theme-toggle { display: none; }
 }
+
+/* ---------- home sections ---------- */
+.section { margin-bottom: 5rem; scroll-margin-top: 1rem; }
+.section-title { scroll-margin-top: 1rem; }
+.site-header nav ul { gap: 1rem; }
+@media (max-width: 34rem) {
+  .site-header nav { display: none; } /* phones: the page is one scroll anyway */
+}
+
+/* expertise: cards with an icon, a line on what i do with it, and the tech */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+}
+.skill {
+  padding: 1.4rem 1.4rem 1.2rem;
+  background: var(--panel);
+  border-radius: 16px;
+}
+.skill-icon {
+  width: 2rem; height: 2rem;
+  fill: none; stroke: currentColor; stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round;
+  margin-bottom: 0.9rem;
+}
+.skill h3 { margin: 0 0 0.4rem; font-size: 1.125rem; font-weight: 650; }
+.skill p { margin: 0 0 1rem; font-size: 0.9375rem; line-height: 1.55; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.tags li {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+/* timeline chart: one row per lane, bars placed by date */
+.chart { margin: 0 0 2.5rem; padding: 1.25rem 1.25rem 0.75rem; background: var(--panel); border-radius: 16px; }
+.chart-row { display: grid; grid-template-columns: 5.5rem 1fr; align-items: center; gap: 0.75rem; margin-bottom: 0.9rem; }
+.chart-label { font-size: 0.8125rem; color: var(--muted); }
+.chart-track { position: relative; height: 2.25rem; }
+.bar {
+  position: absolute; left: var(--l); width: var(--w); top: 0; bottom: 0;
+  border-radius: 8px;
+  transform-origin: left center;
+  display: flex; align-items: center;
+  font-size: 0.75rem; font-weight: 600;
+  white-space: nowrap;
+}
+.bar > span { padding-left: 0.55rem; }
+.bar--edu { background: var(--ink); color: var(--surface); }
+.bar--work { background: color-mix(in srgb, var(--ink) 55%, var(--panel)); color: var(--surface); }
+.bar--ns { background: transparent; border: 1.5px dashed color-mix(in srgb, var(--ink) 45%, var(--panel)); color: var(--ink); }
+.bar--now { border-radius: 8px 0 0 8px; mask-image: linear-gradient(to right, #000 70%, transparent); }
+/* tiny bars keep their label above so it doesnt get clipped */
+.bar--tiny > span { position: absolute; bottom: 100%; left: 0; padding: 0 0 0.15rem; color: var(--ink); font-weight: 500; }
+.chart-row:has(.bar--tiny) { margin-top: 1.1rem; }
+.chart-axis { position: relative; height: 1.5rem; margin-left: 6.25rem; border-top: 1px solid var(--rule); }
+.chart-axis span { position: absolute; left: var(--l); top: 0.3rem; font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 40rem) {
+  .chart { display: none; } /* too cramped on a phone; the list below says the same thing */
+}
+
+.journey { margin: 0; padding: 0; list-style: none; }
+.journey li {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.25rem 1.5rem;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--rule);
+}
+.journey li:last-child { border-bottom: 1px solid var(--rule); }
+.journey .when { margin: 0; color: var(--muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.journey h3 { margin: 0; font-size: 1.0625rem; font-weight: 650; }
+.journey .where { margin: 0.1rem 0 0; color: var(--muted); font-size: 0.9375rem; }
+.journey p:not(.when):not(.where) { margin: 0.5rem 0 0; font-size: 0.9375rem; max-width: 42rem; }
+@media (max-width: 40rem) { .journey li { grid-template-columns: 1fr; } }
+
+/* contact */
+.contact-card { padding: 1.75rem; background: var(--panel); border-radius: 16px; }
+.contact-lede { margin: 0 0 1.25rem; font-size: 1.125rem; }
+.buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.button {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  min-height: 2.75rem; padding: 0 1.1rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.9375rem; font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.button svg { width: 1.1rem; height: 1.1rem; }
+.button:hover { text-decoration: none; transform: translateY(-1px); }
+.button--primary { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .button { transition: none; } .button:hover { transform: none; } }
+
+/* watched: quiet, small, at the bottom */
+.watched { margin-bottom: 3rem; }
+.posters {
+  display: flex; gap: 0.6rem;
+  margin: 0; padding: 0 0 0.5rem; list-style: none;
+  overflow-x: auto; scrollbar-width: thin;
+}
+.posters li { flex: 0 0 4.5rem; }
+.posters img { width: 100%; height: auto; border-radius: 4px; box-shadow: 0 0 0 1px var(--rule); }
+.posters .stars { display: block; margin-top: 0.25rem; font-size: 0.6875rem; color: var(--muted); letter-spacing: 0.02em; white-space: nowrap; }
+.posters .heart { color: #c2410c; }
+
+/* ---------- project pages: text on the left, sticky details panel on the right ---------- */
+.article { display: grid; gap: 2.5rem; padding-bottom: 2rem; }
+.article-main { min-width: 0; }
+.article .figure { margin-block: 2rem 2.5rem; }
+.side-inner {
+  padding: 1.25rem 1.25rem 1rem;
+  background: var(--panel);
+  border-radius: 16px;
+}
+.facts--side { display: block; margin: 0; }
+.facts--side dt { font-size: 0.8125rem; font-weight: 600; color: var(--muted); margin-bottom: 0.3rem; }
+.facts--side dd { margin: 0 0 1.1rem; font-size: 0.9375rem; }
+.side .toc { background: none; padding: 0; border-radius: 0; border-top: 1px solid var(--rule); padding-top: 1rem; }
+.side .toc ol { border-left: 1px solid var(--rule); }
+.side .toc a { padding-left: 0.9rem; border-left: 2px solid transparent; }
+.side .toc a:hover { border-left-color: var(--ink); }
+@media (min-width: 64rem) {
+  .article { grid-template-columns: minmax(0, 42rem) minmax(15rem, 1fr); column-gap: 4rem; }
+  /* lines the panel up with the title, then it follows you down the page */
+  .side-inner { position: sticky; top: 1.5rem; margin-top: 4.6rem; }
+}
+@media (max-width: 63.99rem) {
+  .side .toc { display: none; } /* at the bottom of a phone page a contents list is no use */
+}
+.figure { margin-inline: 0; }

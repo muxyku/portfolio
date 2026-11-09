@@ -22,10 +22,12 @@
   <header class="site-header wide">
     <p class="name"><a href="../../index.html">max liu</a></p>
     <div class="header-end">
-      <nav aria-label="Elsewhere">
+      <nav aria-label="Sections">
         <ul>
-          <li><a href="https://github.com/muxyku" rel="me">github</a></li>
-          <li><a href="https://www.linkedin.com/in/max-liu-a9bbb5215/" rel="me">linkedin</a></li>
+          <li><a href="../../index.html#projects">projects</a></li>
+          <li><a href="../../index.html#expertise">expertise</a></li>
+          <li><a href="../../index.html#journey">journey</a></li>
+          <li><a href="../../index.html#contact">contact</a></li>
         </ul>
       </nav>
       <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
@@ -37,41 +39,21 @@
 
   <main id="main">
     <article>
-      <div class="wide">
-        <p class="crumb"><a href="../../index.html">← all projects</a></p>
-        <header class="page-head">
-          <h1>endless fireplace</h1>
-          <p class="lede">a website thats just a fireplace that never goes out. you pick a stone fireplace, a wood stove or a campfire in the woods, turn on rain or forest sounds if you want, and leave it running.</p>
-          <dl class="facts">
-            <dt>built with</dt><dd>typescript, vite, webgl2, node, ffmpeg</dd>
-            <dt>size</dt><dd>about 5,500 lines, no engine, no 3d or image libraries</dd>
-          </dl>
-        </header>
-      </div>
-
-      <figure class="wide figure figure--dark">
+      <div class="wide article">
+        <div class="article-main">
+          <p class="crumb"><a href="../../index.html">← all projects</a></p>
+          <header class="page-head">
+            <h1>endless fireplace</h1>
+            <p class="lede">a website thats just a fireplace that never goes out. you pick a stone fireplace, a wood stove or a campfire in the woods, turn on rain or forest sounds if you want, and leave it running.</p>
+          </header>
+          <figure class="figure figure--dark">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="../../img/fireplace-1600.webp">
           <img src="../../img/fireplace-clip.webp" width="640" height="400" alt="The stone fireplace burning, then the settings menu opens and the scene crossfades to a wood stove and then to a campfire in a foggy forest at night." decoding="async">
         </picture>
         <figcaption>switching between the three places from the settings menu. each one crossfades in already burning.</figcaption>
       </figure>
-
-      <div class="wide doc">
-        <nav class="toc" aria-label="On this page">
-          <p class="toc-title">on this page</p>
-          <ol>
-            <li><a href="#the-idea">the idea</a></li>
-            <li><a href="#drawing-it-like-a-ps2">drawing it like a ps2</a></li>
-            <li><a href="#no-image-files">no image files</a></li>
-            <li><a href="#the-fire">the fire</a></li>
-            <li><a href="#making-it-never-repeat">making it never repeat</a></li>
-            <li><a href="#the-audio">the audio</a></li>
-            <li><a href="#leaving-it-on-all-night">leaving it on all night</a></li>
-            <li><a href="#known-title">stuff i know about</a></li>
-          </ol>
-        </nav>
-        <div class="prose">
+          <div class="prose">
         <h2 id="the-idea">the idea</h2>
         <!-- TODO(max): one or two lines on why you wanted to make this -->
         <p>i wanted it to look like an old ps2 game. kinda silent hill 2 vibes, but cosy instead of scary: dark cabin, foggy windows, grainy picture, chunky pixel fire.</p>
@@ -133,9 +115,29 @@
             <li>the mp3s are big (the fire one is 144mb) so it needs hosting that supports range requests. its not online yet.</li>
           </ul>
         </aside>
-
-        <p class="next">next: <a href="../knowledge-bank/index.html">community knowledge bank</a></p>
-      </div>
+        </div>
+        </div>
+        <aside class="side" aria-label="Project details">
+          <div class="side-inner">
+            <dl class="facts facts--side">
+            <dt>built with</dt><dd><ul class="tags"><li>typescript</li><li>vite</li><li>webgl2</li><li>node</li><li>ffmpeg</li></ul></dd>
+            <dt>size</dt><dd>about 5,500 lines, no engine, no 3d or image libraries</dd>
+          </dl>
+            <nav class="toc" aria-label="On this page">
+          <p class="toc-title">on this page</p>
+          <ol>
+            <li><a href="#the-idea">the idea</a></li>
+            <li><a href="#drawing-it-like-a-ps2">drawing it like a ps2</a></li>
+            <li><a href="#no-image-files">no image files</a></li>
+            <li><a href="#the-fire">the fire</a></li>
+            <li><a href="#making-it-never-repeat">making it never repeat</a></li>
+            <li><a href="#the-audio">the audio</a></li>
+            <li><a href="#leaving-it-on-all-night">leaving it on all night</a></li>
+            <li><a href="#known-title">stuff i know about</a></li>
+          </ol>
+        </nav>
+          </div>
+        </aside>
       </div>
     </article>
   </main>

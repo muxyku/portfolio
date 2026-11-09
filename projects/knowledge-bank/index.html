@@ -22,10 +22,12 @@
   <header class="site-header wide">
     <p class="name"><a href="../../index.html">max liu</a></p>
     <div class="header-end">
-      <nav aria-label="Elsewhere">
+      <nav aria-label="Sections">
         <ul>
-          <li><a href="https://github.com/muxyku" rel="me">github</a></li>
-          <li><a href="https://www.linkedin.com/in/max-liu-a9bbb5215/" rel="me">linkedin</a></li>
+          <li><a href="../../index.html#projects">projects</a></li>
+          <li><a href="../../index.html#expertise">expertise</a></li>
+          <li><a href="../../index.html#journey">journey</a></li>
+          <li><a href="../../index.html#contact">contact</a></li>
         </ul>
       </nav>
       <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
@@ -37,19 +39,14 @@
 
   <main id="main">
     <article>
-      <div class="wide">
-        <p class="crumb"><a href="../../index.html">← all projects</a></p>
-        <header class="page-head">
-          <h1>community knowledge bank</h1>
-          <p class="lede">tiktok for learning. it turns open learning material into a swipeable feed of short cards and quizzes, free for anyone. you paste in notes or drop a pdf, and it makes cards out of it.</p>
-          <dl class="facts">
-            <dt>team</dt><dd>4 of us. i had the upload, discovery, trust and stats side</dd>
-            <dt>built with</dt><dd>next.js, react, typescript, tailwind, supabase, gemini</dd>
-          </dl>
-        </header>
-      </div>
-
-      <figure class="wide figure">
+      <div class="wide article">
+        <div class="article-main">
+          <p class="crumb"><a href="../../index.html">← all projects</a></p>
+          <header class="page-head">
+            <h1>community knowledge bank</h1>
+            <p class="lede">tiktok for learning. it turns open learning material into a swipeable feed of short cards and quizzes, free for anyone. you paste in notes or drop a pdf, and it makes cards out of it.</p>
+          </header>
+          <figure class="figure">
         <div class="frame frame--kb">
           <picture>
             <source media="(prefers-reduced-motion: reduce)" srcset="../../img/kb-feed-780.webp">
@@ -59,18 +56,7 @@
         </div>
         <figcaption>left: picking topics, swiping through the feed, then tapping source to see the quote in the original text. right: the first step of uploading.</figcaption>
       </figure>
-
-      <div class="wide doc">
-        <nav class="toc" aria-label="On this page">
-          <p class="toc-title">on this page</p>
-          <ol>
-            <li><a href="#the-idea">the idea</a></li>
-            <li><a href="#how-it-works">how it works</a></li>
-            <li><a href="#what-i-built">what i built</a></li>
-            <li><a href="#known-title">stuff i know about</a></li>
-          </ol>
-        </nav>
-        <div class="prose">
+          <div class="prose">
         <h2 id="the-idea">the idea</h2>
         <p>courses on sites like coursera cost a few hundred dollars a year, but a lot of the material people learn from is already open. we wanted to turn that open material into something as easy to get through as a social feed, for free.</p>
         <p>the catch with making cards from text is that they can be wrong. so the main rule was: every card quotes the exact bit of the source it came from, and that quote gets checked against the source word for word. if its not in there, the card gets dropped. you can always tap "source" and see the passage it came from.</p>
@@ -142,9 +128,25 @@
             <li>the demo mode keeps everything in memory, so it resets on restart and cant back a public site. the real version needs the supabase database set up.</li>
           </ul>
         </aside>
-
-        <p class="next">previous: <a href="../endless-fireplace/index.html">endless fireplace</a></p>
-      </div>
+        </div>
+        </div>
+        <aside class="side" aria-label="Project details">
+          <div class="side-inner">
+            <dl class="facts facts--side">
+            <dt>team</dt><dd>4 of us. i had the upload, discovery, trust and stats side</dd>
+            <dt>built with</dt><dd><ul class="tags"><li>next.js</li><li>react</li><li>typescript</li><li>tailwind</li><li>supabase</li><li>gemini</li></ul></dd>
+          </dl>
+            <nav class="toc" aria-label="On this page">
+          <p class="toc-title">on this page</p>
+          <ol>
+            <li><a href="#the-idea">the idea</a></li>
+            <li><a href="#how-it-works">how it works</a></li>
+            <li><a href="#what-i-built">what i built</a></li>
+            <li><a href="#known-title">stuff i know about</a></li>
+          </ol>
+        </nav>
+          </div>
+        </aside>
       </div>
     </article>
   </main>

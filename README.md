@@ -23,3 +23,15 @@ open `index.html` in a browser. thats it.
 ## putting it online
 
 works on github pages as is: settings > pages > deploy from the `main` branch. it ends up at `https://muxyku.github.io/portfolio/`, which is the url the link previews (`og:image`) already point at.
+
+## updating the watched strip
+
+```bash
+node scripts/update-watched.mjs <letterboxd-username> 12
+```
+
+pulls the latest diary entries from letterboxd's public rss, saves small posters to `img/watched/`, and writes the strip into `index.html`. the username is only passed in, never saved.
+
+## animations
+
+`motion.js` uses [motion](https://motion.dev) from a cdn for the scroll-in fades and the timeline bars. if it doesnt load, or reduced motion is on, the page just shows as normal.
