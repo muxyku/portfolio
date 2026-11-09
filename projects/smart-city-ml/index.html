@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart City ML Pipeline · Max Liu</title>
+  <meta name="description" content="A Python pipeline that turns a road network into a mapped dataset of lanes, signs, traffic lights and crossings, using OpenStreetMap, Mapillary street photos and vision-language models.">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Smart City ML Pipeline">
+  <meta property="og:description" content="From a road network to a dataset of lanes, signs and lights, using street photos and vision-language models.">
+  <meta property="og:image" content="https://muxyku.github.io/portfolio/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../theme.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header wide">
+    <p class="name"><a href="../../index.html">Max Liu</a></p>
+    <div class="header-end">
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="../../index.html#projects">Projects</a></li>
+          <li><a href="../../index.html#expertise">Expertise</a></li>
+          <li><a href="../../index.html#journey">Journey</a></li>
+          <li><a href="../../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a8.5 8.5 0 1 0 11 11z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <div class="wide article">
+        <div class="article-main">
+          <p class="crumb"><a href="../../index.html">← All projects</a></p>
+          <header class="page-head">
+            <h1>Smart City ML Pipeline</h1>
+            <p class="lede">A Python pipeline that takes a road network and produces a mapped dataset of lanes, signs, traffic lights, crossings and bus stops. It combines OpenStreetMap, street-level photos from Mapillary and vision-language models, and gives every value a confidence score.</p>
+          </header>
+          <figure class="figure">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="../../img/ml-clip-still.webp">
+              <img src="../../img/ml-clip.webp" width="960" height="600" alt="The pipeline's output map of Punggol, Singapore. Roads are coloured by confidence and detected objects are coloured dots. The map zooms into a junction and opens the record for a traffic light." decoding="async">
+            </picture>
+            <figcaption>The output map for the Punggol sample area: roads coloured by confidence, and every detected object clickable for its full record.</figcaption>
+          </figure>
+          <div class="prose">
+            <h2 id="the-problem">The problem</h2>
+            <p>This was a group project with a real client who needed road data for a whole city: lane counts, signs, traffic lights, crossings and so on. Nobody can survey that by hand. Our approach was to combine what's already mapped in OpenStreetMap with what can be seen in street-level photos, and to use vision-language models to read the photos.</p>
+            <p>I built the ML side: the pipeline that goes from the client's road network to the final dataset, plus the tests, the model comparison and a review of the risks in our design.</p>
+
+            <h2 id="how-it-works">How it works</h2>
+            <ol>
+              <li><strong>Roads.</strong> Load the client's GeoJSON (an area or their own road network) and match each link to OpenStreetMap, carrying over its tags. Segments are split wherever the lane count, one-way status or name changes.</li>
+              <li><strong>Photos.</strong> Find Mapillary images along each road through its vector tiles and Graph API, then assign each one to a segment. Photos taken against the direction of a one-way road are penalised, since on a dual carriageway the nearest road is often the wrong side.</li>
+              <li><strong>Views.</strong> Split each 360° panorama into four views (front, right, back, left) aligned to the road, not the camera, so "front" always looks along the street.</li>
+              <li><strong>Read.</strong> Send each view to a vision-language model with a strict JSON schema for lanes, signs, lights, crossings and bus stops, with a bounding box for every object.</li>
+              <li><strong>Fuse.</strong> Merge OpenStreetMap, Mapillary's own detections and the model's answers into one table of roads and one of features, each with a confidence score.</li>
+              <li><strong>Export.</strong> Write Excel (with a data dictionary and sources sheet), Shapefile, GeoPackage and GeoJSON, plus an interactive map for checking the results.</li>
+            </ol>
+            <p>Every step saves a checkpoint, so a run that fails halfway can simply be re-run, and model calls that already succeeded are never paid for twice.</p>
+
+            <h2 id="locating-objects">Locating objects from photos</h2>
+            <p>A single photo tells you the direction to an object, not how far away it is. So when two or more photos see the same object, the pipeline intersects their sight lines to place it, accurate to about 10 m. When only one photo sees it, the object is placed a fixed distance along that line and labelled as bearing-only, with about 25 m precision, so nobody mistakes a guess for a measurement.</p>
+            <p>Not every Mapillary image is a 360° panorama. Many are phone or action-camera photos, some with fisheye lenses. Panoramas are split into views; ordinary photos are sent as they are. A fisheye photo's pixel columns don't map cleanly to compass bearings, so only calibrated photos are used for locating objects, and the lens is corrected in the bearing maths.</p>
+
+            <h2 id="confidence">The confidence score</h2>
+            <p>The confidence score isn't the model's own opinion of itself. Each source (OpenStreetMap, Mapillary, each photo the model read) has a reliability, and the score combines them:</p>
+            <pre><code>confidence = 100 × noisy_or(agreeing) × (1 − 0.5 × noisy_or(disagreeing))</code></pre>
+            <p>The important detail is that the model not seeing a one-way sign counts as no evidence, not as disagreement. Only a real contradiction, like the model counting three lanes where OpenStreetMap says two, lowers the score. On the map, roads are green at 70 and above, orange from 40 and red below that.</p>
+
+            <h2 id="comparing-models">Comparing models</h2>
+            <p>The same 25 views, prompt and answer key were run through four models: a 3B Qwen model running locally through Ollama, GPT-5.4-mini, Gemini Flash and GPT-5.5. I also set up a Colab notebook so anyone could test a local model on a free GPU.</p>
+            <ul>
+              <li><strong>Gemini Flash</strong> placed its boxes most precisely, with perfect precision on signs and lights in this set, but it missed more than it found and was slow on the free tier.</li>
+              <li><strong>GPT-5.5</strong> had the best recall on signs and crossings, at about $0.06 per view.</li>
+              <li><strong>GPT-5.4-mini</strong> was by far the fastest (about 2 seconds per view) and cheapest (about $0.003), but invented objects and placed boxes loosely.</li>
+              <li><strong>The local Qwen model</strong> was free and private, but took about a minute per view on a laptop CPU and got lane directions wrong on two-way roads.</li>
+            </ul>
+            <p>No single model was best at everything, which is why the pipeline keeps the provider configurable and the comparison repeatable.</p>
+
+            <h2 id="testing">Testing and cost control</h2>
+            <p>The README walks through seven levels of testing, each only needing the previous one to pass: offline tests on synthetic data with a mock model, an environment check, live smoke tests, a step-by-step run on a small area, a capped model trial, a full run, and finally accuracy against hand-labelled views. The offline suite runs the whole pipeline in about five seconds without keys or internet.</p>
+            <p>Calls scale with segments × photos per segment × views per photo, so the cost is worked out from measured tokens per view rather than guessed. The pipeline also handles Gemini's free-tier rate limits and falls back across Overpass servers when one is down.</p>
+
+            <h2 id="reviewing-the-design">Reviewing the design</h2>
+            <p>While building it, I wrote a review of the ML section of our report, listing the decisions we needed from the client and the risks in the plan. A few of them changed the design:</p>
+            <ul>
+              <li>The cost estimate counted 40,000 images, but four views per panorama means 160,000 model calls.</li>
+              <li>There was no ground-truth plan, so I added a labelling sheet and an evaluation command for per-class precision and recall.</li>
+              <li>The SDK we planned to use was unmaintained, so the pipeline calls Mapillary's API directly.</li>
+              <li>OSMnx drops turn-lane tags by default and merges segments with different lane counts, so both were fixed.</li>
+              <li>The data inherits OpenStreetMap's ODbL and Mapillary's CC BY-SA licences, which the client needed to know.</li>
+            </ul>
+
+            <aside class="known" aria-labelledby="known-title">
+              <h2 id="known-title">Known issues</h2>
+              <ul>
+                <li>Imagery is patchy: in the Punggol sample only 14 of 85 road segments had any photos, so most values there still come from OpenStreetMap alone.</li>
+                <li>The model comparison used a small test set of 25 views, and Gemini had only answered 20 of them when the scorecard was saved.</li>
+                <li>Every model struggled with recall on traffic lights and crossings, so the hardest attributes are still best treated as "nice to have".</li>
+                <li>The confidence weights are a starting point. They still need calibrating against labelled data, so a score of 80 actually means about 80% correct.</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+        <aside class="side" aria-label="Project details">
+          <div class="side-inner">
+            <dl class="facts facts--side">
+              <dt>Team</dt><dd>Group project. I built the ML pipeline.</dd>
+              <dt>Built with</dt><dd><ul class="tags"><li>Python</li><li>OSMnx</li><li>GeoPandas</li><li>OpenCV</li><li>Pydantic</li><li>Gemini</li><li>OpenAI</li><li>Ollama</li><li>pytest</li></ul></dd>
+              <dt>Size</dt><dd>About 3,000 lines of Python, with 44 tests</dd>
+            </dl>
+            <nav class="toc" aria-label="On this page">
+              <p class="toc-title">On this page</p>
+              <ol>
+                <li><a href="#the-problem">The problem</a></li>
+                <li><a href="#how-it-works">How it works</a></li>
+                <li><a href="#locating-objects">Locating objects from photos</a></li>
+                <li><a href="#confidence">The confidence score</a></li>
+                <li><a href="#comparing-models">Comparing models</a></li>
+                <li><a href="#testing">Testing and cost control</a></li>
+                <li><a href="#reviewing-the-design">Reviewing the design</a></li>
+                <li><a href="#known-title">Known issues</a></li>
+              </ol>
+            </nav>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer wide">
+    <p>© 2026 Max Liu · Singapore</p>
+  </footer>
+</body>
+</html>

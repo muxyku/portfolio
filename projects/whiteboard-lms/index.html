@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Whiteboard LMS · Max Liu</title>
+  <meta name="description" content="A full-stack learning management system in Rust with Actix Web, Diesel and PostgreSQL. I built the admin side: user management, bulk enrolment, audit logging, search and analytics.">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Whiteboard LMS">
+  <meta property="og:description" content="A learning management system in Rust. I built the admin side.">
+  <meta property="og:image" content="https://muxyku.github.io/portfolio/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../theme.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header wide">
+    <p class="name"><a href="../../index.html">Max Liu</a></p>
+    <div class="header-end">
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="../../index.html#projects">Projects</a></li>
+          <li><a href="../../index.html#expertise">Expertise</a></li>
+          <li><a href="../../index.html#journey">Journey</a></li>
+          <li><a href="../../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a8.5 8.5 0 1 0 11 11z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <div class="wide article">
+        <div class="article-main">
+          <p class="crumb"><a href="../../index.html">← All projects</a></p>
+          <header class="page-head">
+            <h1>Whiteboard LMS</h1>
+            <p class="lede">A full-stack learning management system for students, professors and administrators, written in Rust with Actix Web, Diesel and PostgreSQL. I built the admin side: user management, enrolment, courses and degrees, audit logging, search and analytics.</p>
+          </header>
+          <!-- TODO: preview of the admin panel goes here -->
+          <div class="prose">
+            <h2 id="the-project">The project</h2>
+            <p>Whiteboard was our group project for Web Programming, built by five of us. Each person owned a set of features: authentication and two-factor login, grades and quizzes, course pages and assignments, professor tools and attendance, and the admin panel, which was mine.</p>
+            <p>It's server-rendered: Actix Web handles requests, Tera renders the pages, Diesel talks to PostgreSQL, and Redis stores sessions.</p>
+
+            <h2 id="users-and-enrolment">Users and enrolment</h2>
+            <ul>
+              <li><strong>Managing users.</strong> Create, edit and delete students, professors and admins, with form validation and length limits on every input.</li>
+              <li><strong>Safe deletion.</strong> Deleting a user cascades or is blocked depending on what depends on them, and needs a stronger confirmation than a single click.</li>
+              <li><strong>Bulk enrolment from CSV.</strong> Admins download a template, fill it in and upload it. The rows are parsed and shown for review before anything is saved, so mistakes are caught before they reach the database. The same flow creates professors in bulk.</li>
+              <li><strong>Cohorts and progression.</strong> Students are grouped into batches, can be moved to another cohort, and progress from one trimester to the next.</li>
+            </ul>
+
+            <h2 id="courses-and-degrees">Courses and degrees</h2>
+            <p>Admins create degrees and courses, link courses to the degrees they belong to, and assign professors to them. Each degree has its own student view, and course creation only offers the options that make sense for that degree.</p>
+
+            <h2 id="audit-log">The audit log</h2>
+            <p>Every change an admin makes is recorded: users created, edited and deleted, password resets, single and bulk enrolments, and courses linked to professors or degrees. I also hooked in the security events from the authentication side, including logins, failed logins, account locks and unlocks, password changes and one-time-password requests.</p>
+            <p>The log is paginated and searchable, so an admin can answer "who changed this, and when?" without touching the database.</p>
+
+            <h2 id="search">Search</h2>
+            <p>Searching users uses PostgreSQL's full-text search, with a <code>tsvector</code> column and <code>websearch_to_tsquery</code>. That handles partial words, phrases and exclusions, ranks results by relevance, and is safe from injection because the query is always a bound parameter. With an empty search box, it skips full-text matching and just applies the filters.</p>
+
+            <h2 id="dashboard">The dashboard</h2>
+            <p>The admin home page shows the numbers an administrator checks first: total users, students and professors, degrees and courses, new users this month and accounts still on a temporary password. Below that are monthly sign-ups, enrolment by degree, a breakdown by cohort and recent activity. The degree and enrolment tables have their own search and filters.</p>
+
+            <h2 id="code-quality">Cleaning up the code</h2>
+            <p>Partway through, I moved the admin queries from hand-written SQL to Diesel's query builder, so they're checked against the schema at compile time. I also reorganised the admin code into handlers and repositories, and merged the old users module into it so there was one place for admin logic.</p>
+          </div>
+        </div>
+        <aside class="side" aria-label="Project details">
+          <div class="side-inner">
+            <dl class="facts facts--side">
+              <dt>Team</dt><dd>Five people. I built the admin side.</dd>
+              <dt>Built with</dt><dd><ul class="tags"><li>Rust</li><li>Actix Web</li><li>Diesel</li><li>PostgreSQL</li><li>Redis</li><li>Tera</li></ul></dd>
+              <dt>Size</dt><dd>About 3,800 lines of Rust in the admin module</dd>
+            </dl>
+            <nav class="toc" aria-label="On this page">
+              <p class="toc-title">On this page</p>
+              <ol>
+                <li><a href="#the-project">The project</a></li>
+                <li><a href="#users-and-enrolment">Users and enrolment</a></li>
+                <li><a href="#courses-and-degrees">Courses and degrees</a></li>
+                <li><a href="#audit-log">The audit log</a></li>
+                <li><a href="#search">Search</a></li>
+                <li><a href="#dashboard">The dashboard</a></li>
+                <li><a href="#code-quality">Cleaning up the code</a></li>
+              </ol>
+            </nav>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer wide">
+    <p>© 2026 Max Liu · Singapore</p>
+  </footer>
+</body>
+</html>
