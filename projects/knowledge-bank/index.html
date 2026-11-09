@@ -19,7 +19,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header wrap">
+  <header class="site-header wide">
     <p class="name"><a href="../../index.html">max liu</a></p>
     <div class="header-end">
       <nav aria-label="Elsewhere">
@@ -37,19 +37,19 @@
 
   <main id="main">
     <article>
-      <div class="wrap">
+      <div class="wide">
         <p class="crumb"><a href="../../index.html">← all projects</a></p>
         <header class="page-head">
           <h1>community knowledge bank</h1>
           <p class="lede">tiktok for learning. it turns open learning material into a swipeable feed of short cards and quizzes, free for anyone. you paste in notes or drop a pdf, and it makes cards out of it.</p>
           <dl class="facts">
-            <dt>team</dt><dd>4 of us. i had the upload, discovery, trust and stats side</dd>
-            <dt>built with</dt><dd>next.js, react, typescript, tailwind, supabase, gemini</dd>
+            <div><dt>team</dt><dd>4 of us. i had the upload, discovery, trust and stats side</dd></div>
+            <div><dt>built with</dt><dd>next.js, react, typescript, tailwind, supabase, gemini</dd></div>
           </dl>
         </header>
       </div>
 
-      <figure class="figure">
+      <figure class="wide figure">
         <div class="frame frame--kb">
           <picture>
             <source media="(prefers-reduced-motion: reduce)" srcset="../../img/kb-feed-780.webp">
@@ -60,12 +60,22 @@
         <figcaption>left: picking topics, swiping through the feed, then tapping source to see the quote in the original text. right: the first step of uploading.</figcaption>
       </figure>
 
-      <div class="wrap prose">
-        <h2>the idea</h2>
+      <div class="wide doc">
+        <nav class="toc" aria-label="On this page">
+          <p class="toc-title">on this page</p>
+          <ol>
+            <li><a href="#the-idea">the idea</a></li>
+            <li><a href="#how-it-works">how it works</a></li>
+            <li><a href="#what-i-built">what i built</a></li>
+            <li><a href="#known-title">stuff i know about</a></li>
+          </ol>
+        </nav>
+        <div class="prose">
+        <h2 id="the-idea">the idea</h2>
         <p>courses on sites like coursera cost a few hundred dollars a year, but a lot of the material people learn from is already open. we wanted to turn that open material into something as easy to get through as a social feed, for free.</p>
         <p>the catch with making cards from text is that they can be wrong. so the main rule was: every card quotes the exact bit of the source it came from, and that quote gets checked against the source word for word. if its not in there, the card gets dropped. you can always tap "source" and see the passage it came from.</p>
 
-        <h2>how it works</h2>
+        <h2 id="how-it-works">how it works</h2>
         <ol>
           <li><strong>upload.</strong> paste text, or pick a .md, .txt or .pdf. add tags and a licence.</li>
           <li><strong>split.</strong> the text is split into chunks, breaking at headings where it can.</li>
@@ -76,7 +86,7 @@
         </ol>
         <p>checking a quote "word for word" is harder than it sounds with pdfs. the text gets normalised first: curly quotes become straight ones, runs of whitespace collapse, soft hyphens go, and words split across lines like <code>photo-</code><code>synthesis</code> get joined back up. it also keeps a map back to the original positions, so the source link lands on the right passage.</p>
 
-        <h2>what i built</h2>
+        <h2 id="what-i-built">what i built</h2>
         <p>we split the work into lanes so we wouldnt step on each other, and i had lane c. these are the parts that were mine.</p>
 
         <h3>upload</h3>
@@ -135,10 +145,11 @@
 
         <p class="next">previous: <a href="../endless-fireplace/index.html">endless fireplace</a></p>
       </div>
+      </div>
     </article>
   </main>
 
-  <footer class="site-footer wrap">
+  <footer class="site-footer wide">
     <p>© 2026 Max Liu · Singapore</p>
   </footer>
 </body>

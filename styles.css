@@ -277,32 +277,46 @@ h1 {
 .crumb a { display: inline-block; padding-block: 0.4rem; }
 
 .page-head h1 { margin-bottom: 0.75rem; font-size: clamp(2rem, 1.5rem + 2.5vw, 2.75rem); }
-.page-head .lede { font-size: 1.25rem; line-height: 1.5; margin: 0 0 1rem; }
+.page-head .lede { font-size: 1.25rem; line-height: 1.5; margin: 0 0 1.5rem; max-width: 42rem; }
+/* key facts as a row of small cards */
 .facts {
   display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.25rem 1.25rem;
-  margin: 1.5rem 0 0;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
   font-size: 0.9375rem;
 }
-.facts dt { color: var(--muted); }
+.facts > div { background: var(--panel); border-radius: 12px; padding: 0.8rem 1rem; }
+.facts dt { color: var(--muted); font-size: 0.8125rem; font-weight: 600; margin-bottom: 0.15rem; }
 .facts dd { margin: 0; }
 
-.figure {
-  margin: 2.5rem auto;
-  max-width: calc(var(--wide) + var(--gutter) * 2);
-  padding-inline: var(--gutter);
-}
+.figure { margin-block: 2.5rem; }
 .figure img, .figure .frame { border-radius: 14px; width: 100%; }
-.figure figcaption {
-  max-width: var(--measure);
-  margin: 0.75rem auto 0;
-  color: var(--muted);
-  font-size: 0.9375rem;
+.figure figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.9375rem; max-width: 42rem; }
+.figure--dark img { background: #050506; image-rendering: pixelated; }
+
+/* body: text column plus a sticky contents list on wide screens */
+.doc { display: grid; gap: 2rem; }
+.prose { max-width: 42rem; min-width: 0; }
+.toc { font-size: 0.9375rem; }
+.toc-title { margin: 0 0 0.5rem; font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+.toc ol { margin: 0; padding: 0; list-style: none; border-left: 1px solid var(--rule); }
+.toc a { display: block; padding: 0.3rem 0 0.3rem 0.9rem; margin-left: -1px; border-left: 2px solid transparent; text-decoration: none; color: var(--muted); }
+.toc a:hover { color: var(--ink); border-left-color: var(--ink); }
+@media (min-width: 64rem) {
+  .doc { grid-template-columns: minmax(0, 42rem) 1fr; column-gap: 4rem; }
+  .toc { grid-column: 2; grid-row: 1; position: sticky; top: 1.5rem; align-self: start; }
+  .prose { grid-column: 1; grid-row: 1; }
 }
-.figure--dark img, .figure--dark .frame { background: #050506; }
-/* the clip is 640 wide, so dont blow it up past what it can hold */
-.figure--dark { max-width: calc(44rem + var(--gutter) * 2); }
+@media (max-width: 63.99rem) {
+  .toc { background: var(--panel); border-radius: 12px; padding: 1rem 1.1rem; }
+  .toc ol { border: 0; }
+  .toc a { padding-left: 0; border: 0; }
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.prose h2[id], .known { scroll-margin-top: 1.5rem; }
+
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 .frame--kb {
   background: #f1eadb;
@@ -317,8 +331,11 @@ h1 {
   box-shadow: 0 0 0 1px rgb(60 50 30 / 0.12), 0 12px 32px -12px rgb(60 50 30 / 0.35);
 }
 
+.prose > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .prose h2 {
-  margin: 3rem 0 0.75rem;
+  margin: 3.5rem 0 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
   font-size: 1.375rem;
   line-height: 1.3;
   font-weight: 650;
@@ -329,6 +346,19 @@ h1 {
 .prose ul, .prose ol { margin: 0 0 1rem; padding-left: 1.2rem; }
 .prose li { margin-bottom: 0.5rem; padding-left: 0.2rem; }
 .prose li::marker { color: var(--muted); }
+.prose strong { font-weight: 650; }
+/* numbered steps get a small badge so pipelines read as steps */
+.prose ol { list-style: none; padding-left: 0; counter-reset: step; }
+.prose ol > li { counter-increment: step; position: relative; padding-left: 2.4rem; margin-bottom: 0.9rem; }
+.prose ol > li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0.15rem;
+  width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--panel); font-size: 0.8125rem; font-weight: 650;
+}
+/* bold lead-ins on their own line read like mini headings */
+.prose ul > li > strong:first-child { display: block; }
 code {
   font-family: var(--mono);
   font-size: 0.875em;
