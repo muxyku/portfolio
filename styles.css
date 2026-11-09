@@ -296,7 +296,7 @@ h1 {
 .figure .frame--kb img { width: min(36vw, 12rem); }
 .figure img, .figure .frame { border-radius: 14px; width: 100%; }
 .figure figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.9375rem; max-width: 42rem; }
-.figure--dark img { background: #050506; image-rendering: pixelated; }
+.figure--dark img { background: #050506; }
 
 /* body: text column plus a sticky contents list on wide screens */
 .doc { display: grid; gap: 2rem; }
