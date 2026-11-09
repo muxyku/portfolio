@@ -21,8 +21,8 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header wrap">
-    <p class="name"><a href="./" aria-current="page">max liu</a></p>
+  <header class="site-header wide">
+    <p class="name"><a href="index.html" aria-current="page">max liu</a></p>
     <div class="header-end">
       <nav aria-label="Elsewhere">
         <ul>
@@ -38,49 +38,49 @@
   </header>
 
   <main id="main">
-    <section class="intro wrap" aria-labelledby="intro-title">
+    <section class="intro wide" aria-labelledby="intro-title">
       <h1 id="intro-title">hi, im max.</h1>
       <p>im in my second year of computing science at SIT in singapore, on the joint degree with the university of glasgow. i mostly build things that run in a browser.</p>
-      <p>each project has its own page on how i built it and the stuff thats still wrong with it.</p>
+      <p>open a project to see how i built it and the stuff thats still wrong with it.</p>
     </section>
 
-    <section class="wrap" aria-labelledby="work-title">
-      <h2 id="work-title" class="section-title">projects</h2>
-      <ul class="entries">
-        <li class="entry">
+    <section class="projects" aria-labelledby="work-title">
+      <h2 id="work-title" class="section-title wide">projects</h2>
+      <ul class="shelf" tabindex="0" aria-label="Projects, scroll sideways for more">
+        <li class="card">
           <picture class="thumb thumb--fireplace">
             <source media="(prefers-reduced-motion: reduce)" srcset="img/fireplace-thumb-still.webp">
             <img src="img/fireplace-thumb.webp" width="640" height="400" alt="" decoding="async">
           </picture>
-          <div>
-            <h3><a href="projects/endless-fireplace/">endless fireplace</a></h3>
-            <p class="summary">a fireplace that never goes out, drawn like an old ps2 game. hand written webgl2, no image files, and an hour of real recorded sound that never repeats.</p>
-            <p class="meta">solo · nov 2026 · typescript, webgl2</p>
-          </div>
+          <h3><a href="projects/endless-fireplace/index.html">endless fireplace</a></h3>
+          <p class="summary">a fireplace that never goes out, drawn like an old ps2 game. hand written webgl2, no image files, and an hour of real recorded sound that never repeats.</p>
+          <p class="meta">typescript · webgl2 · node</p>
         </li>
-        <li class="entry">
+        <li class="card">
           <picture class="thumb thumb--kb">
             <source media="(prefers-reduced-motion: reduce)" srcset="img/kb-thumb-still.webp">
             <img src="img/kb-thumb.webp" width="640" height="400" alt="" loading="lazy" decoding="async">
           </picture>
-          <div>
-            <h3><a href="projects/knowledge-bank/">community knowledge bank</a></h3>
-            <p class="summary">turns notes and pdfs into a swipeable feed of cards and quizzes. every card quotes its source word for word, or it gets dropped.</p>
-            <p class="meta">6 hour hackathon · team of 3 · oct 2026 · next.js</p>
-          </div>
+          <h3><a href="projects/knowledge-bank/index.html">community knowledge bank</a></h3>
+          <p class="summary">tiktok for learning. it turns notes and pdfs into a swipeable feed of cards and quizzes, and every card quotes its source word for word.</p>
+          <p class="meta">hackathon · team of 4 · next.js</p>
         </li>
       </ul>
     </section>
 
-    <section class="about wrap" aria-labelledby="about-title">
+    <section class="about wide" aria-labelledby="about-title">
       <h2 id="about-title" class="section-title">about</h2>
       <p>second year, BSc (Hons) computing science, SIT and the university of glasgow. based in singapore.</p>
-      <p>the easiest way to reach me is <a href="https://www.linkedin.com/in/max-liu-a9bbb5215/">a message on linkedin</a>. my code is on <a href="https://github.com/muxyku">github</a>.</p>
+      <p>the easiest way to reach me is a message on
+        <a class="brand-link" href="https://www.linkedin.com/in/max-liu-a9bbb5215/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>linkedin</a>.
+        my code is on
+        <a class="brand-link" href="https://github.com/muxyku"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>github</a>.
+      </p>
     </section>
   </main>
 
-  <footer class="site-footer wrap">
-    <p>no frameworks, no tracking. just html, css and a few lines of js for the dark mode button.</p>
+  <footer class="site-footer wide">
+    <p>© 2026 Max Liu · Singapore</p>
   </footer>
 </body>
 </html>
