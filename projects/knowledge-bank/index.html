@@ -6,7 +6,7 @@
   <title>Community Knowledge Bank · Max Liu</title>
   <meta name="description" content="A six-hour hackathon app that turns open learning material into a swipeable feed of cards and quizzes, where every card quotes its source word for word. What I built and how it works.">
   <meta name="color-scheme" content="light dark">
-  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script>(function(){var t=null;try{t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark'){localStorage.setItem('theme',t)}else{t=localStorage.getItem('theme')}}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.theme=t})()</script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="Community Knowledge Bank">
   <meta property="og:description" content="Notes and PDFs turned into a swipeable feed of cards that quote their source.">
