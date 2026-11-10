@@ -41,7 +41,7 @@
     <article>
       <div class="wide article">
         <div class="article-main">
-          <p class="crumb"><a href="../../index.html">← All projects</a></p>
+          <p class="crumb"><a href="../../index.html">← All Projects</a></p>
           <header class="page-head">
             <h1>Community Knowledge Bank</h1>
             <p class="lede">TikTok for learning. It turns open learning material into a swipeable feed of short cards and quizzes, free for anyone. You paste in notes or drop in a PDF, and it makes cards out of it.</p>
@@ -57,11 +57,11 @@
             <figcaption>Left: picking topics, swiping through the feed, then tapping Source to see the quote in the original text. Right: the first step of uploading.</figcaption>
           </figure>
           <div class="prose">
-            <h2 id="the-idea">The idea</h2>
+            <h2 id="the-idea">The Idea</h2>
             <p>Courses on sites like Coursera cost a few hundred dollars a year, but a lot of the material people learn from is already open. We wanted to turn that open material into something as easy to get through as a social feed, for free.</p>
             <p>The catch with generating cards from text is that they can be wrong. So the main rule was: every card quotes the exact passage it came from, and that quote is checked against the source word for word. If it isn't there, the card is dropped. You can always tap "Source" to see the passage it came from.</p>
 
-            <h2 id="how-it-works">How it works</h2>
+            <h2 id="how-it-works">How It Works</h2>
             <ol>
               <li><strong>Upload.</strong> Paste text, or pick a .md, .txt or .pdf file, then add tags and a licence.</li>
               <li><strong>Split.</strong> The text is split into chunks, breaking at headings where possible.</li>
@@ -72,7 +72,7 @@
             </ol>
             <p>Checking a quote "word for word" is harder than it sounds with PDFs. The text is normalised first: curly quotes become straight ones, runs of whitespace collapse, soft hyphens are removed, and words split across lines like <code>photo-</code><code>synthesis</code> are joined back together. It also keeps a map back to the original positions, so the source link lands on the right passage.</p>
 
-            <h2 id="what-i-built">What I built</h2>
+            <h2 id="what-i-built">What I Built</h2>
             <p>We split the work into lanes so we wouldn't step on each other's toes, and I had Lane C. These are the parts that were mine.</p>
 
             <h3>Upload</h3>
@@ -102,13 +102,13 @@
               <li>The stats page, which compares the cost of learning here with paying for a course, and shows generation numbers. When there's no real data yet, it shows a dash instead of a zero, so it never displays a number nobody measured.</li>
             </ul>
 
-            <h3>Making it feel like an app</h3>
+            <h3>Making It Feel Like an App</h3>
             <ul>
               <li>A lighter, thumb-friendly pass over the whole mobile layout: a bottom tab bar, swipe-up sheets, toasts and tap feedback.</li>
               <li>The colour theme.</li>
             </ul>
 
-            <h3>The non-LLM generator</h3>
+            <h3>The Non-LLM Generator</h3>
             <p>So that teammates could test without an API key, there's a mock generator. The first version simply took the first few "sentences" of each chunk, so credit lines and links became cards, and PDFs broke mid-sentence.</p>
             <p>I rewrote it to find actual facts:</p>
             <ul>
@@ -121,7 +121,7 @@
             <p>The card text is copied word for word, so every quote still passes the same check as the real generator.</p>
 
             <aside class="known" aria-labelledby="known-title">
-              <h2 id="known-title">Known issues</h2>
+              <h2 id="known-title">Known Issues</h2>
               <ul>
                 <li>We planned a table of real generation cost and time per bank but ran out of time, so it never got measured numbers.</li>
                 <li>The non-LLM generator picks sentences; it doesn't understand them. The cards are accurate, but some are dull.</li>
@@ -134,15 +134,15 @@
           <div class="side-inner">
             <dl class="facts facts--side">
               <dt>Team</dt><dd>Four people. I handled upload, discovery, trust and stats.</dd>
-              <dt>Built with</dt><dd><ul class="tags"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind</li><li>Supabase</li><li>Gemini</li></ul></dd>
+              <dt>Built With</dt><dd><ul class="tags"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind</li><li>Supabase</li><li>Gemini</li></ul></dd>
             </dl>
             <nav class="toc" aria-label="On this page">
-              <p class="toc-title">On this page</p>
+              <p class="toc-title">On This Page</p>
               <ol>
-                <li><a href="#the-idea">The idea</a></li>
-                <li><a href="#how-it-works">How it works</a></li>
-                <li><a href="#what-i-built">What I built</a></li>
-                <li><a href="#known-title">Known issues</a></li>
+                <li><a href="#the-idea">The Idea</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#what-i-built">What I Built</a></li>
+                <li><a href="#known-title">Known Issues</a></li>
               </ol>
             </nav>
           </div>

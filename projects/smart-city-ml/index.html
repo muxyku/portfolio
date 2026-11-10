@@ -41,7 +41,7 @@
     <article>
       <div class="wide article">
         <div class="article-main">
-          <p class="crumb"><a href="../../index.html">← All projects</a></p>
+          <p class="crumb"><a href="../../index.html">← All Projects</a></p>
           <header class="page-head">
             <h1>Smart City ML Pipeline</h1>
             <p class="lede">A Python pipeline that takes a road network and produces a mapped dataset of lanes, signs, traffic lights, crossings and bus stops. It combines OpenStreetMap, street-level photos from Mapillary and vision-language models, and gives every value a confidence score.</p>
@@ -54,11 +54,11 @@
             <figcaption>The output map for the Punggol sample area: roads coloured by confidence, and every detected object clickable for its full record.</figcaption>
           </figure>
           <div class="prose">
-            <h2 id="the-problem">The problem</h2>
+            <h2 id="the-problem">The Problem</h2>
             <p>This was a group project with a real client who needed road data for a whole city: lane counts, signs, traffic lights, crossings and so on. Nobody can survey that by hand. Our approach was to combine what's already mapped in OpenStreetMap with what can be seen in street-level photos, and to use vision-language models to read the photos.</p>
             <p>I built the ML side: the pipeline that goes from the client's road network to the final dataset, plus the tests, the model comparison and a review of the risks in our design.</p>
 
-            <h2 id="how-it-works">How it works</h2>
+            <h2 id="how-it-works">How It Works</h2>
             <ol>
               <li><strong>Roads.</strong> Load the client's GeoJSON (an area or their own road network) and match each link to OpenStreetMap, carrying over its tags. Segments are split wherever the lane count, one-way status or name changes.</li>
               <li><strong>Photos.</strong> Find Mapillary images along each road through its vector tiles and Graph API, then assign each one to a segment. Photos taken against the direction of a one-way road are penalised, since on a dual carriageway the nearest road is often the wrong side.</li>
@@ -69,16 +69,16 @@
             </ol>
             <p>Every step saves a checkpoint, so a run that fails halfway can simply be re-run, and model calls that already succeeded are never paid for twice.</p>
 
-            <h2 id="locating-objects">Locating objects from photos</h2>
+            <h2 id="locating-objects">Locating Objects from Photos</h2>
             <p>A single photo tells you the direction to an object, not how far away it is. So when two or more photos see the same object, the pipeline intersects their sight lines to place it, accurate to about 10 m. When only one photo sees it, the object is placed a fixed distance along that line and labelled as bearing-only, with about 25 m precision, so nobody mistakes a guess for a measurement.</p>
             <p>Not every Mapillary image is a 360° panorama. Many are phone or action-camera photos, some with fisheye lenses. Panoramas are split into views; ordinary photos are sent as they are. A fisheye photo's pixel columns don't map cleanly to compass bearings, so only calibrated photos are used for locating objects, and the lens is corrected in the bearing maths.</p>
 
-            <h2 id="confidence">The confidence score</h2>
+            <h2 id="confidence">The Confidence Score</h2>
             <p>The confidence score isn't the model's own opinion of itself. Each source (OpenStreetMap, Mapillary, each photo the model read) has a reliability, and the score combines them:</p>
             <pre><code>confidence = 100 × noisy_or(agreeing) × (1 − 0.5 × noisy_or(disagreeing))</code></pre>
             <p>The important detail is that the model not seeing a one-way sign counts as no evidence, not as disagreement. Only a real contradiction, like the model counting three lanes where OpenStreetMap says two, lowers the score. On the map, roads are green at 70 and above, orange from 40 and red below that.</p>
 
-            <h2 id="comparing-models">Comparing models</h2>
+            <h2 id="comparing-models">Comparing Models</h2>
             <p>The same 25 views, prompt and answer key were run through four models: a 3B Qwen model running locally through Ollama, GPT-5.4-mini, Gemini Flash and GPT-5.5. I also set up a Colab notebook so anyone could test a local model on a free GPU.</p>
             <ul>
               <li><strong>Gemini Flash</strong> placed its boxes most precisely, with perfect precision on signs and lights in this set, but it missed more than it found and was slow on the free tier.</li>
@@ -88,11 +88,11 @@
             </ul>
             <p>No single model was best at everything, which is why the pipeline keeps the provider configurable and the comparison repeatable.</p>
 
-            <h2 id="testing">Testing and cost control</h2>
+            <h2 id="testing">Testing and Cost Control</h2>
             <p>The README walks through seven levels of testing, each only needing the previous one to pass: offline tests on synthetic data with a mock model, an environment check, live smoke tests, a step-by-step run on a small area, a capped model trial, a full run, and finally accuracy against hand-labelled views. The offline suite runs the whole pipeline in about five seconds without keys or internet.</p>
             <p>Calls scale with segments × photos per segment × views per photo, so the cost is worked out from measured tokens per view rather than guessed. The pipeline also handles Gemini's free-tier rate limits and falls back across Overpass servers when one is down.</p>
 
-            <h2 id="reviewing-the-design">Reviewing the design</h2>
+            <h2 id="reviewing-the-design">Reviewing the Design</h2>
             <p>While building it, I wrote a review of the ML section of our report, listing the decisions we needed from the client and the risks in the plan. A few of them changed the design:</p>
             <ul>
               <li>The cost estimate counted 40,000 images, but four views per panorama means 160,000 model calls.</li>
@@ -103,7 +103,7 @@
             </ul>
 
             <aside class="known" aria-labelledby="known-title">
-              <h2 id="known-title">Known issues</h2>
+              <h2 id="known-title">Known Issues</h2>
               <ul>
                 <li>Imagery is patchy: in the Punggol sample only 14 of 85 road segments had any photos, so most values there still come from OpenStreetMap alone.</li>
                 <li>The model comparison used a small test set of 25 views, and Gemini had only answered 20 of them when the scorecard was saved.</li>
@@ -117,20 +117,20 @@
           <div class="side-inner">
             <dl class="facts facts--side">
               <dt>Team</dt><dd>Group project. I built the ML pipeline.</dd>
-              <dt>Built with</dt><dd><ul class="tags"><li>Python</li><li>OSMnx</li><li>GeoPandas</li><li>OpenCV</li><li>Pydantic</li><li>Gemini</li><li>OpenAI</li><li>Ollama</li><li>pytest</li></ul></dd>
+              <dt>Built With</dt><dd><ul class="tags"><li>Python</li><li>OSMnx</li><li>GeoPandas</li><li>OpenCV</li><li>Pydantic</li><li>Gemini</li><li>OpenAI</li><li>Ollama</li><li>pytest</li></ul></dd>
               <dt>Size</dt><dd>About 3,000 lines of Python, with 44 tests</dd>
             </dl>
             <nav class="toc" aria-label="On this page">
-              <p class="toc-title">On this page</p>
+              <p class="toc-title">On This Page</p>
               <ol>
-                <li><a href="#the-problem">The problem</a></li>
-                <li><a href="#how-it-works">How it works</a></li>
-                <li><a href="#locating-objects">Locating objects from photos</a></li>
-                <li><a href="#confidence">The confidence score</a></li>
-                <li><a href="#comparing-models">Comparing models</a></li>
-                <li><a href="#testing">Testing and cost control</a></li>
-                <li><a href="#reviewing-the-design">Reviewing the design</a></li>
-                <li><a href="#known-title">Known issues</a></li>
+                <li><a href="#the-problem">The Problem</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#locating-objects">Locating Objects from Photos</a></li>
+                <li><a href="#confidence">The Confidence Score</a></li>
+                <li><a href="#comparing-models">Comparing Models</a></li>
+                <li><a href="#testing">Testing and Cost Control</a></li>
+                <li><a href="#reviewing-the-design">Reviewing the Design</a></li>
+                <li><a href="#known-title">Known Issues</a></li>
               </ol>
             </nav>
           </div>
