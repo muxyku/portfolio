@@ -713,3 +713,7 @@ body { background: transparent; }
     mask-composite: intersect;
   }
 }
+
+/* safety net: nothing should ever make the page scroll sideways. `clip` (unlike `hidden`)
+   doesn't create a scroll container, so the sticky panel on article pages keeps working */
+html, body { overflow-x: clip; }
