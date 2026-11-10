@@ -717,3 +717,19 @@ body { background: transparent; }
 /* safety net: nothing should ever make the page scroll sideways. `clip` (unlike `hidden`)
    doesn't create a scroll container, so the sticky panel on article pages keeps working */
 html, body { overflow-x: clip; }
+
+/* ---------- intro with avatar ---------- */
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 3rem; padding-bottom: 0; }
+.intro-text { padding-bottom: 3.5rem; }
+.intro-avatar {
+  width: clamp(13rem, 22vw, 19rem); height: auto;
+  /* the image ends at the shoulders; fade that cut so it settles into the page */
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent);
+  user-select: none;
+}
+@media (max-width: 40rem) {
+  .intro { grid-template-columns: 1fr; }
+  .intro-avatar { order: -1; width: 7.5rem; margin-bottom: 0.25rem; }
+  .intro-text { padding-bottom: 3rem; }
+}
