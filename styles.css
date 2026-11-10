@@ -690,38 +690,26 @@ pre code { background: none; padding: 0; font-size: inherit; }
 .carousel-btn:disabled { opacity: 0.35; cursor: default; }
 @media (prefers-reduced-motion: reduce) { .carousel-dot::before { transition: none; } }
 
-/* ---------- contour map background (home page) ---------- */
+/* ---------- contour lines behind the intro (home page) ---------- */
 /* the canvas sits between the page colour (on html) and the content (on a transparent body) */
 html { background: var(--surface); }
 body { background: transparent; }
 .bg-canvas {
-  position: fixed; inset: 0;
-  width: 100%; height: 100%;
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100vh; /* contour.js sets the real height: down to just past the intro */
   pointer-events: none;
   z-index: -1;
+  /* fade out at the bottom so it never ends on a hard line */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 9rem), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 9rem), transparent);
 }
-/* the middle of the page covers it so the content reads cleanly; fades at both edges */
-.cover { position: relative; background: var(--surface); padding-block: 1px; }
-.cover::before, .cover::after {
-  content: ""; position: absolute; left: 0; right: 0; height: 5rem; pointer-events: none;
+/* on wide screens the text sits on the left, so the lines fade back there and stay clearer
+   in the open space on the right */
+@media (min-width: 64rem) {
+  .bg-canvas {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 9rem), transparent), linear-gradient(to right, rgb(0 0 0 / 0.35) 15%, rgb(0 0 0 / 0.5) 45%, #000 70%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 9rem), transparent), linear-gradient(to right, rgb(0 0 0 / 0.35) 15%, rgb(0 0 0 / 0.5) 45%, #000 70%);
+    mask-composite: intersect;
+  }
 }
-.cover::before { bottom: 100%; background: linear-gradient(to bottom, transparent, var(--surface)); }
-.cover::after { top: 100%; background: linear-gradient(to top, transparent, var(--surface)); }
-/* start contact below the fade so its heading stays readable */
-.cover + .contact { padding-top: 5rem; }
-/* grey labels over the pattern would dip below 4.5:1 where they cross a character,
-   so the small text in the patterned parts uses the main text colour */
-.contact .section-title, .watched .section-title, .posters .stars, .site-footer { color: var(--ink); }
-/* recently watched and the footer sit on a solid background too; the pattern only frames contact */
-.watched, .site-footer { position: relative; background: var(--surface); }
-.watched { padding-top: 3rem; margin-bottom: 0; padding-bottom: 3rem; }
-.watched::before {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 5rem; pointer-events: none;
-  background: linear-gradient(to bottom, transparent, var(--surface));
-}
-/* full-bleed: paint the surface colour out to both edges of the window */
-.watched, .site-footer { box-shadow: 0 0 0 100vmax var(--surface); clip-path: inset(0 -100vmax); }
-.watched::before { left: -100vmax; right: -100vmax; }
-.watched { clip-path: inset(-5rem -100vmax 0 -100vmax); }
-/* back on a solid background, so these can use the softer grey again */
-.watched .section-title, .posters .stars, .site-footer { color: var(--muted); }

@@ -1,4 +1,4 @@
-// Topographic contour lines for the home page background, with a magnifying-lens bend
+// Topographic contour lines behind the home page intro, with a magnifying-lens bend
 // around the mouse. Lines are generated once (seeded, so the map is the same every visit)
 // with marching squares; each frame only re-projects the points near the cursor.
 // Static on touch screens and with reduced motion. No libraries.
@@ -82,8 +82,8 @@
   function readColours() {
     ink = getComputedStyle(root).getPropertyValue('--ink').trim() || '#000';
     var dark = root.dataset.theme ? root.dataset.theme === 'dark' : darkMq.matches;
-    alphaThin = dark ? 0.13 : 0.11;
-    alphaBold = dark ? 0.22 : 0.19;
+    alphaThin = dark ? 0.08 : 0.07;
+    alphaBold = dark ? 0.14 : 0.12;
   }
   function stroke(arr, alpha, width) {
     ctx.beginPath();
@@ -126,19 +126,18 @@
   function lensAllowed() { return finePointer.matches && !reduce.matches; }
   window.addEventListener('pointermove', function (e) {
     if (!lensAllowed() || e.pointerType === 'touch') return;
-    // the middle of the page covers the canvas, so only bend lines where they can be seen
-    var under = document.elementFromPoint(e.clientX, e.clientY);
-    var covered = under && under.closest && under.closest('.cover, .watched, .site-footer');
-    if (lens.s < 0.01 && target === 0) { lens.x = e.clientX; lens.y = e.clientY; }
-    mouse.x = e.clientX; mouse.y = e.clientY;
-    target = covered ? 0 : 1;
+    // the canvas scrolls with the page, so work in page coordinates
+    var x = e.clientX, y = e.clientY + window.scrollY;
+    if (lens.s < 0.01 && target === 0) { lens.x = x; lens.y = y; }
+    mouse.x = x; mouse.y = y;
+    target = y < H ? 1 : 0;
     kick();
   }, { passive: true });
   document.addEventListener('pointerleave', function () { target = 0; kick(); });
 
   // pause when nothing patterned is on screen or the tab is hidden
   var shown = new Set();
-  var zones = [document.querySelector('.intro'), document.getElementById('contact')].filter(Boolean);
+  var zones = [document.querySelector('.intro')].filter(Boolean);
   if ('IntersectionObserver' in window && zones.length) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) shown.add(e.target); else shown.delete(e.target); });
@@ -149,23 +148,32 @@
   }
 
   // ---- setup, resize, theme ---------------------------------------------------------------------
+  // the canvas covers the top of the page down to just past the intro, and scrolls with it
+  var intro = document.querySelector('.intro');
+  function heroBottom() {
+    return intro ? Math.ceil(intro.getBoundingClientRect().bottom + window.scrollY + 48) : window.innerHeight;
+  }
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth; H = window.innerHeight;
+    W = document.documentElement.clientWidth; H = heroBottom();
+    canvas.style.height = H + 'px';
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     build(); readColours(); draw();
   }
-  var pending = 0, lastW = 0;
-  window.addEventListener('resize', function () {
-    // phones fire resize when the address bar hides; only rebuild on a real width change
-    if (window.innerWidth === lastW && Math.abs(window.innerHeight - H) < 120) return;
+  var pending = 0, lastW = 0, lastH = 0;
+  function maybeResize() {
+    // phones fire resize when the address bar hides; only rebuild if the hero really changed size
+    var w = document.documentElement.clientWidth, h = heroBottom();
+    if (w === lastW && Math.abs(h - lastH) < 4) return;
     cancelAnimationFrame(pending);
-    pending = requestAnimationFrame(function () { lastW = window.innerWidth; resize(); });
-  });
+    pending = requestAnimationFrame(function () { lastW = w; lastH = h; resize(); });
+  }
+  window.addEventListener('resize', maybeResize);
+  if ('ResizeObserver' in window && intro) new ResizeObserver(maybeResize).observe(intro);
   function retheme() { readColours(); draw(); }
   new MutationObserver(retheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   darkMq.addEventListener('change', retheme);
 
-  lastW = window.innerWidth;
   resize();
+  lastW = W; lastH = H;
 })();
