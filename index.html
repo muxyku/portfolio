@@ -21,8 +21,10 @@
   <script src="https://cdn.jsdelivr.net/npm/embla-carousel@8.5.2/embla-carousel.umd.js" defer></script>
   <script src="carousel.js" defer></script>
   <script src="motion.js" defer></script>
+  <script src="ascii-bg.js" defer></script>
 </head>
 <body>
+  <canvas class="ascii-bg" aria-hidden="true"></canvas>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header wide">
@@ -50,6 +52,7 @@
       <p data-reveal>I've interned in mobile development and business analysis, and I like taking the lead on team projects, from planning through to delivery. Below are some things I've built and how I built them.</p>
     </section>
 
+    <div class="cover">
     <section id="projects" class="projects section" aria-labelledby="work-title">
       <h2 id="work-title" class="section-title wide">Projects</h2>
       <div class="wide">
@@ -200,6 +203,8 @@
         </li>
       </ol>
     </section>
+
+    </div>
 
     <section id="contact" class="wide section contact" aria-labelledby="contact-title">
       <h2 id="contact-title" class="section-title">Contact</h2>

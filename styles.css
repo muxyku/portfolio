@@ -689,3 +689,26 @@ pre code { background: none; padding: 0; font-size: inherit; }
 .carousel-btn:hover:not(:disabled) { background: var(--panel); }
 .carousel-btn:disabled { opacity: 0.35; cursor: default; }
 @media (prefers-reduced-motion: reduce) { .carousel-dot::before { transition: none; } }
+
+/* ---------- dithered ascii background (home page) ---------- */
+/* the canvas sits between the page colour (on html) and the content (on a transparent body) */
+html { background: var(--surface); }
+body { background: transparent; }
+.ascii-bg {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+/* the middle of the page covers it so the content reads cleanly; fades at both edges */
+.cover { position: relative; background: var(--surface); padding-block: 1px; }
+.cover::before, .cover::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 5rem; pointer-events: none;
+}
+.cover::before { bottom: 100%; background: linear-gradient(to bottom, transparent, var(--surface)); }
+.cover::after { top: 100%; background: linear-gradient(to top, transparent, var(--surface)); }
+/* start contact below the fade so its heading stays readable */
+.cover + .contact { padding-top: 5rem; }
+/* grey labels over the pattern would dip below 4.5:1 where they cross a character,
+   so the small text in the patterned parts uses the main text colour */
+.contact .section-title, .watched .section-title, .posters .stars, .site-footer { color: var(--ink); }
