@@ -712,3 +712,16 @@ body { background: transparent; }
 /* grey labels over the pattern would dip below 4.5:1 where they cross a character,
    so the small text in the patterned parts uses the main text colour */
 .contact .section-title, .watched .section-title, .posters .stars, .site-footer { color: var(--ink); }
+/* recently watched and the footer sit on a solid background too; the pattern only frames contact */
+.watched, .site-footer { position: relative; background: var(--surface); }
+.watched { padding-top: 3rem; margin-bottom: 0; padding-bottom: 3rem; }
+.watched::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 5rem; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--surface));
+}
+/* full-bleed: paint the surface colour out to both edges of the window */
+.watched, .site-footer { box-shadow: 0 0 0 100vmax var(--surface); clip-path: inset(0 -100vmax); }
+.watched::before { left: -100vmax; right: -100vmax; }
+.watched { clip-path: inset(-5rem -100vmax 0 -100vmax); }
+/* back on a solid background, so these can use the softer grey again */
+.watched .section-title, .posters .stars, .site-footer { color: var(--muted); }
