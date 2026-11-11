@@ -776,3 +776,30 @@ html, body { overflow-x: clip; }
 .intro-facts svg { width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .intro-actions { margin-top: 1.75rem; }
 .intro h1 { max-width: 22ch; text-wrap: balance; }
+
+/* ---------- second critique pass ---------- */
+/* section headings: read as chapters on a long page */
+.section-title {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.section-title.wide { margin-bottom: 1.25rem; }
+.section { margin-bottom: 6rem; }
+/* recently watched stays deliberately quiet */
+.watched .section-title { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.02em; color: var(--muted); margin-bottom: 0.5rem; }
+
+/* project cards: meta line pinned to the bottom so it lines up across the row */
+.carousel-track > .card { display: flex; flex-direction: column; }
+.card .summary { flex: 1 0 auto; }
+.card .meta { margin-top: 0.25rem; }
+
+/* nav: quieter links, underline on hover */
+.site-header nav a { text-decoration: none; }
+.site-header nav a:hover, .site-header nav a:focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+
+/* ratings: no text below 12px */
+.posters .stars { font-size: 0.75rem; }
+.section-title.wide { margin: 0 auto 1.25rem; }
