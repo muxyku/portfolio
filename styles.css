@@ -775,3 +775,4 @@ html, body { overflow-x: clip; }
 .intro-facts strong { color: var(--ink); font-weight: 600; margin-right: 0.15rem; }
 .intro-facts svg { width: 1.25rem; height: 1.25rem; margin-top: 0.1rem; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .intro-actions { margin-top: 1.75rem; }
+.intro h1 { max-width: 22ch; text-wrap: balance; }
