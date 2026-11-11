@@ -787,7 +787,7 @@ html, body { overflow-x: clip; }
   color: var(--ink);
 }
 .section-title.wide { margin-bottom: 1.25rem; }
-.section { margin-bottom: 6rem; }
+.section { margin-bottom: 3.5rem; }
 /* recently watched stays deliberately quiet */
 .watched .section-title { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.02em; color: var(--muted); margin-bottom: 0.5rem; }
 
@@ -803,3 +803,6 @@ html, body { overflow-x: clip; }
 /* ratings: no text below 12px */
 .posters .stars { font-size: 0.75rem; }
 .section-title.wide { margin: 0 auto 1.25rem; }
+@media (max-width: 40rem) { .section { margin-bottom: 2.75rem; } }
+/* filled nodes so the network icon reads clearly at 32px */
+.skill-icon circle { fill: var(--panel); }
