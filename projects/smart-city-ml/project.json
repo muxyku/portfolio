@@ -21,7 +21,7 @@
     "bg": "#e9e4d6"
   },
   "media": {
-    "html": "<figure class=\"figure\">\n            <picture>\n              <source media=\"(prefers-reduced-motion: reduce)\" srcset=\"{up}img/ml-clip-still.webp\">\n              <img src=\"{up}img/ml-clip.webp\" width=\"960\" height=\"600\" alt=\"The pipeline's output map of Punggol, Singapore. Roads are coloured by confidence and detected objects are coloured dots. The map zooms into a junction and opens the record for a traffic light.\" decoding=\"async\">\n            </picture>\n            <figcaption>The output map for the Punggol sample area: roads coloured by confidence, and every detected object clickable for its full record.</figcaption>\n          </figure>"
+    "html": "<figure class=\"figure\">\n            <picture>\n              <source media=\"(prefers-reduced-motion: reduce)\" srcset=\"{up}img/ml-clip-still.webp\">\n              <img src=\"{up}img/ml-clip.webp\" width=\"960\" height=\"600\" alt=\"The pipeline&#39;s output map of Onahama, Japan. Roads are coloured by confidence and detected objects are coloured dots. The map zooms into the busiest junction and opens the record for a traffic light.\" decoding=\"async\">\n            </picture>\n            <figcaption>The output map for Onahama, Japan: 211 objects found across 176 roads, using Mapillary and Google Street View photos. Roads are coloured by confidence, and every object is clickable for its full record.</figcaption>\n          </figure>"
   },
   "facts": [
     [
