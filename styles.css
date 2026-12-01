@@ -831,3 +831,11 @@ html, body { overflow-x: clip; }
 .side-links { margin: 0 0 1.1rem; }
 .side-links .button { text-decoration: none; }
 .figure .pair { margin-top: 0.75rem; max-width: 42rem; }
+.side-link {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  min-height: 2rem; padding: 0.2rem 0.75rem;
+  border: 1px solid var(--rule); border-radius: 999px;
+  font-size: 0.875rem; font-weight: 600; text-decoration: none; color: var(--ink);
+}
+.side-link:hover { background: var(--surface); }
+.side-link svg { width: 0.95rem; height: 0.95rem; flex: none; }

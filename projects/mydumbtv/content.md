@@ -28,7 +28,7 @@ What's new is a set of PowerShell scripts for TCL Google TVs, a package list I t
 4. **Restart and check.** One TCL service switched itself back on at every start, so it's now kept from running in the background instead.
 5. **Block ad servers, replace YouTube's ads, turn the microphone off, swap the home screen,** then take another snapshot of the finished state.
 
-## Porting the Home Screen to Google TV
+## The Google TV Home Screen {#home-screen}
 
 dumbtv home is a small open-source launcher in plain Java. On a Fire TV it takes over the Home button with an accessibility service that waits for Amazon's home screen and covers it. My patch teaches it the same trick on Google TV:
 

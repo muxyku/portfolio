@@ -2,23 +2,51 @@
   "title": "mydumbtv",
   "summary": "Takes the ads, tracking, always-listening microphone and cluttered home screen out of a TCL Google TV, over ADB with no root. Every change is logged and can be undone.",
   "team": "Personal Project",
-  "stack": ["PowerShell", "ADB", "Java"],
-  "categories": ["systems"],
+  "stack": [
+    "PowerShell",
+    "ADB",
+    "Java"
+  ],
+  "categories": [
+    "systems"
+  ],
   "featured": true,
   "order": 2,
   "date": "2026-12",
   "description": "How I cleaned up a TCL Google TV over ADB: ads, tracking and the microphone switched off, a faster home screen, and snapshots that undo every change. Built on dumbtv.",
   "ogDescription": "Ads, tracking and the always-listening mic taken out of a TCL Google TV, with every change undoable.",
   "lede": "A set of scripts that takes the ads, the tracking, the always-listening microphone and the cluttered home screen out of a TCL Google TV. It works over ADB, doesn't need root, and every change it makes is logged so it can be undone.",
-  "thumb": { "anim": "img/dtv-thumb.webp", "still": "img/dtv-thumb-still.webp", "bg": "#3a1d22" },
+  "thumb": {
+    "anim": "img/dtv-thumb.webp",
+    "still": "img/dtv-thumb-still.webp",
+    "bg": "#3a1d22"
+  },
   "media": {
     "html": "<figure class=\"figure\">\n            <img src=\"{up}img/dtv-home.webp\" width=\"1280\" height=\"720\" alt=\"The new home screen on the TV: a large clock and date, Options and Settings buttons, a row of pinned apps (SmartTube, Netflix, Disney+, Google Play Store, Quick panel, TV, YouTube) and an All Apps row below.\" decoding=\"async\">\n            <div class=\"pair\">\n              <img src=\"{up}img/dtv-all-apps.webp\" width=\"1280\" height=\"720\" alt=\"The All Apps screen, a grid of every installed app.\" loading=\"lazy\" decoding=\"async\">\n              <img src=\"{up}img/dtv-options.webp\" width=\"1280\" height=\"720\" alt=\"The Options screen for changing colours, layout, tile size, background and app order.\" loading=\"lazy\" decoding=\"async\">\n            </div>\n            <figcaption>The home screen on my TCL G05, with All Apps and Options below. It has no internet permission.</figcaption>\n          </figure>"
   },
   "facts": [
-    ["Team", "Just me, building on [dumbtv](https://github.com/humblemuzzu/dumbtv) by @humblemuzzu"],
-    ["Built With", ["PowerShell", "ADB", "Java", "Android 11"]],
-    ["Size", "About 370 lines of PowerShell and a 330-line launcher patch"],
-    ["Tested On", "TCL Smart TV Pro G05, Android 11"]
+    [
+      "Built With",
+      [
+        "PowerShell",
+        "ADB",
+        "Java",
+        "Android 11"
+      ]
+    ],
+    [
+      "Size",
+      "About 370 lines of PowerShell, plus a 330-line launcher patch"
+    ],
+    [
+      "Tested On",
+      "TCL Smart TV Pro G05, Android 11"
+    ]
   ],
-  "links": [{ "label": "Source on GitHub", "url": "https://github.com/muxyku/mydumbtv" }]
+  "links": [
+    {
+      "label": "Source",
+      "url": "https://github.com/muxyku/mydumbtv"
+    }
+  ]
 }
