@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mydumbtv · Max Liu</title>
+  <meta name="description" content="How I cleaned up a TCL Google TV over ADB: ads, tracking and the microphone switched off, a faster home screen, and snapshots that undo every change. Built on dumbtv.">
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){var t=null;try{t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark'){localStorage.setItem('theme',t)}else{t=localStorage.getItem('theme')}}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.theme=t})()</script>
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="mydumbtv">
+  <meta property="og:description" content="Ads, tracking and the always-listening mic taken out of a TCL Google TV, with every change undoable.">
+  <meta property="og:image" content="https://muxyku.github.io/portfolio/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css?v=4c657fc">
+  <script src="../../theme.js?v=4c657fc" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header wide">
+    <p class="name"><a href="../../index.html">Max Liu</a></p>
+    <div class="header-end">
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="../../index.html#projects">Projects</a></li>
+          <li><a href="../../index.html#expertise">Expertise</a></li>
+          <li><a href="../../index.html#journey">Journey</a></li>
+          <li><a href="../../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a8.5 8.5 0 1 0 11 11z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <div class="wide article">
+        <div class="article-main">
+          <p class="crumb"><a href="../index.html">← All Projects</a></p>
+          <header class="page-head">
+            <h1>mydumbtv</h1>
+            <p class="lede">A set of scripts that takes the ads, the tracking, the always-listening microphone and the cluttered home screen out of a TCL Google TV. It works over ADB, doesn't need root, and every change it makes is logged so it can be undone.</p>
+          </header>
+          <figure class="figure">
+            <img src="../../img/dtv-home.webp" width="1280" height="720" alt="The new home screen on the TV: a large clock and date, Options and Settings buttons, a row of pinned apps (SmartTube, Netflix, Disney+, Google Play Store, Quick panel, TV, YouTube) and an All Apps row below." decoding="async">
+            <div class="pair">
+              <img src="../../img/dtv-all-apps.webp" width="1280" height="720" alt="The All Apps screen, a grid of every installed app." loading="lazy" decoding="async">
+              <img src="../../img/dtv-options.webp" width="1280" height="720" alt="The Options screen for changing colours, layout, tile size, background and app order." loading="lazy" decoding="async">
+            </div>
+            <figcaption>The home screen on my TCL G05, with All Apps and Options below. It has no internet permission.</figcaption>
+          </figure>
+          <div class="prose">
+            <h2 id="where-it-comes-from">Where It Comes From</h2>
+            <p>mydumbtv started from <a href="https://github.com/humblemuzzu/dumbtv" rel="noopener">dumbtv</a> by @humblemuzzu, which cleans up Fire TVs and stops when it finds anything else. Its docs explain that Android TV and Google TV sets can be cleaned up the same way by hand, and its device catalog had a note from an owner of my exact TV, a TCL G05.</p>
+            <p>I read through dumbtv first, then brought its ideas over:</p>
+            <ul>
+              <li>Apps are switched off, never deleted, and every change has a way back.</li>
+              <li>Its Android TV package notes and never-disable list were the starting point for my lists.</li>
+              <li>It warns that the Google TV home can't safely be switched off on a G05, so I left it alone.</li>
+              <li>Its home screen, dumbtv home, runs here with a patch I wrote to add Google TV support.</li>
+            </ul>
+            <p>What's new is a set of PowerShell scripts for TCL Google TVs, a package list I tested on the G05, the microphone shutdown, snapshots you can restore, notes on TCL's quirks, and the Google TV and smooth-scrolling changes to the home screen.</p>
+            <h2 id="what-it-does">What It Does</h2>
+            <ul>
+              <li><strong>Ads and tracking.</strong> Switches off about 20 packages, including Google's feedback and attribution services, TCL's promo rows and consent tracker, TCL Guard's reporting services and Google's ambient screensaver. They're switched off, not removed, and can be switched back on.</li>
+              <li><strong>Microphone.</strong> Switches off the Google Assistant and TCL's mic manager, and takes microphone permission away from the Google TV home and the Assistant on every user profile.</li>
+              <li><strong>DNS.</strong> Points Android's built-in Private DNS at an ad-blocking resolver over an encrypted connection, so there's no extra app to keep running.</li>
+              <li><strong>YouTube.</strong> Installs SmartTube from a pinned release after checking its SHA-256 checksum. The stock YouTube app stays, because casting from a phone needs it.</li>
+              <li><strong>Home screen.</strong> dumbtv home shows your apps, inputs, Live TV and a clock, has no internet permission, and glides smoothly between rows.</li>
+              <li><strong>Undo.</strong> <code>snapshot.ps1</code> saves the TV's state and <code>restore.ps1</code> puts it back to any snapshot.</li>
+            </ul>
+            <h2 id="how-i-worked">How I Worked</h2>
+            <ol>
+              <li><strong>Read before touching anything.</strong> A snapshot saves the package lists, settings, app-ops and microphone grants first.</li>
+              <li><strong>Check the TV for anything suspicious.</strong> Which apps can install other apps, which have accessibility, device admin, VPN or notification access, and what's in the Download folder. Only Downloader could install apps, and the cleanup takes that away.</li>
+              <li><strong>Switch off ads, tracking and clutter</strong> from a commented package list, where each line says what the package does and what you'd lose without it.</li>
+              <li><strong>Restart and check.</strong> One TCL service switched itself back on at every start, so it's now kept from running in the background instead.</li>
+              <li><strong>Block ad servers, replace YouTube's ads, turn the microphone off, swap the home screen,</strong> then take another snapshot of the finished state.</li>
+            </ol>
+            <h2 id="porting-the-home-screen-to-google-tv">Porting the Home Screen to Google TV</h2>
+            <p>dumbtv home is a small open-source launcher in plain Java. On a Fire TV it takes over the Home button with an accessibility service that waits for Amazon's home screen and covers it. My patch teaches it the same trick on Google TV:</p>
+            <ul>
+              <li>It watches for Google TV's home as well as Amazon's.</li>
+              <li>It takes over once after the TV starts, because Google TV draws its home before accessibility services are running, so no event ever reports it.</li>
+              <li>It retries that takeover for up to 90 seconds, because Android 11 blocks the start while the TV is still busy booting. The retries stop as soon as you open an app.</li>
+              <li>The Live TV tile opens TCL's TV app as well as Amazon's.</li>
+              <li>A new <code>Glide</code> class eases the page and each row to the focused tile over 260 ms. It keeps its own clock, so it stays smooth even with system animations turned down.</li>
+            </ul>
+            <p>The service only receives window-change events, so it learns which screen opened and can't see anything on it. I chose not to give it access to key presses, even though that would catch one edge case, to keep what it can see that small.</p>
+            <h2 id="tcl-quirks">TCL Quirks</h2>
+            <ul>
+              <li><strong>TclAppBoot blocks background services.</strong> TCL won't start an app's service unless that app has the <code>APP_AUTO_START</code> app-op, so the installer grants it to the launcher.</li>
+              <li><strong>The power button only puts the TV to sleep.</strong> Apps stay in memory, so a real restart is Settings &gt; System &gt; Restart.</li>
+              <li><strong>There's a second user profile.</strong> Permissions are per user, so the microphone is revoked for both.</li>
+            </ul>
+            <aside class="known" aria-labelledby="known-title">
+              <h2 id="known-title">Known Issues</h2>
+            <ul>
+              <li>Pressing Home while Google TV's own home is already in front doesn't send an event, so it isn't caught. That only happens before the first takeover, and the takeover after a restart covers it.</li>
+              <li>ADB over the network isn't encrypted on this TV, so debugging should be switched off again when you're done.</li>
+              <li>Snapshots and the change log contain private details like the TV's serial number and Wi-Fi name, so they're kept out of git and shouldn't be published.</li>
+              <li>It's only been tested on one TV, a TCL G05 on Android 11. Other TCL builds may behave differently.</li>
+            </ul>
+            </aside>
+          </div>
+        </div>
+        <aside class="side" aria-label="Project details">
+          <div class="side-inner">
+            <dl class="facts facts--side">
+              <dt>Team</dt><dd>Just me, building on <a href="https://github.com/humblemuzzu/dumbtv" rel="noopener">dumbtv</a> by @humblemuzzu</dd>
+              <dt>Built With</dt><dd><ul class="tags"><li>PowerShell</li><li>ADB</li><li>Java</li><li>Android 11</li></ul></dd>
+              <dt>Size</dt><dd>About 370 lines of PowerShell and a 330-line launcher patch</dd>
+              <dt>Tested On</dt><dd>TCL Smart TV Pro G05, Android 11</dd>
+            </dl>
+            <p class="side-links"><a class="button" href="https://github.com/muxyku/mydumbtv" rel="noopener">Source on GitHub</a></p>
+            <nav class="toc" aria-label="On this page">
+              <p class="toc-title">On This Page</p>
+              <ol>
+                <li><a href="#where-it-comes-from">Where It Comes From</a></li>
+                <li><a href="#what-it-does">What It Does</a></li>
+                <li><a href="#how-i-worked">How I Worked</a></li>
+                <li><a href="#porting-the-home-screen-to-google-tv">Porting the Home Screen to Google TV</a></li>
+                <li><a href="#tcl-quirks">TCL Quirks</a></li>
+                <li><a href="#known-title">Known Issues</a></li>
+              </ol>
+            </nav>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer wide">
+    <p>© 2026 Max Liu · Singapore</p>
+  </footer>
+</body>
+</html>

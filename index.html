@@ -15,13 +15,13 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=99f275e">
-  <script src="theme.js?v=99f275e" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4c657fc">
+  <script src="theme.js?v=4c657fc" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/embla-carousel@8.5.2/embla-carousel.umd.js" defer></script>
-  <script src="carousel.js?v=99f275e" defer></script>
-  <script src="motion.js?v=99f275e" defer></script>
-  <script src="contour.js?v=99f275e" defer></script>
+  <script src="carousel.js?v=4c657fc" defer></script>
+  <script src="motion.js?v=4c657fc" defer></script>
+  <script src="contour.js?v=4c657fc" defer></script>
 </head>
 <body>
   <canvas class="bg-canvas" aria-hidden="true"></canvas>
@@ -70,17 +70,27 @@
         <div class="carousel" data-carousel>
           <div class="carousel-viewport" tabindex="0" aria-label="Projects">
             <ul class="carousel-track">
-              <li class="card" data-reveal>
-                <picture class="thumb thumb--fireplace">
+              <!-- projects:start -->
+              <li class="card" data-reveal data-categories="web">
+                <picture class="thumb" style="background:#050506">
                   <source media="(prefers-reduced-motion: reduce)" srcset="img/fireplace-thumb-still.webp">
-                  <img src="img/fireplace-thumb.webp" width="640" height="400" alt="" decoding="async">
+                  <img src="img/fireplace-thumb.webp" width="832" height="520" alt="" decoding="async">
                 </picture>
                 <h3><a href="projects/endless-fireplace/index.html">Endless Fireplace</a></h3>
                 <p class="summary">A fireplace that never goes out, drawn like an old PS2 game. Hand-written WebGL2, no image files, and an hour of real recorded sound that never repeats.</p>
                 <p class="meta">Personal Project · TypeScript, WebGL2, Node.js</p>
               </li>
-              <li class="card" data-reveal>
-                <picture class="thumb thumb--map">
+              <li class="card" data-reveal data-categories="systems">
+                <picture class="thumb" style="background:#3a1d22">
+                  <source media="(prefers-reduced-motion: reduce)" srcset="img/dtv-thumb-still.webp">
+                  <img src="img/dtv-thumb.webp" width="832" height="520" alt="" loading="lazy" decoding="async">
+                </picture>
+                <h3><a href="projects/mydumbtv/index.html">mydumbtv</a></h3>
+                <p class="summary">Takes the ads, tracking, always-listening microphone and cluttered home screen out of a TCL Google TV, over ADB with no root. Every change is logged and can be undone.</p>
+                <p class="meta">Personal Project · PowerShell, ADB, Java</p>
+              </li>
+              <li class="card" data-reveal data-categories="ai-data">
+                <picture class="thumb" style="background:#e9e4d6">
                   <source media="(prefers-reduced-motion: reduce)" srcset="img/ml-thumb-still.webp">
                   <img src="img/ml-thumb.webp" width="832" height="520" alt="" loading="lazy" decoding="async">
                 </picture>
@@ -88,16 +98,17 @@
                 <p class="summary">Turns a road network into a mapped dataset of lanes, signs and traffic lights, using OpenStreetMap, street photos and vision-language models, with a confidence score on every value.</p>
                 <p class="meta">Group Project · Python, Gemini</p>
               </li>
-              <li class="card" data-reveal>
-                <picture class="thumb thumb--kb">
+              <li class="card" data-reveal data-categories="web mobile">
+                <picture class="thumb" style="background:#f1eadb">
                   <source media="(prefers-reduced-motion: reduce)" srcset="img/kb-thumb-still.webp">
-                  <img src="img/kb-thumb.webp" width="640" height="400" alt="" loading="lazy" decoding="async">
+                  <img src="img/kb-thumb.webp" width="832" height="520" alt="" loading="lazy" decoding="async">
                 </picture>
                 <h3><a href="projects/knowledge-bank/index.html">Community Knowledge Bank</a></h3>
                 <p class="summary">TikTok for learning, built in a six-hour hackathon. It turns notes and PDFs into a swipeable feed of cards and quizzes, and every card quotes its source word for word.</p>
                 <p class="meta">Team of 4 · Next.js, Supabase</p>
               </li>
-      </ul>
+              <!-- projects:end -->
+            </ul>
           </div>
           <div class="carousel-controls" hidden>
             <div class="carousel-dots" role="group" aria-label="Choose a page of projects"></div>
@@ -108,6 +119,7 @@
           </div>
         </div>
       </div>
+      <p class="wide see-all"><a href="projects/index.html">See All Projects <span aria-hidden="true">→</span></a></p>
     </section>
 
     <section id="expertise" class="wide section" aria-labelledby="expertise-title">

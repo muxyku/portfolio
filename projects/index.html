@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Projects · Max Liu</title>
+  <meta name="description" content="Every project by Max Liu, with how each one was built.">
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){var t=null;try{t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark'){localStorage.setItem('theme',t)}else{t=localStorage.getItem('theme')}}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.theme=t})()</script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="All Projects · Max Liu">
+  <meta property="og:description" content="Every project by Max Liu, with how each one was built.">
+  <meta property="og:image" content="https://muxyku.github.io/portfolio/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=4c657fc">
+  <script src="../theme.js?v=4c657fc" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header wide">
+    <p class="name"><a href="../index.html">Max Liu</a></p>
+    <div class="header-end">
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="../index.html#projects">Projects</a></li>
+          <li><a href="../index.html#expertise">Expertise</a></li>
+          <li><a href="../index.html#journey">Journey</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a8.5 8.5 0 1 0 11 11z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wide all-projects" aria-labelledby="all-title">
+      <p class="crumb"><a href="../index.html">← Home</a></p>
+      <h1 id="all-title">All Projects</h1>
+      <div class="chips" role="group" aria-label="Filter projects" hidden>
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-filter="web" aria-pressed="false">Web</button>
+          <button class="chip" type="button" data-filter="ai-data" aria-pressed="false">AI &amp; Data</button>
+          <button class="chip" type="button" data-filter="systems" aria-pressed="false">Systems</button>
+          <button class="chip" type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
+      </div>
+      <p class="filter-count" aria-live="polite">4 projects</p>
+      <ul class="project-grid">
+        <li class="card" data-reveal data-categories="web">
+          <picture class="thumb" style="background:#050506">
+            <source media="(prefers-reduced-motion: reduce)" srcset="../img/fireplace-thumb-still.webp">
+            <img src="../img/fireplace-thumb.webp" width="832" height="520" alt="" decoding="async">
+          </picture>
+          <h3><a href="../projects/endless-fireplace/index.html">Endless Fireplace</a></h3>
+          <p class="summary">A fireplace that never goes out, drawn like an old PS2 game. Hand-written WebGL2, no image files, and an hour of real recorded sound that never repeats.</p>
+          <p class="meta">Personal Project · TypeScript, WebGL2, Node.js</p>
+        </li>
+        <li class="card" data-reveal data-categories="systems">
+          <picture class="thumb" style="background:#3a1d22">
+            <source media="(prefers-reduced-motion: reduce)" srcset="../img/dtv-thumb-still.webp">
+            <img src="../img/dtv-thumb.webp" width="832" height="520" alt="" decoding="async">
+          </picture>
+          <h3><a href="../projects/mydumbtv/index.html">mydumbtv</a></h3>
+          <p class="summary">Takes the ads, tracking, always-listening microphone and cluttered home screen out of a TCL Google TV, over ADB with no root. Every change is logged and can be undone.</p>
+          <p class="meta">Personal Project · PowerShell, ADB, Java</p>
+        </li>
+        <li class="card" data-reveal data-categories="ai-data">
+          <picture class="thumb" style="background:#e9e4d6">
+            <source media="(prefers-reduced-motion: reduce)" srcset="../img/ml-thumb-still.webp">
+            <img src="../img/ml-thumb.webp" width="832" height="520" alt="" decoding="async">
+          </picture>
+          <h3><a href="../projects/smart-city-ml/index.html">Smart City ML Pipeline</a></h3>
+          <p class="summary">Turns a road network into a mapped dataset of lanes, signs and traffic lights, using OpenStreetMap, street photos and vision-language models, with a confidence score on every value.</p>
+          <p class="meta">Group Project · Python, Gemini</p>
+        </li>
+        <li class="card" data-reveal data-categories="web mobile">
+          <picture class="thumb" style="background:#f1eadb">
+            <source media="(prefers-reduced-motion: reduce)" srcset="../img/kb-thumb-still.webp">
+            <img src="../img/kb-thumb.webp" width="832" height="520" alt="" loading="lazy" decoding="async">
+          </picture>
+          <h3><a href="../projects/knowledge-bank/index.html">Community Knowledge Bank</a></h3>
+          <p class="summary">TikTok for learning, built in a six-hour hackathon. It turns notes and PDFs into a swipeable feed of cards and quizzes, and every card quotes its source word for word.</p>
+          <p class="meta">Team of 4 · Next.js, Supabase</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var box = document.querySelector('.chips'); if (!box) return;
+      var cards = document.querySelectorAll('.project-grid .card');
+      var count = document.querySelector('.filter-count');
+      box.hidden = false;
+      box.addEventListener('click', function (e) {
+        var b = e.target.closest('.chip'); if (!b) return;
+        var f = b.dataset.filter, n = 0;
+        box.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); });
+        cards.forEach(function (c) {
+          var show = f === 'all' || (' ' + c.dataset.categories + ' ').indexOf(' ' + f + ' ') >= 0;
+          c.hidden = !show; if (show) n++;
+        });
+        count.textContent = n + (n === 1 ? ' project' : ' projects');
+      });
+    })();
+  </script>
+
+  <footer class="site-footer wide">
+    <p>© 2026 Max Liu · Singapore</p>
+  </footer>
+</body>
+</html>

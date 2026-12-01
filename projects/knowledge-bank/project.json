@@ -1,0 +1,44 @@
+{
+  "title": "Community Knowledge Bank",
+  "summary": "TikTok for learning, built in a six-hour hackathon. It turns notes and PDFs into a swipeable feed of cards and quizzes, and every card quotes its source word for word.",
+  "team": "Team of 4",
+  "stack": [
+    "Next.js",
+    "Supabase"
+  ],
+  "categories": [
+    "web",
+    "mobile"
+  ],
+  "featured": true,
+  "order": 4,
+  "date": "2026-10",
+  "description": "A six-hour hackathon app that turns open learning material into a swipeable feed of cards and quizzes, where every card quotes its source word for word. What I built and how it works.",
+  "ogDescription": "Notes and PDFs turned into a swipeable feed of cards that quote their source.",
+  "lede": "TikTok for learning, built by a team of four in a six-hour hackathon. It turns open learning material into a swipeable feed of short cards and quizzes, free for anyone. You paste in notes or drop in a PDF, and it makes cards out of it.",
+  "thumb": {
+    "anim": "img/kb-thumb.webp",
+    "still": "img/kb-thumb-still.webp",
+    "bg": "#f1eadb"
+  },
+  "media": {
+    "html": "<figure class=\"figure\">\n            <div class=\"frame frame--kb\">\n              <picture>\n                <source media=\"(prefers-reduced-motion: reduce)\" srcset=\"{up}img/kb-feed-780.webp\">\n                <img src=\"{up}img/kb-clip.webp\" width=\"480\" height=\"1038\" alt=\"On a phone: picking topics, then swiping up through the feed of cards, each with its source quote under it.\" decoding=\"async\">\n              </picture>\n              <img src=\"{up}img/kb-upload-780.webp\" width=\"780\" height=\"1688\" loading=\"lazy\" decoding=\"async\" alt=\"Step 1 of 2 of the upload flow: a large text box to paste notes into, or a drop zone for a .md, .txt or .pdf file.\">\n            </div>\n            <figcaption>Left: picking topics, swiping through the feed, then tapping Source to see the quote in the original text. Right: the first step of uploading.</figcaption>\n          </figure>"
+  },
+  "facts": [
+    [
+      "Team",
+      "Four people. I handled upload, discovery, trust and stats."
+    ],
+    [
+      "Built With",
+      [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind",
+        "Supabase",
+        "Gemini"
+      ]
+    ]
+  ]
+}

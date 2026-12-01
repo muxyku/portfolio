@@ -1,0 +1,43 @@
+{
+  "title": "Endless Fireplace",
+  "summary": "A fireplace that never goes out, drawn like an old PS2 game. Hand-written WebGL2, no image files, and an hour of real recorded sound that never repeats.",
+  "team": "Personal Project",
+  "stack": [
+    "TypeScript",
+    "WebGL2",
+    "Node.js"
+  ],
+  "categories": [
+    "web"
+  ],
+  "featured": true,
+  "order": 1,
+  "date": "2026-11",
+  "description": "How I built a fireplace website that never goes out: hand-written WebGL2 made to look like a PS2 game, textures painted in code, and an hour of real recordings that never repeats.",
+  "ogDescription": "A fireplace that never goes out, drawn like an old PS2 game.",
+  "lede": "A website that's just a fireplace that never goes out. You pick a stone fireplace, a wood stove or a campfire in the woods, turn on rain or forest sounds if you want, and leave it running.",
+  "thumb": {
+    "anim": "img/fireplace-thumb.webp",
+    "still": "img/fireplace-thumb-still.webp",
+    "bg": "#050506"
+  },
+  "media": {
+    "html": "<figure class=\"figure figure--dark\">\n            <picture>\n              <source media=\"(prefers-reduced-motion: reduce)\" srcset=\"{up}img/fireplace-1600.webp\">\n              <img src=\"{up}img/fireplace-clip.webp\" width=\"960\" height=\"600\" alt=\"The stone fireplace burning, then the settings menu opens and the scene crossfades to a wood stove and then to a campfire in a foggy forest at night.\" decoding=\"async\">\n            </picture>\n            <figcaption>Switching between the three scenes from the settings menu. Each one crossfades in already burning.</figcaption>\n          </figure>"
+  },
+  "facts": [
+    [
+      "Built With",
+      [
+        "TypeScript",
+        "Vite",
+        "WebGL2",
+        "Node.js",
+        "FFmpeg"
+      ]
+    ],
+    [
+      "Size",
+      "About 5,500 lines, with no engine and no 3D or image libraries"
+    ]
+  ]
+}

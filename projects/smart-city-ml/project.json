@@ -1,0 +1,50 @@
+{
+  "title": "Smart City ML Pipeline",
+  "summary": "Turns a road network into a mapped dataset of lanes, signs and traffic lights, using OpenStreetMap, street photos and vision-language models, with a confidence score on every value.",
+  "team": "Group Project",
+  "stack": [
+    "Python",
+    "Gemini"
+  ],
+  "categories": [
+    "ai-data"
+  ],
+  "featured": true,
+  "order": 3,
+  "date": "2026-10",
+  "description": "A Python pipeline that turns a road network into a mapped dataset of lanes, signs, traffic lights and crossings, using OpenStreetMap, Mapillary street photos and vision-language models.",
+  "ogDescription": "From a road network to a dataset of lanes, signs and lights, using street photos and vision-language models.",
+  "lede": "A Python pipeline that takes a road network and produces a mapped dataset of lanes, signs, traffic lights, crossings and bus stops. It combines OpenStreetMap, street-level photos from Mapillary and vision-language models, and gives every value a confidence score.",
+  "thumb": {
+    "anim": "img/ml-thumb.webp",
+    "still": "img/ml-thumb-still.webp",
+    "bg": "#e9e4d6"
+  },
+  "media": {
+    "html": "<figure class=\"figure\">\n            <picture>\n              <source media=\"(prefers-reduced-motion: reduce)\" srcset=\"{up}img/ml-clip-still.webp\">\n              <img src=\"{up}img/ml-clip.webp\" width=\"960\" height=\"600\" alt=\"The pipeline's output map of Punggol, Singapore. Roads are coloured by confidence and detected objects are coloured dots. The map zooms into a junction and opens the record for a traffic light.\" decoding=\"async\">\n            </picture>\n            <figcaption>The output map for the Punggol sample area: roads coloured by confidence, and every detected object clickable for its full record.</figcaption>\n          </figure>"
+  },
+  "facts": [
+    [
+      "Team",
+      "Group project. I built the ML pipeline."
+    ],
+    [
+      "Built With",
+      [
+        "Python",
+        "OSMnx",
+        "GeoPandas",
+        "OpenCV",
+        "Pydantic",
+        "Gemini",
+        "OpenAI",
+        "Ollama",
+        "pytest"
+      ]
+    ],
+    [
+      "Size",
+      "About 3,000 lines of Python, with 44 tests"
+    ]
+  ]
+}

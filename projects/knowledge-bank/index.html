@@ -13,8 +13,8 @@
   <meta property="og:image" content="https://muxyku.github.io/portfolio/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../styles.css?v=99f275e">
-  <script src="../../theme.js?v=99f275e" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=4c657fc">
+  <script src="../../theme.js?v=4c657fc" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +41,7 @@
     <article>
       <div class="wide article">
         <div class="article-main">
-          <p class="crumb"><a href="../../index.html">← All Projects</a></p>
+          <p class="crumb"><a href="../index.html">← All Projects</a></p>
           <header class="page-head">
             <h1>Community Knowledge Bank</h1>
             <p class="lede">TikTok for learning, built by a team of four in a six-hour hackathon. It turns open learning material into a swipeable feed of short cards and quizzes, free for anyone. You paste in notes or drop in a PDF, and it makes cards out of it.</p>
@@ -59,8 +59,7 @@
           <div class="prose">
             <h2 id="the-idea">The Idea</h2>
             <p>Courses on sites like Coursera cost a few hundred dollars a year, but a lot of the material people learn from is already open. We wanted to turn that open material into something as easy to get through as a social feed, for free.</p>
-            <p>The catch with generating cards from text is that they can be wrong. So the main rule was: every card quotes the exact passage it came from, and that quote is checked against the source word for word. If it isn't there, the card is dropped. You can always tap "Source" to see the passage it came from.</p>
-
+            <p>The catch with generating cards from text is that they can be wrong. So the main rule was: every card quotes the exact passage it came from, and that quote is checked against the source word for word. If it isn't there, the card is dropped. You can always tap &quot;Source&quot; to see the passage it came from.</p>
             <h2 id="how-it-works">How It Works</h2>
             <ol>
               <li><strong>Upload.</strong> Paste text, or pick a .md, .txt or .pdf file, then add tags and a licence.</li>
@@ -70,63 +69,55 @@
               <li><strong>Stream.</strong> Cards appear on screen as they're made, so you watch the bank fill up instead of staring at a spinner.</li>
               <li><strong>Review.</strong> New uploads stay pending until someone on the review team approves them.</li>
             </ol>
-            <p>Checking a quote "word for word" is harder than it sounds with PDFs. The text is normalised first: curly quotes become straight ones, runs of whitespace collapse, soft hyphens are removed, and words split across lines like <code>photo-</code><code>synthesis</code> are joined back together. It also keeps a map back to the original positions, so the source link lands on the right passage.</p>
-
+            <p>Checking a quote &quot;word for word&quot; is harder than it sounds with PDFs. The text is normalised first: curly quotes become straight ones, runs of whitespace collapse, soft hyphens are removed, and words split across lines like <code>photo-</code><code>synthesis</code> are joined back together. It also keeps a map back to the original positions, so the source link lands on the right passage.</p>
             <h2 id="what-i-built">What I Built</h2>
             <p>We split the work into lanes so we wouldn't step on each other's toes, and I had Lane C. These are the parts that were mine.</p>
-
             <h3>Upload</h3>
             <ul>
               <li>A two-step upload flow that takes over the full screen on a phone, with a progress bar across the top.</li>
               <li>Reading PDFs directly in the browser, so the word count and length limit apply to PDFs before anything is sent.</li>
               <li>A chip-style tag input.</li>
-              <li>Guessing the subject from your tags and title instead of making you pick from a dropdown. It uses a keyword list per subject (science, technology, business and so on), so tagging something "photosynthesis" files it under science.</li>
+              <li>Guessing the subject from your tags and title instead of making you pick from a dropdown. It uses a keyword list per subject (science, technology, business and so on), so tagging something &quot;photosynthesis&quot; files it under science.</li>
               <li>The live view while a bank generates, reading the stream of cards as they arrive.</li>
             </ul>
-
             <h3>Discovery</h3>
             <ul>
               <li>The topic picker you see on your first visit, and the filter bar for topics, level and tags.</li>
-              <li>The feed tabs (Fun facts and Video), a "Learn more" button, and a stepped quiz.</li>
+              <li>The feed tabs (Fun facts and Video), a &quot;Learn more&quot; button, and a stepped quiz.</li>
               <li>Random ordering with a seeded shuffle, so the feed is mixed up but doesn't jump around every time the page re-renders.</li>
             </ul>
-
             <h3>Trust</h3>
             <ul>
               <li>Reporting cards. Three reports from different devices remove a card from the feed. The database only allows one report per device per card, and the total is recounted rather than incremented, so two people reporting at once can't lose a report.</li>
               <li>Rating a whole bank with a thumbs up or down, shown as an accuracy percentage.</li>
             </ul>
-
             <h3>Stats</h3>
             <ul>
               <li>The stats page, which compares the cost of learning here with paying for a course, and shows generation numbers. When there's no real data yet, it shows a dash instead of a zero, so it never displays a number nobody measured.</li>
             </ul>
-
             <h3>Making It Feel Like an App</h3>
             <ul>
               <li>A lighter, thumb-friendly pass over the whole mobile layout: a bottom tab bar, swipe-up sheets, toasts and tap feedback.</li>
               <li>The colour theme.</li>
             </ul>
-
             <h3>The Non-LLM Generator</h3>
-            <p>So that teammates could test without an API key, there's a mock generator. The first version simply took the first few "sentences" of each chunk, so credit lines and links became cards, and PDFs broke mid-sentence.</p>
+            <p>So that teammates could test without an API key, there's a mock generator. The first version simply took the first few &quot;sentences&quot; of each chunk, so credit lines and links became cards, and PDFs broke mid-sentence.</p>
             <p>I rewrote it to find actual facts:</p>
             <ul>
               <li>Skip metadata, Markdown and link-only lines.</li>
               <li>Join PDF lines back into paragraphs, since PDF text breaks at every printed line.</li>
               <li>Detect plain-text headings (a short line with no full stop that starts with a capital letter and follows a finished sentence) and use them as topics.</li>
-              <li>Split sentences without breaking on abbreviations like "e.g." or on decimals.</li>
+              <li>Split sentences without breaking on abbreviations like &quot;e.g.&quot; or on decimals.</li>
               <li>Pick the most fact-like sentences, such as those with definitions, numbers or causes, and give them short headlines.</li>
             </ul>
             <p>The card text is copied word for word, so every quote still passes the same check as the real generator.</p>
-
             <aside class="known" aria-labelledby="known-title">
               <h2 id="known-title">Known Issues</h2>
-              <ul>
-                <li>We planned a table of real generation cost and time per bank but ran out of time, so it never got measured numbers.</li>
-                <li>The non-LLM generator picks sentences; it doesn't understand them. The cards are accurate, but some are dull.</li>
-                <li>Demo mode keeps everything in memory, so it resets on restart and can't back a public site. The real version needs the Supabase database set up.</li>
-              </ul>
+            <ul>
+              <li>We planned a table of real generation cost and time per bank but ran out of time, so it never got measured numbers.</li>
+              <li>The non-LLM generator picks sentences; it doesn't understand them. The cards are accurate, but some are dull.</li>
+              <li>Demo mode keeps everything in memory, so it resets on restart and can't back a public site. The real version needs the Supabase database set up.</li>
+            </ul>
             </aside>
           </div>
         </div>
