@@ -22,11 +22,15 @@ What's new is a set of PowerShell scripts for TCL Google TVs, a package list I t
 
 ## How It Works {#how-it-works}
 
-1. **Read before touching anything.** A snapshot saves the package lists, settings, app-ops and microphone grants first.
-2. **Check the TV for anything suspicious.** Which apps can install other apps, which have accessibility, device admin, VPN or notification access, and what's in the Download folder. Only Downloader could install apps, and the cleanup takes that away.
-3. **Switch off ads, tracking and clutter** from a commented package list, where each line says what the package does and what you'd lose without it.
-4. **Restart and check.** One TCL service switched itself back on at every start, so it's now kept from running in the background instead.
-5. **Block ad servers, replace YouTube's ads, turn the microphone off, swap the home screen,** then take another snapshot of the finished state.
+1. **Snapshot first.** `snapshot.ps1` saves the TV's package lists, settings, app permissions and microphone grants, so `restore.ps1` can put the TV back to this point at any time.
+2. **Check for anything suspicious.** It looks at which apps can install other apps, which ones have accessibility, device admin, VPN or notification access, and what's in the Download folder. Only Downloader could install apps, and the cleanup takes that ability away.
+3. **Switch off the clutter.** `cleanup.ps1` goes through a commented package list. Each line says what the package does and what you'd lose without it, and every package it switches off can be switched back on.
+4. **Restart and check.** After a restart, `com.tcl.usercenter`, one of TCL's account services, was back on. It switches itself on every time the TV starts, so the cleanup blocks it from running in the background, and that holds after a restart.
+5. **Block ad servers.** Android's built-in Private DNS points at an ad-blocking resolver over an encrypted connection.
+6. **Add SmartTube.** It's installed from a pinned release after its SHA-256 checksum is checked, and it plays YouTube without the ads.
+7. **Turn off the microphone.** The Google Assistant and TCL's mic manager are switched off, and the Google TV home and the Assistant lose microphone permission on every user profile.
+8. **Swap the home screen.** dumbtv home takes over with my Google TV patch.
+9. **Snapshot again.** A second snapshot saves the finished state.
 
 ## The Google TV Home Screen {#home-screen}
 

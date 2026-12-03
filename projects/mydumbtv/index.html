@@ -76,11 +76,15 @@
             </ul>
             <h2 id="how-it-works">How It Works</h2>
             <ol>
-              <li><strong>Read before touching anything.</strong> A snapshot saves the package lists, settings, app-ops and microphone grants first.</li>
-              <li><strong>Check the TV for anything suspicious.</strong> Which apps can install other apps, which have accessibility, device admin, VPN or notification access, and what's in the Download folder. Only Downloader could install apps, and the cleanup takes that away.</li>
-              <li><strong>Switch off ads, tracking and clutter</strong> from a commented package list, where each line says what the package does and what you'd lose without it.</li>
-              <li><strong>Restart and check.</strong> One TCL service switched itself back on at every start, so it's now kept from running in the background instead.</li>
-              <li><strong>Block ad servers, replace YouTube's ads, turn the microphone off, swap the home screen,</strong> then take another snapshot of the finished state.</li>
+              <li><strong>Snapshot first.</strong> <code>snapshot.ps1</code> saves the TV's package lists, settings, app permissions and microphone grants, so <code>restore.ps1</code> can put the TV back to this point at any time.</li>
+              <li><strong>Check for anything suspicious.</strong> It looks at which apps can install other apps, which ones have accessibility, device admin, VPN or notification access, and what's in the Download folder. Only Downloader could install apps, and the cleanup takes that ability away.</li>
+              <li><strong>Switch off the clutter.</strong> <code>cleanup.ps1</code> goes through a commented package list. Each line says what the package does and what you'd lose without it, and every package it switches off can be switched back on.</li>
+              <li><strong>Restart and check.</strong> After a restart, <code>com.tcl.usercenter</code>, one of TCL's account services, was back on. It switches itself on every time the TV starts, so the cleanup blocks it from running in the background, and that holds after a restart.</li>
+              <li><strong>Block ad servers.</strong> Android's built-in Private DNS points at an ad-blocking resolver over an encrypted connection.</li>
+              <li><strong>Add SmartTube.</strong> It's installed from a pinned release after its SHA-256 checksum is checked, and it plays YouTube without the ads.</li>
+              <li><strong>Turn off the microphone.</strong> The Google Assistant and TCL's mic manager are switched off, and the Google TV home and the Assistant lose microphone permission on every user profile.</li>
+              <li><strong>Swap the home screen.</strong> dumbtv home takes over with my Google TV patch.</li>
+              <li><strong>Snapshot again.</strong> A second snapshot saves the finished state.</li>
             </ol>
             <h2 id="home-screen">The Google TV Home Screen</h2>
             <p>dumbtv home is a small open-source launcher in plain Java. On a Fire TV it takes over the Home button with an accessibility service that waits for Amazon's home screen and covers it. My patch teaches it the same trick on Google TV:</p>
