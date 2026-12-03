@@ -260,6 +260,22 @@ h1 {
   font-size: 0.9375rem;
 }
 .site-footer p { margin: 0; }
+.site-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+.site-footer p { margin-right: auto; }
+.footer-links { display: flex; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
+.footer-links a { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; color: var(--muted); }
+.footer-links a:hover { color: var(--ink); background: var(--panel); }
+.footer-links svg { width: 1.25rem; height: 1.25rem; }
+.to-top { color: var(--muted); text-decoration: none; padding-block: 0.4rem; }
+.to-top:hover { color: var(--ink); text-decoration: underline; }
+
+/* previous and next project at the end of a write-up */
+.pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+.pager a { display: flex; flex-direction: column; gap: 0.15rem; max-width: 48%; text-decoration: none; color: var(--ink); }
+.pager-next { margin-left: auto; text-align: right; }
+.pager-label { font-size: 0.8125rem; color: var(--muted); }
+.pager-title { font-weight: 650; }
+.pager a:hover .pager-title { text-decoration: underline; }
 
 /* project pages */
 .crumb { margin: 1.5rem 0 2rem; font-size: 0.9375rem; }
