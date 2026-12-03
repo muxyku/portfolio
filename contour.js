@@ -11,7 +11,6 @@
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-  var darkMq = window.matchMedia('(prefers-color-scheme: dark)');
 
   var LEVELS = 16;          // contour levels across the field
   var INDEX_EVERY = 5;      // every 5th line is an index contour, drawn a bit heavier
@@ -81,7 +80,7 @@
   // ---- drawing ---------------------------------------------------------------------------------
   function readColours() {
     ink = getComputedStyle(root).getPropertyValue('--ink').trim() || '#000';
-    var dark = root.dataset.theme ? root.dataset.theme === 'dark' : darkMq.matches;
+    var dark = root.dataset.theme === 'dark';
     alphaThin = dark ? 0.08 : 0.07;
     alphaBold = dark ? 0.14 : 0.12;
   }
@@ -172,7 +171,6 @@
   if ('ResizeObserver' in window && intro) new ResizeObserver(maybeResize).observe(intro);
   function retheme() { readColours(); draw(); }
   new MutationObserver(retheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-  darkMq.addEventListener('change', retheme);
 
   resize();
   lastW = W; lastH = H;

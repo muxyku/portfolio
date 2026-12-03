@@ -1,14 +1,12 @@
-// Dark mode toggle. Starts on whatever your system uses and remembers it if you flip it.
+// Dark mode toggle. The site starts in light mode and remembers it if you flip it.
 // The choice also rides along in links to other pages of the site (?theme=…), because some
 // browsers give every local file its own storage, so localStorage alone doesn't carry over.
 (function () {
   var root = document.documentElement;
   var button = document.querySelector('.theme-toggle');
-  var system = window.matchMedia('(prefers-color-scheme: dark)');
 
   function isDark() {
-    var picked = root.dataset.theme;
-    return picked ? picked === 'dark' : system.matches;
+    return root.dataset.theme === 'dark';
   }
   function sync() {
     if (button) button.setAttribute('aria-pressed', String(isDark()));
@@ -39,6 +37,5 @@
     });
     button.hidden = false;
   }
-  system.addEventListener('change', sync);
   sync();
 })();

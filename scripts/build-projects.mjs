@@ -118,7 +118,7 @@ function head({ up, title, description, ogTitle, ogDescription, type = 'article'
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   ${THEME_BOOT}
   <meta property="og:type" content="${type}">
   <meta property="og:title" content="${esc(ogTitle)}">

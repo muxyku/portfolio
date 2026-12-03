@@ -1,0 +1,55 @@
+{
+  "title": "CubeLab",
+  "summary": "A free 3x3 Rubik's Cube site with a step-by-step beginner guide, every OLL and PLL on an interactive 3D cube, and a timer that keeps your times on your device.",
+  "team": "Personal Project",
+  "stack": [
+    "TypeScript",
+    "Vite",
+    "cubing.js"
+  ],
+  "categories": [
+    "web"
+  ],
+  "featured": true,
+  "order": 5,
+  "date": "2026-12",
+  "description": "How I built CubeLab, a Rubik's Cube site with a beginner guide, a 3D algorithm library and a timer, where a test cube checks every algorithm.",
+  "ogDescription": "A beginner guide, a 3D algorithm library and a timer for the 3x3 Rubik's Cube.",
+  "lede": "CubeLab is a free 3x3 Rubik's Cube site. It has a step-by-step guide for beginners, an algorithm library on an interactive 3D cube, and a timer with random-state scrambles. Everything runs in the browser, there are no accounts, and your times stay on your device.",
+  "thumb": {
+    "still": "img/cubelab-thumb.webp",
+    "bg": "#f5f5f7"
+  },
+  "media": {
+    "still": "img/cubelab-home.webp",
+    "width": 1280,
+    "height": 800,
+    "alt": "The CubeLab home page: the heading Solve the cube, step by step, buttons for Start learning and Browse algorithms, and a 3D cube beside them.",
+    "caption": "The CubeLab home page, in the default light theme."
+  },
+  "facts": [
+    [
+      "Built With",
+      [
+        "TypeScript",
+        "Vite",
+        "cubing.js",
+        "Vitest"
+      ]
+    ],
+    [
+      "Algorithms",
+      "41 F2L, 57 OLL and 21 PLL cases, plus 40 COLL and 472 ZBLL"
+    ],
+    [
+      "Pages",
+      "Learn, Algorithms and Timer"
+    ]
+  ],
+  "links": [
+    {
+      "label": "Source",
+      "url": "https://github.com/muxyku/cubelab"
+    }
+  ]
+}

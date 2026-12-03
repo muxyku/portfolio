@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CubeLab · Max Liu</title>
+  <meta name="description" content="How I built CubeLab, a Rubik's Cube site with a beginner guide, a 3D algorithm library and a timer, where a test cube checks every algorithm.">
+  <meta name="color-scheme" content="light">
+  <script>(function(){var t=null;try{t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark'){localStorage.setItem('theme',t)}else{t=localStorage.getItem('theme')}}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.theme=t})()</script>
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="CubeLab">
+  <meta property="og:description" content="A beginner guide, a 3D algorithm library and a timer for the 3x3 Rubik's Cube.">
+  <meta property="og:image" content="https://muxyku.github.io/portfolio/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css?v=7b84295">
+  <script src="../../theme.js?v=7b84295" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header wide">
+    <p class="name"><a href="../../index.html">Max Liu</a></p>
+    <div class="header-end">
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="../../index.html#projects">Projects</a></li>
+          <li><a href="../../index.html#expertise">Expertise</a></li>
+          <li><a href="../../index.html#journey">Journey</a></li>
+          <li><a href="../../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a8.5 8.5 0 1 0 11 11z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <div class="wide article">
+        <div class="article-main">
+          <p class="crumb"><a href="../index.html">← All Projects</a></p>
+          <header class="page-head">
+            <h1>CubeLab</h1>
+            <p class="lede">CubeLab is a free 3x3 Rubik's Cube site. It has a step-by-step guide for beginners, an algorithm library on an interactive 3D cube, and a timer with random-state scrambles. Everything runs in the browser, there are no accounts, and your times stay on your device.</p>
+          </header>
+          <figure class="figure">
+            <img src="../../img/cubelab-home.webp" width="1280" height="800" alt="The CubeLab home page: the heading Solve the cube, step by step, buttons for Start learning and Browse algorithms, and a 3D cube beside them." decoding="async">
+            <figcaption>The CubeLab home page, in the default light theme.</figcaption>
+          </figure>
+          <div class="prose">
+            <h2 id="what-it-does">What It Does</h2>
+            <ul>
+              <li><strong>Learn.</strong> Seven beginner steps. Each one shows a picture of what to look for, the same state on the 3D cube, and the moves to run.</li>
+              <li><strong>Algorithms.</strong> 2-look OLL and PLL, all 41 F2L cases, all 57 OLL cases, all 21 PLL cases, 40 COLL cases and 472 ZBLL cases. Pick a case to see it on the cube, replay the moves, copy them and mark your progress. Each algorithm page lists solvers who use that stage, with their current WCA world rank.</li>
+              <li><strong>Timer.</strong> WCA-style inspection, ao5, ao12 and ao100, +2 and DNF, practice scrambles for OLL and PLL, and JSON and CSV export and import.</li>
+            </ul>
+            <h2 id="how-i-built-it">How I Built It</h2>
+            <ol>
+              <li><strong>Plain code, no framework.</strong> Vite, strict TypeScript and plain DOM code, built to static files. <a href="https://js.cubing.net/cubing/" rel="noopener">cubing.js</a> provides the 3D cube, the random-state scrambles and the cube maths, and idb-keyval keeps timer data in IndexedDB.</li>
+              <li><strong>Follow how cubers learn.</strong> The layer-by-layer method comes first, then CFOP in stages. The algorithms come from widely published community lists, and the sources are credited in the README.</li>
+              <li><strong>Check the algorithms with code.</strong> <code>npm test</code> runs every algorithm on a virtual cube. OLL and PLL tests confirm that each algorithm keeps the first two layers intact and that no two cases are the same. COLL and ZBLL are checked to keep the first two layers and the edge orientation.</li>
+              <li><strong>Draw pictures from the cube state.</strong> The case thumbnails and Learn diagrams are SVG drawn from a virtual cube, so they load instantly and always match the 3D cube. Only the large cube uses WebGL, and there is one per page.</li>
+              <li><strong>Keep it light.</strong> The 3D library loads on demand, scrambles are generated in a Web Worker, and thumbnails are drawn only when they scroll into view.</li>
+            </ol>
+            <h2 id="f2l-coverage">F2L Coverage</h2>
+            <p>F2L has 41 cases, one for each distinct arrangement of a corner and its edge, up to turns of the top layer. A test confirms that all 41 are covered and that each algorithm solves exactly one slot. Some F2L algorithms were found by a search over R, U and F turns, then verified the same way.</p>
+            <h2 id="design">Design</h2>
+            <p>A light theme by default, with a dark theme you can switch to. It uses system fonts, one accent colour, and the cube's own colours as the only decoration. Colour letters can be turned on in the footer.</p>
+            <aside class="known" aria-labelledby="known-title">
+              <h2 id="known-title">Known Issues</h2>
+            <ul>
+              <li>Solver ranks come from the official WCA API and are cached for 24 hours. If the request fails, the site shows a dated snapshot instead.</li>
+              <li>The WCA doesn't record which method a competitor uses, so each solver entry links to a public source for the method claim.</li>
+            </ul>
+            </aside>
+          </div>
+        </div>
+        <aside class="side" aria-label="Project details">
+          <div class="side-inner">
+            <dl class="facts facts--side">
+              <dt>Built With</dt><dd><ul class="tags"><li>TypeScript</li><li>Vite</li><li>cubing.js</li><li>Vitest</li></ul></dd>
+              <dt>Algorithms</dt><dd>41 F2L, 57 OLL and 21 PLL cases, plus 40 COLL and 472 ZBLL</dd>
+              <dt>Pages</dt><dd>Learn, Algorithms and Timer</dd>
+            </dl>
+            <p class="side-links"><a class="side-link" href="https://github.com/muxyku/cubelab" rel="noopener">Source<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg></a></p>
+            <nav class="toc" aria-label="On this page">
+              <p class="toc-title">On This Page</p>
+              <ol>
+                <li><a href="#what-it-does">What It Does</a></li>
+                <li><a href="#how-i-built-it">How I Built It</a></li>
+                <li><a href="#f2l-coverage">F2L Coverage</a></li>
+                <li><a href="#design">Design</a></li>
+                <li><a href="#known-title">Known Issues</a></li>
+              </ol>
+            </nav>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer wide">
+    <p>© 2026 Max Liu · Singapore</p>
+  </footer>
+</body>
+</html>
