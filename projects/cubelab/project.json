@@ -49,6 +49,10 @@
   ],
   "links": [
     {
+      "label": "Live Site",
+      "url": "https://muxyku.github.io/cubelab/"
+    },
+    {
       "label": "Source",
       "url": "https://github.com/muxyku/cubelab"
     }
