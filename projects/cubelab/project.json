@@ -17,7 +17,8 @@
   "ogDescription": "A beginner guide, a 3D algorithm library and a timer for the 3x3 Rubik's Cube.",
   "lede": "CubeLab is a free 3x3 Rubik's Cube site I built. It has a step-by-step guide for beginners, an algorithm library on an interactive 3D cube, and a timer with random-state scrambles. Everything runs in your browser, and your times stay on your device.",
   "thumb": {
-    "still": "img/cubelab-thumb.webp",
+    "anim": "img/cubelab-thumb.webp",
+    "still": "img/cubelab-thumb-still.webp",
     "bg": "#f5f5f7"
   },
   "media": {
