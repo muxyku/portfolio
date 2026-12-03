@@ -1,12 +1,21 @@
 [
   {
+    "title": "The Departed",
+    "year": "2006",
+    "rating": 5,
+    "liked": true,
+    "watched": "2026-12-03",
+    "kind": "film",
+    "poster": "img/watched/00.jpg"
+  },
+  {
     "title": "Full Metal Jacket",
     "year": "1987",
     "rating": 4,
     "liked": false,
     "watched": "2026-11-18",
     "kind": "film",
-    "poster": "img/watched/00.jpg"
+    "poster": "img/watched/01.jpg"
   },
   {
     "title": "A Clockwork Orange",
@@ -15,7 +24,7 @@
     "liked": true,
     "watched": "2026-11-11",
     "kind": "film",
-    "poster": "img/watched/01.jpg"
+    "poster": "img/watched/02.jpg"
   },
   {
     "title": "The Usual Suspects",
@@ -24,7 +33,7 @@
     "liked": true,
     "watched": "2026-11-08",
     "kind": "film",
-    "poster": "img/watched/02.jpg"
+    "poster": "img/watched/03.jpg"
   },
   {
     "title": "Inglourious Basterds",
@@ -33,7 +42,7 @@
     "liked": true,
     "watched": "2026-11-02",
     "kind": "film",
-    "poster": "img/watched/03.jpg"
+    "poster": "img/watched/04.jpg"
   },
   {
     "title": "Kill Bill: Vol. 2",
@@ -42,7 +51,7 @@
     "liked": false,
     "watched": "2026-11-02",
     "kind": "film",
-    "poster": "img/watched/04.jpg"
+    "poster": "img/watched/05.jpg"
   },
   {
     "title": "Kill Bill: Vol. 1",
@@ -51,7 +60,7 @@
     "liked": false,
     "watched": "2026-11-02",
     "kind": "film",
-    "poster": "img/watched/05.jpg"
+    "poster": "img/watched/06.jpg"
   },
   {
     "title": "Pulp Fiction",
@@ -60,7 +69,7 @@
     "liked": true,
     "watched": "2026-11-02",
     "kind": "film",
-    "poster": "img/watched/06.jpg"
+    "poster": "img/watched/07.jpg"
   },
   {
     "title": "The King",
@@ -69,7 +78,7 @@
     "liked": false,
     "watched": "2026-11-02",
     "kind": "film",
-    "poster": "img/watched/07.jpg"
+    "poster": "img/watched/08.jpg"
   },
   {
     "title": "28 Years Later: The Bone Temple",
@@ -78,7 +87,7 @@
     "liked": false,
     "watched": "2026-11-02",
     "kind": "film",
-    "poster": "img/watched/08.jpg"
+    "poster": "img/watched/09.jpg"
   },
   {
     "title": "Prisoners",
@@ -87,21 +96,12 @@
     "liked": true,
     "watched": "2026-11-02",
     "kind": "film",
-    "poster": "img/watched/09.jpg"
+    "poster": "img/watched/10.jpg"
   },
   {
     "title": "Se7en",
     "year": "1995",
     "rating": 5,
-    "liked": true,
-    "watched": "2026-11-02",
-    "kind": "film",
-    "poster": "img/watched/10.jpg"
-  },
-  {
-    "title": "(500) Days of Summer",
-    "year": "2009",
-    "rating": 4,
     "liked": true,
     "watched": "2026-11-02",
     "kind": "film",
