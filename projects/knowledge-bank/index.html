@@ -62,12 +62,12 @@
             <p>The catch with generating cards from text is that they can be wrong. So the main rule was: every card quotes the exact passage it came from, and that quote is checked against the source word for word. If it isn't there, the card is dropped. You can always tap &quot;Source&quot; to see the passage it came from.</p>
             <h2 id="how-it-works">How It Works</h2>
             <ol>
-              <li><strong>Upload.</strong> Paste text, or pick a .md, .txt or .pdf file, then add tags and a licence.</li>
-              <li><strong>Split.</strong> The text is split into chunks, breaking at headings where possible.</li>
-              <li><strong>Generate.</strong> Gemini writes short cards and quiz questions for each chunk, each card with a quote. If the faster model is overloaded, it falls back to another one.</li>
-              <li><strong>Verify.</strong> Every quote is searched for in the source. Cards whose quote can't be found get one retry, then they're dropped. A quiz on a topic with no surviving cards is dropped too, since there'd be nothing to test.</li>
-              <li><strong>Stream.</strong> Cards appear on screen as they're made, so you watch the bank fill up instead of staring at a spinner.</li>
-              <li><strong>Review.</strong> New uploads stay pending until someone on the review team approves them.</li>
+              <li><strong>Upload</strong> Paste text, or pick a .md, .txt or .pdf file, then add tags and a licence.</li>
+              <li><strong>Split</strong> The text is split into chunks, breaking at headings where possible.</li>
+              <li><strong>Generate</strong> Gemini writes short cards and quiz questions for each chunk, each card with a quote. If the faster model is overloaded, it falls back to another one.</li>
+              <li><strong>Verify</strong> Every quote is searched for in the source. Cards whose quote can't be found get one retry, then they're dropped. A quiz on a topic with no surviving cards is dropped too, since there'd be nothing to test.</li>
+              <li><strong>Stream</strong> Cards appear on screen as they're made, so you watch the bank fill up instead of staring at a spinner.</li>
+              <li><strong>Review</strong> New uploads stay pending until someone on the review team approves them.</li>
             </ol>
             <p>Checking a quote &quot;word for word&quot; is harder than it sounds with PDFs. The text is normalised first: curly quotes become straight ones, runs of whitespace collapse, soft hyphens are removed, and words split across lines like <code>photo-</code><code>synthesis</code> are joined back together. It also keeps a map back to the original positions, so the source link lands on the right passage.</p>
             <h2 id="what-i-built">What I Built</h2>

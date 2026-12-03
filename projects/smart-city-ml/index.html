@@ -59,12 +59,12 @@
             <p>I built the ML side: the pipeline that goes from the client's road network to the final dataset, plus the tests, the model comparison and a review of the risks in our design.</p>
             <h2 id="how-it-works">How It Works</h2>
             <ol>
-              <li><strong>Roads.</strong> Load the client's GeoJSON (an area or their own road network) and match each link to OpenStreetMap, carrying over its tags. Segments are split wherever the lane count, one-way status or name changes.</li>
-              <li><strong>Photos.</strong> Find Mapillary images along each road through its vector tiles and Graph API, then assign each one to a segment. Photos taken against the direction of a one-way road are penalised, since on a dual carriageway the nearest road is often the wrong side.</li>
-              <li><strong>Views.</strong> Split each 360° panorama into four views (front, right, back, left) aligned to the road, not the camera, so &quot;front&quot; always looks along the street.</li>
-              <li><strong>Read.</strong> Send each view to a vision-language model with a strict JSON schema for lanes, signs, lights, crossings and bus stops, with a bounding box for every object.</li>
-              <li><strong>Fuse.</strong> Merge OpenStreetMap, Mapillary's own detections and the model's answers into one table of roads and one of features, each with a confidence score.</li>
-              <li><strong>Export.</strong> Write Excel (with a data dictionary and sources sheet), Shapefile, GeoPackage and GeoJSON, plus an interactive map for checking the results.</li>
+              <li><strong>Roads</strong> Load the client's GeoJSON (an area or their own road network) and match each link to OpenStreetMap, carrying over its tags. Segments are split wherever the lane count, one-way status or name changes.</li>
+              <li><strong>Photos</strong> Find Mapillary images along each road through its vector tiles and Graph API, then assign each one to a segment. Photos taken against the direction of a one-way road are penalised, since on a dual carriageway the nearest road is often the wrong side.</li>
+              <li><strong>Views</strong> Split each 360° panorama into four views (front, right, back, left) aligned to the road, not the camera, so &quot;front&quot; always looks along the street.</li>
+              <li><strong>Read</strong> Send each view to a vision-language model with a strict JSON schema for lanes, signs, lights, crossings and bus stops, with a bounding box for every object.</li>
+              <li><strong>Fuse</strong> Merge OpenStreetMap, Mapillary's own detections and the model's answers into one table of roads and one of features, each with a confidence score.</li>
+              <li><strong>Export</strong> Write Excel (with a data dictionary and sources sheet), Shapefile, GeoPackage and GeoJSON, plus an interactive map for checking the results.</li>
             </ol>
             <p>Every step saves a checkpoint, so a run that fails halfway can simply be re-run, and model calls that already succeeded are never paid for twice.</p>
             <h2 id="locating-objects">Locating Objects from Photos</h2>

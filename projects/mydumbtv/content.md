@@ -13,24 +13,24 @@ What's new is a set of PowerShell scripts for TCL Google TVs, a package list I t
 
 ## What It Does
 
-- **Ads and tracking.** Switches off about 20 packages, including Google's feedback and attribution services, TCL's promo rows and consent tracker, TCL Guard's reporting services and Google's ambient screensaver. They're switched off, not removed, and can be switched back on.
-- **Microphone.** Switches off the Google Assistant and TCL's mic manager, and takes microphone permission away from the Google TV home and the Assistant on every user profile.
-- **DNS.** Points Android's built-in Private DNS at an ad-blocking resolver over an encrypted connection, so there's no extra app to keep running.
-- **YouTube.** Installs SmartTube from a pinned release after checking its SHA-256 checksum. The stock YouTube app stays, because casting from a phone needs it.
-- **Home screen.** dumbtv home shows your apps, inputs, Live TV and a clock, has no internet permission, and glides smoothly between rows.
-- **Undo.** `snapshot.ps1` saves the TV's state and `restore.ps1` puts it back to any snapshot.
+- **Ads and tracking** Switches off about 20 packages, including Google's feedback and attribution services, TCL's promo rows and consent tracker, TCL Guard's reporting services and Google's ambient screensaver. They're switched off, not removed, and can be switched back on.
+- **Microphone** Switches off the Google Assistant and TCL's mic manager, and takes microphone permission away from the Google TV home and the Assistant on every user profile.
+- **DNS** Points Android's built-in Private DNS at an ad-blocking resolver over an encrypted connection, so there's no extra app to keep running.
+- **YouTube** Installs SmartTube from a pinned release after checking its SHA-256 checksum. The stock YouTube app stays, because casting from a phone needs it.
+- **Home screen** dumbtv home shows your apps, inputs, Live TV and a clock, has no internet permission, and glides smoothly between rows.
+- **Undo** `snapshot.ps1` saves the TV's state and `restore.ps1` puts it back to any snapshot.
 
 ## How It Works {#how-it-works}
 
-1. **Snapshot first.** `snapshot.ps1` saves the TV's package lists, settings, app permissions and microphone grants, so `restore.ps1` can put the TV back to this point at any time.
-2. **Check for anything suspicious.** It looks at which apps can install other apps, which ones have accessibility, device admin, VPN or notification access, and what's in the Download folder. Only Downloader could install apps, and the cleanup takes that ability away.
-3. **Switch off the clutter.** `cleanup.ps1` goes through a commented package list. Each line says what the package does and what you'd lose without it, and every package it switches off can be switched back on.
-4. **Restart and check.** After a restart, `com.tcl.usercenter`, one of TCL's account services, was back on. It switches itself on every time the TV starts, so the cleanup blocks it from running in the background, and that holds after a restart.
-5. **Block ad servers.** Android's built-in Private DNS points at an ad-blocking resolver over an encrypted connection.
-6. **Add SmartTube.** It's installed from a pinned release after its SHA-256 checksum is checked, and it plays YouTube without the ads.
-7. **Turn off the microphone.** The Google Assistant and TCL's mic manager are switched off, and the Google TV home and the Assistant lose microphone permission on every user profile.
-8. **Swap the home screen.** dumbtv home takes over with my Google TV patch.
-9. **Snapshot again.** A second snapshot saves the finished state.
+1. **Snapshot first** `snapshot.ps1` saves the TV's package lists, settings, app permissions and microphone grants, so `restore.ps1` can put the TV back to this point at any time.
+2. **Check for anything suspicious** It looks at which apps can install other apps, which ones have accessibility, device admin, VPN or notification access, and what's in the Download folder. Only Downloader could install apps, and the cleanup takes that ability away.
+3. **Switch off the clutter** `cleanup.ps1` goes through a commented package list. Each line says what the package does and what you'd lose without it, and every package it switches off can be switched back on.
+4. **Restart and check** After a restart, `com.tcl.usercenter`, one of TCL's account services, was back on. It switches itself on every time the TV starts, so the cleanup blocks it from running in the background, and that holds after a restart.
+5. **Block ad servers** Android's built-in Private DNS points at an ad-blocking resolver over an encrypted connection.
+6. **Add SmartTube** It's installed from a pinned release after its SHA-256 checksum is checked, and it plays YouTube without the ads.
+7. **Turn off the microphone** The Google Assistant and TCL's mic manager are switched off, and the Google TV home and the Assistant lose microphone permission on every user profile.
+8. **Swap the home screen** dumbtv home takes over with my Google TV patch.
+9. **Snapshot again** A second snapshot saves the finished state.
 
 ## The Google TV Home Screen {#home-screen}
 
@@ -46,9 +46,9 @@ The service only receives window-change events, so it learns which screen opened
 
 ## TCL Quirks
 
-- **TclAppBoot blocks background services.** TCL won't start an app's service unless that app has the `APP_AUTO_START` app-op, so the installer grants it to the launcher.
-- **The power button only puts the TV to sleep.** Apps stay in memory, so a real restart is Settings > System > Restart.
-- **There's a second user profile.** Permissions are per user, so the microphone is revoked for both.
+- **TclAppBoot blocks background services** TCL won't start an app's service unless that app has the `APP_AUTO_START` app-op, so the installer grants it to the launcher.
+- **The power button only puts the TV to sleep** Apps stay in memory, so a real restart is Settings > System > Restart.
+- **There's a second user profile** Permissions are per user, so the microphone is revoked for both.
 
 ## Known Issues
 

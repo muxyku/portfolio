@@ -6,12 +6,12 @@ The catch with generating cards from text is that they can be wrong. So the main
 
 ## How It Works {#how-it-works}
 
-1. **Upload.** Paste text, or pick a .md, .txt or .pdf file, then add tags and a licence.
-2. **Split.** The text is split into chunks, breaking at headings where possible.
-3. **Generate.** Gemini writes short cards and quiz questions for each chunk, each card with a quote. If the faster model is overloaded, it falls back to another one.
-4. **Verify.** Every quote is searched for in the source. Cards whose quote can't be found get one retry, then they're dropped. A quiz on a topic with no surviving cards is dropped too, since there'd be nothing to test.
-5. **Stream.** Cards appear on screen as they're made, so you watch the bank fill up instead of staring at a spinner.
-6. **Review.** New uploads stay pending until someone on the review team approves them.
+1. **Upload** Paste text, or pick a .md, .txt or .pdf file, then add tags and a licence.
+2. **Split** The text is split into chunks, breaking at headings where possible.
+3. **Generate** Gemini writes short cards and quiz questions for each chunk, each card with a quote. If the faster model is overloaded, it falls back to another one.
+4. **Verify** Every quote is searched for in the source. Cards whose quote can't be found get one retry, then they're dropped. A quiz on a topic with no surviving cards is dropped too, since there'd be nothing to test.
+5. **Stream** Cards appear on screen as they're made, so you watch the bank fill up instead of staring at a spinner.
+6. **Review** New uploads stay pending until someone on the review team approves them.
 
 Checking a quote "word for word" is harder than it sounds with PDFs. The text is normalised first: curly quotes become straight ones, runs of whitespace collapse, soft hyphens are removed, and words split across lines like `photo-``synthesis` are joined back together. It also keeps a map back to the original positions, so the source link lands on the right passage.
 

@@ -55,9 +55,9 @@
             <p>I built CubeLab as one place to learn the 3x3 cube, practise algorithms and time your solves. It has three pages: Learn, Algorithms and Timer. There are no accounts, and your times are saved in your browser.</p>
             <h2 id="what-it-does">What It Does</h2>
             <ul>
-              <li><strong>Learn.</strong> Seven beginner steps. Each step shows a picture of what to look for, the same state on the 3D cube, and the moves to run.</li>
-              <li><strong>Algorithms.</strong> 2-look OLL and PLL, all 41 F2L cases, all 57 OLL cases, all 21 PLL cases, 40 COLL cases and 472 ZBLL cases. Pick a case to see it on the cube, replay the moves, copy them and mark your progress. Each algorithm page lists solvers who use that stage, with their current WCA world rank.</li>
-              <li><strong>Timer.</strong> WCA-style inspection, ao5, ao12 and ao100, +2 and DNF, practice scrambles for OLL and PLL, and JSON and CSV export and import.</li>
+              <li><strong>Learn</strong> Seven beginner steps. Each step shows a picture of what to look for, the same state on the 3D cube, and the moves to run.</li>
+              <li><strong>Algorithms</strong> 2-look OLL and PLL, all 41 F2L cases, all 57 OLL cases, all 21 PLL cases, 40 COLL cases and 472 ZBLL cases. Pick a case to see it on the cube, replay the moves, copy them and mark your progress. Each algorithm page lists solvers who use that stage, with their current WCA world rank.</li>
+              <li><strong>Timer</strong> WCA-style inspection, ao5, ao12 and ao100, +2 and DNF, practice scrambles for OLL and PLL, and JSON and CSV export and import.</li>
             </ul>
             <h2 id="how-its-built">How It's Built</h2>
             <p>CubeLab uses Vite, strict TypeScript and plain DOM code, and it builds to static files. <a href="https://js.cubing.net/cubing/" rel="noopener">cubing.js</a> provides the 3D cube, the random-state scrambles and the cube maths. idb-keyval stores the timer data in IndexedDB.</p>
@@ -65,10 +65,10 @@
             <h2 id="checking-the-algorithms">Checking the Algorithms</h2>
             <p><code>npm test</code> runs every algorithm on a virtual cube.</p>
             <ul>
-              <li><strong>OLL and PLL.</strong> Each algorithm has to keep the first two layers intact, and no two cases can be the same.</li>
-              <li><strong>F2L.</strong> There are 41 cases, one for each distinct arrangement of a corner and its edge, up to turns of the top layer. A test confirms that all 41 are covered and that each algorithm solves exactly one slot. Some of the algorithms came from a search over R, U and F turns, and they went through the same checks.</li>
-              <li><strong>COLL and ZBLL.</strong> Each algorithm has to keep the first two layers and the edge orientation, and no two cases can be the same.</li>
-              <li><strong>Beginner algorithms.</strong> Each one has to leave the solved layers untouched.</li>
+              <li><strong>OLL and PLL</strong> Each algorithm has to keep the first two layers intact, and no two cases can be the same.</li>
+              <li><strong>F2L</strong> There are 41 cases, one for each distinct arrangement of a corner and its edge, up to turns of the top layer. A test confirms that all 41 are covered and that each algorithm solves exactly one slot. Some of the algorithms came from a search over R, U and F turns, and they went through the same checks.</li>
+              <li><strong>COLL and ZBLL</strong> Each algorithm has to keep the first two layers and the edge orientation, and no two cases can be the same.</li>
+              <li><strong>Beginner algorithms</strong> Each one has to leave the solved layers untouched.</li>
             </ul>
             <h2 id="pictures">Pictures from the Cube State</h2>
             <p>The case thumbnails and the Learn diagrams are SVG drawn from a virtual cube, so they load instantly and always match the 3D cube. Only the large cube uses WebGL, and there is one per page.</p>

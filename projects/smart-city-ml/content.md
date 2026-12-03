@@ -6,12 +6,12 @@ I built the ML side: the pipeline that goes from the client's road network to th
 
 ## How It Works {#how-it-works}
 
-1. **Roads.** Load the client's GeoJSON (an area or their own road network) and match each link to OpenStreetMap, carrying over its tags. Segments are split wherever the lane count, one-way status or name changes.
-2. **Photos.** Find Mapillary images along each road through its vector tiles and Graph API, then assign each one to a segment. Photos taken against the direction of a one-way road are penalised, since on a dual carriageway the nearest road is often the wrong side.
-3. **Views.** Split each 360° panorama into four views (front, right, back, left) aligned to the road, not the camera, so "front" always looks along the street.
-4. **Read.** Send each view to a vision-language model with a strict JSON schema for lanes, signs, lights, crossings and bus stops, with a bounding box for every object.
-5. **Fuse.** Merge OpenStreetMap, Mapillary's own detections and the model's answers into one table of roads and one of features, each with a confidence score.
-6. **Export.** Write Excel (with a data dictionary and sources sheet), Shapefile, GeoPackage and GeoJSON, plus an interactive map for checking the results.
+1. **Roads** Load the client's GeoJSON (an area or their own road network) and match each link to OpenStreetMap, carrying over its tags. Segments are split wherever the lane count, one-way status or name changes.
+2. **Photos** Find Mapillary images along each road through its vector tiles and Graph API, then assign each one to a segment. Photos taken against the direction of a one-way road are penalised, since on a dual carriageway the nearest road is often the wrong side.
+3. **Views** Split each 360° panorama into four views (front, right, back, left) aligned to the road, not the camera, so "front" always looks along the street.
+4. **Read** Send each view to a vision-language model with a strict JSON schema for lanes, signs, lights, crossings and bus stops, with a bounding box for every object.
+5. **Fuse** Merge OpenStreetMap, Mapillary's own detections and the model's answers into one table of roads and one of features, each with a confidence score.
+6. **Export** Write Excel (with a data dictionary and sources sheet), Shapefile, GeoPackage and GeoJSON, plus an interactive map for checking the results.
 
 Every step saves a checkpoint, so a run that fails halfway can simply be re-run, and model calls that already succeeded are never paid for twice.
 

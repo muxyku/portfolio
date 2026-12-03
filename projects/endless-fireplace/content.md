@@ -6,10 +6,10 @@ I wanted it to look like an old PS2 game. Kind of Silent Hill 2, but cosy instea
 
 There's no Three.js or game engine. It's one WebGL2 context and one animation loop that I wrote myself, and each room is a list of "put a box here, put a log there", built from boxes and cylinders in code. That's why everything is low-poly. It's meant to be.
 
-- **448 lines.** The scene renders 448 pixels tall, the PS2's own frame height, then gets scaled up to your screen. On a portrait phone it keeps the short side at the same density, so it doesn't turn to mush.
-- **Sharp upscaling.** The upscale is "sharp bilinear": blocky pixels with only one pixel of softening at their edges, so it looks chunky without looking jagged.
-- **Old TV effects.** Red smears slightly to the right like composite video, a little grain stops the fog from banding, and the dither is finer than the PS2's so the pattern doesn't show.
-- **Dirty colours.** Anything that isn't strongly lit and warm is pulled towards a near-monochrome brown-grey. Only the fire keeps its colour, which is what makes it feel like the light source.
+- **448 lines** The scene renders 448 pixels tall, the PS2's own frame height, then gets scaled up to your screen. On a portrait phone it keeps the short side at the same density, so it doesn't turn to mush.
+- **Sharp upscaling** The upscale is "sharp bilinear": blocky pixels with only one pixel of softening at their edges, so it looks chunky without looking jagged.
+- **Old TV effects** Red smears slightly to the right like composite video, a little grain stops the fog from banding, and the dither is finer than the PS2's so the pattern doesn't show.
+- **Dirty colours** Anything that isn't strongly lit and warm is pulled towards a near-monochrome brown-grey. Only the fire keeps its colour, which is what makes it feel like the light source.
 
 ## No Image Files {#no-image-files}
 

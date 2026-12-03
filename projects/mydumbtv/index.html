@@ -67,24 +67,24 @@
             <p>What's new is a set of PowerShell scripts for TCL Google TVs, a package list I tested on the G05, the microphone shutdown, snapshots you can restore, notes on TCL's quirks, and the Google TV and smooth-scrolling changes to the home screen.</p>
             <h2 id="what-it-does">What It Does</h2>
             <ul>
-              <li><strong>Ads and tracking.</strong> Switches off about 20 packages, including Google's feedback and attribution services, TCL's promo rows and consent tracker, TCL Guard's reporting services and Google's ambient screensaver. They're switched off, not removed, and can be switched back on.</li>
-              <li><strong>Microphone.</strong> Switches off the Google Assistant and TCL's mic manager, and takes microphone permission away from the Google TV home and the Assistant on every user profile.</li>
-              <li><strong>DNS.</strong> Points Android's built-in Private DNS at an ad-blocking resolver over an encrypted connection, so there's no extra app to keep running.</li>
-              <li><strong>YouTube.</strong> Installs SmartTube from a pinned release after checking its SHA-256 checksum. The stock YouTube app stays, because casting from a phone needs it.</li>
-              <li><strong>Home screen.</strong> dumbtv home shows your apps, inputs, Live TV and a clock, has no internet permission, and glides smoothly between rows.</li>
-              <li><strong>Undo.</strong> <code>snapshot.ps1</code> saves the TV's state and <code>restore.ps1</code> puts it back to any snapshot.</li>
+              <li><strong>Ads and tracking</strong> Switches off about 20 packages, including Google's feedback and attribution services, TCL's promo rows and consent tracker, TCL Guard's reporting services and Google's ambient screensaver. They're switched off, not removed, and can be switched back on.</li>
+              <li><strong>Microphone</strong> Switches off the Google Assistant and TCL's mic manager, and takes microphone permission away from the Google TV home and the Assistant on every user profile.</li>
+              <li><strong>DNS</strong> Points Android's built-in Private DNS at an ad-blocking resolver over an encrypted connection, so there's no extra app to keep running.</li>
+              <li><strong>YouTube</strong> Installs SmartTube from a pinned release after checking its SHA-256 checksum. The stock YouTube app stays, because casting from a phone needs it.</li>
+              <li><strong>Home screen</strong> dumbtv home shows your apps, inputs, Live TV and a clock, has no internet permission, and glides smoothly between rows.</li>
+              <li><strong>Undo</strong> <code>snapshot.ps1</code> saves the TV's state and <code>restore.ps1</code> puts it back to any snapshot.</li>
             </ul>
             <h2 id="how-it-works">How It Works</h2>
             <ol>
-              <li><strong>Snapshot first.</strong> <code>snapshot.ps1</code> saves the TV's package lists, settings, app permissions and microphone grants, so <code>restore.ps1</code> can put the TV back to this point at any time.</li>
-              <li><strong>Check for anything suspicious.</strong> It looks at which apps can install other apps, which ones have accessibility, device admin, VPN or notification access, and what's in the Download folder. Only Downloader could install apps, and the cleanup takes that ability away.</li>
-              <li><strong>Switch off the clutter.</strong> <code>cleanup.ps1</code> goes through a commented package list. Each line says what the package does and what you'd lose without it, and every package it switches off can be switched back on.</li>
-              <li><strong>Restart and check.</strong> After a restart, <code>com.tcl.usercenter</code>, one of TCL's account services, was back on. It switches itself on every time the TV starts, so the cleanup blocks it from running in the background, and that holds after a restart.</li>
-              <li><strong>Block ad servers.</strong> Android's built-in Private DNS points at an ad-blocking resolver over an encrypted connection.</li>
-              <li><strong>Add SmartTube.</strong> It's installed from a pinned release after its SHA-256 checksum is checked, and it plays YouTube without the ads.</li>
-              <li><strong>Turn off the microphone.</strong> The Google Assistant and TCL's mic manager are switched off, and the Google TV home and the Assistant lose microphone permission on every user profile.</li>
-              <li><strong>Swap the home screen.</strong> dumbtv home takes over with my Google TV patch.</li>
-              <li><strong>Snapshot again.</strong> A second snapshot saves the finished state.</li>
+              <li><strong>Snapshot first</strong> <code>snapshot.ps1</code> saves the TV's package lists, settings, app permissions and microphone grants, so <code>restore.ps1</code> can put the TV back to this point at any time.</li>
+              <li><strong>Check for anything suspicious</strong> It looks at which apps can install other apps, which ones have accessibility, device admin, VPN or notification access, and what's in the Download folder. Only Downloader could install apps, and the cleanup takes that ability away.</li>
+              <li><strong>Switch off the clutter</strong> <code>cleanup.ps1</code> goes through a commented package list. Each line says what the package does and what you'd lose without it, and every package it switches off can be switched back on.</li>
+              <li><strong>Restart and check</strong> After a restart, <code>com.tcl.usercenter</code>, one of TCL's account services, was back on. It switches itself on every time the TV starts, so the cleanup blocks it from running in the background, and that holds after a restart.</li>
+              <li><strong>Block ad servers</strong> Android's built-in Private DNS points at an ad-blocking resolver over an encrypted connection.</li>
+              <li><strong>Add SmartTube</strong> It's installed from a pinned release after its SHA-256 checksum is checked, and it plays YouTube without the ads.</li>
+              <li><strong>Turn off the microphone</strong> The Google Assistant and TCL's mic manager are switched off, and the Google TV home and the Assistant lose microphone permission on every user profile.</li>
+              <li><strong>Swap the home screen</strong> dumbtv home takes over with my Google TV patch.</li>
+              <li><strong>Snapshot again</strong> A second snapshot saves the finished state.</li>
             </ol>
             <h2 id="home-screen">The Google TV Home Screen</h2>
             <p>dumbtv home is a small open-source launcher in plain Java. On a Fire TV it takes over the Home button with an accessibility service that waits for Amazon's home screen and covers it. My patch teaches it the same trick on Google TV:</p>
@@ -98,9 +98,9 @@
             <p>The service only receives window-change events, so it learns which screen opened and can't see anything on it. I chose not to give it access to key presses, even though that would catch one edge case, to keep what it can see that small.</p>
             <h2 id="tcl-quirks">TCL Quirks</h2>
             <ul>
-              <li><strong>TclAppBoot blocks background services.</strong> TCL won't start an app's service unless that app has the <code>APP_AUTO_START</code> app-op, so the installer grants it to the launcher.</li>
-              <li><strong>The power button only puts the TV to sleep.</strong> Apps stay in memory, so a real restart is Settings &gt; System &gt; Restart.</li>
-              <li><strong>There's a second user profile.</strong> Permissions are per user, so the microphone is revoked for both.</li>
+              <li><strong>TclAppBoot blocks background services</strong> TCL won't start an app's service unless that app has the <code>APP_AUTO_START</code> app-op, so the installer grants it to the launcher.</li>
+              <li><strong>The power button only puts the TV to sleep</strong> Apps stay in memory, so a real restart is Settings &gt; System &gt; Restart.</li>
+              <li><strong>There's a second user profile</strong> Permissions are per user, so the microphone is revoked for both.</li>
             </ul>
             <aside class="known" aria-labelledby="known-title">
               <h2 id="known-title">Known Issues</h2>

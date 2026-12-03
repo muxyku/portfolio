@@ -59,10 +59,10 @@
             <h2 id="drawing-it-like-a-ps2">Drawing It Like a PS2</h2>
             <p>There's no Three.js or game engine. It's one WebGL2 context and one animation loop that I wrote myself, and each room is a list of &quot;put a box here, put a log there&quot;, built from boxes and cylinders in code. That's why everything is low-poly. It's meant to be.</p>
             <ul>
-              <li><strong>448 lines.</strong> The scene renders 448 pixels tall, the PS2's own frame height, then gets scaled up to your screen. On a portrait phone it keeps the short side at the same density, so it doesn't turn to mush.</li>
-              <li><strong>Sharp upscaling.</strong> The upscale is &quot;sharp bilinear&quot;: blocky pixels with only one pixel of softening at their edges, so it looks chunky without looking jagged.</li>
-              <li><strong>Old TV effects.</strong> Red smears slightly to the right like composite video, a little grain stops the fog from banding, and the dither is finer than the PS2's so the pattern doesn't show.</li>
-              <li><strong>Dirty colours.</strong> Anything that isn't strongly lit and warm is pulled towards a near-monochrome brown-grey. Only the fire keeps its colour, which is what makes it feel like the light source.</li>
+              <li><strong>448 lines</strong> The scene renders 448 pixels tall, the PS2's own frame height, then gets scaled up to your screen. On a portrait phone it keeps the short side at the same density, so it doesn't turn to mush.</li>
+              <li><strong>Sharp upscaling</strong> The upscale is &quot;sharp bilinear&quot;: blocky pixels with only one pixel of softening at their edges, so it looks chunky without looking jagged.</li>
+              <li><strong>Old TV effects</strong> Red smears slightly to the right like composite video, a little grain stops the fog from banding, and the dither is finer than the PS2's so the pattern doesn't show.</li>
+              <li><strong>Dirty colours</strong> Anything that isn't strongly lit and warm is pulled towards a near-monochrome brown-grey. Only the fire keeps its colour, which is what makes it feel like the light source.</li>
             </ul>
             <h2 id="no-image-files">No Image Files</h2>
             <p>The site ships with zero images. Every texture (stone, wall boards, floorboards, bark, charred logs, coals, even the rainy forest outside the window) is painted by code when the page loads, at a deliberately small size.</p>

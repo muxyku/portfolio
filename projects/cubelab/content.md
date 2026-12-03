@@ -4,9 +4,9 @@ I built CubeLab as one place to learn the 3x3 cube, practise algorithms and time
 
 ## What It Does {#what-it-does}
 
-- **Learn.** Seven beginner steps. Each step shows a picture of what to look for, the same state on the 3D cube, and the moves to run.
-- **Algorithms.** 2-look OLL and PLL, all 41 F2L cases, all 57 OLL cases, all 21 PLL cases, 40 COLL cases and 472 ZBLL cases. Pick a case to see it on the cube, replay the moves, copy them and mark your progress. Each algorithm page lists solvers who use that stage, with their current WCA world rank.
-- **Timer.** WCA-style inspection, ao5, ao12 and ao100, +2 and DNF, practice scrambles for OLL and PLL, and JSON and CSV export and import.
+- **Learn** Seven beginner steps. Each step shows a picture of what to look for, the same state on the 3D cube, and the moves to run.
+- **Algorithms** 2-look OLL and PLL, all 41 F2L cases, all 57 OLL cases, all 21 PLL cases, 40 COLL cases and 472 ZBLL cases. Pick a case to see it on the cube, replay the moves, copy them and mark your progress. Each algorithm page lists solvers who use that stage, with their current WCA world rank.
+- **Timer** WCA-style inspection, ao5, ao12 and ao100, +2 and DNF, practice scrambles for OLL and PLL, and JSON and CSV export and import.
 
 ## How It's Built {#how-its-built}
 
@@ -18,10 +18,10 @@ The structure follows how speedcubers learn: the layer-by-layer method first, th
 
 `npm test` runs every algorithm on a virtual cube.
 
-- **OLL and PLL.** Each algorithm has to keep the first two layers intact, and no two cases can be the same.
-- **F2L.** There are 41 cases, one for each distinct arrangement of a corner and its edge, up to turns of the top layer. A test confirms that all 41 are covered and that each algorithm solves exactly one slot. Some of the algorithms came from a search over R, U and F turns, and they went through the same checks.
-- **COLL and ZBLL.** Each algorithm has to keep the first two layers and the edge orientation, and no two cases can be the same.
-- **Beginner algorithms.** Each one has to leave the solved layers untouched.
+- **OLL and PLL** Each algorithm has to keep the first two layers intact, and no two cases can be the same.
+- **F2L** There are 41 cases, one for each distinct arrangement of a corner and its edge, up to turns of the top layer. A test confirms that all 41 are covered and that each algorithm solves exactly one slot. Some of the algorithms came from a search over R, U and F turns, and they went through the same checks.
+- **COLL and ZBLL** Each algorithm has to keep the first two layers and the edge orientation, and no two cases can be the same.
+- **Beginner algorithms** Each one has to leave the solved layers untouched.
 
 ## Pictures from the Cube State {#pictures}
 
