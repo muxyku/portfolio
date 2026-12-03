@@ -10,7 +10,7 @@
     "ai-data"
   ],
   "featured": true,
-  "order": 3,
+  "order": 5,
   "date": "2026-10",
   "description": "A Python pipeline that turns a road network into a mapped dataset of lanes, signs, traffic lights and crossings, using OpenStreetMap, Mapillary street photos and vision-language models.",
   "ogDescription": "From a road network to a dataset of lanes, signs and lights, using street photos and vision-language models.",

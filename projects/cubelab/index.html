@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CubeLab · Max Liu</title>
-  <meta name="description" content="How I built CubeLab, a Rubik's Cube site with a beginner guide, a 3D algorithm library and a timer, where a test cube checks every algorithm.">
+  <meta name="description" content="How I built CubeLab, a Rubik's Cube site with a beginner guide, a 3D algorithm library and a timer. A virtual cube checks every algorithm.">
   <meta name="color-scheme" content="light">
   <script>(function(){var t=null;try{t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark'){localStorage.setItem('theme',t)}else{t=localStorage.getItem('theme')}}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.theme=t})()</script>
   <meta property="og:type" content="article">
@@ -44,35 +44,40 @@
           <p class="crumb"><a href="../index.html">← All Projects</a></p>
           <header class="page-head">
             <h1>CubeLab</h1>
-            <p class="lede">CubeLab is a free 3x3 Rubik's Cube site. It has a step-by-step guide for beginners, an algorithm library on an interactive 3D cube, and a timer with random-state scrambles. Everything runs in the browser, there are no accounts, and your times stay on your device.</p>
+            <p class="lede">CubeLab is a free 3x3 Rubik's Cube site I built. It has a step-by-step guide for beginners, an algorithm library on an interactive 3D cube, and a timer with random-state scrambles. Everything runs in your browser, and your times stay on your device.</p>
           </header>
           <figure class="figure">
             <img src="../../img/cubelab-home.webp" width="1280" height="800" alt="The CubeLab home page: the heading Solve the cube, step by step, buttons for Start learning and Browse algorithms, and a 3D cube beside them." decoding="async">
-            <figcaption>The CubeLab home page, in the default light theme.</figcaption>
+            <figcaption>The CubeLab home page.</figcaption>
           </figure>
           <div class="prose">
+            <h2 id="the-idea">The Idea</h2>
+            <p>I built CubeLab as one place to learn the 3x3 cube, practise algorithms and time your solves. It has three pages: Learn, Algorithms and Timer. There are no accounts, and your times are saved in your browser.</p>
             <h2 id="what-it-does">What It Does</h2>
             <ul>
-              <li><strong>Learn.</strong> Seven beginner steps. Each one shows a picture of what to look for, the same state on the 3D cube, and the moves to run.</li>
+              <li><strong>Learn.</strong> Seven beginner steps. Each step shows a picture of what to look for, the same state on the 3D cube, and the moves to run.</li>
               <li><strong>Algorithms.</strong> 2-look OLL and PLL, all 41 F2L cases, all 57 OLL cases, all 21 PLL cases, 40 COLL cases and 472 ZBLL cases. Pick a case to see it on the cube, replay the moves, copy them and mark your progress. Each algorithm page lists solvers who use that stage, with their current WCA world rank.</li>
               <li><strong>Timer.</strong> WCA-style inspection, ao5, ao12 and ao100, +2 and DNF, practice scrambles for OLL and PLL, and JSON and CSV export and import.</li>
             </ul>
-            <h2 id="how-i-built-it">How I Built It</h2>
-            <ol>
-              <li><strong>Plain code, no framework.</strong> Vite, strict TypeScript and plain DOM code, built to static files. <a href="https://js.cubing.net/cubing/" rel="noopener">cubing.js</a> provides the 3D cube, the random-state scrambles and the cube maths, and idb-keyval keeps timer data in IndexedDB.</li>
-              <li><strong>Follow how cubers learn.</strong> The layer-by-layer method comes first, then CFOP in stages. The algorithms come from widely published community lists, and the sources are credited in the README.</li>
-              <li><strong>Check the algorithms with code.</strong> <code>npm test</code> runs every algorithm on a virtual cube. OLL and PLL tests confirm that each algorithm keeps the first two layers intact and that no two cases are the same. COLL and ZBLL are checked to keep the first two layers and the edge orientation.</li>
-              <li><strong>Draw pictures from the cube state.</strong> The case thumbnails and Learn diagrams are SVG drawn from a virtual cube, so they load instantly and always match the 3D cube. Only the large cube uses WebGL, and there is one per page.</li>
-              <li><strong>Keep it light.</strong> The 3D library loads on demand, scrambles are generated in a Web Worker, and thumbnails are drawn only when they scroll into view.</li>
-            </ol>
-            <h2 id="f2l-coverage">F2L Coverage</h2>
-            <p>F2L has 41 cases, one for each distinct arrangement of a corner and its edge, up to turns of the top layer. A test confirms that all 41 are covered and that each algorithm solves exactly one slot. Some F2L algorithms were found by a search over R, U and F turns, then verified the same way.</p>
-            <h2 id="design">Design</h2>
-            <p>A light theme by default, with a dark theme you can switch to. It uses system fonts, one accent colour, and the cube's own colours as the only decoration. Colour letters can be turned on in the footer.</p>
+            <h2 id="how-its-built">How It's Built</h2>
+            <p>CubeLab uses Vite, strict TypeScript and plain DOM code, and it builds to static files. <a href="https://js.cubing.net/cubing/" rel="noopener">cubing.js</a> provides the 3D cube, the random-state scrambles and the cube maths. idb-keyval stores the timer data in IndexedDB.</p>
+            <p>The structure follows how speedcubers learn: the layer-by-layer method first, then CFOP in stages. The algorithms come from widely published community lists, and the README credits every source.</p>
+            <h2 id="checking-the-algorithms">Checking the Algorithms</h2>
+            <p><code>npm test</code> runs every algorithm on a virtual cube.</p>
+            <ul>
+              <li><strong>OLL and PLL.</strong> Each algorithm has to keep the first two layers intact, and no two cases can be the same.</li>
+              <li><strong>F2L.</strong> There are 41 cases, one for each distinct arrangement of a corner and its edge, up to turns of the top layer. A test confirms that all 41 are covered and that each algorithm solves exactly one slot. Some of the algorithms came from a search over R, U and F turns, and they went through the same checks.</li>
+              <li><strong>COLL and ZBLL.</strong> Each algorithm has to keep the first two layers and the edge orientation, and no two cases can be the same.</li>
+              <li><strong>Beginner algorithms.</strong> Each one has to leave the solved layers untouched.</li>
+            </ul>
+            <h2 id="pictures">Pictures from the Cube State</h2>
+            <p>The case thumbnails and the Learn diagrams are SVG drawn from a virtual cube, so they load instantly and always match the 3D cube. Only the large cube uses WebGL, and there is one per page.</p>
+            <h2 id="speed">Speed</h2>
+            <p>The 3D library loads on demand, scrambles are generated in a Web Worker, and thumbnails are drawn only when they scroll into view.</p>
             <aside class="known" aria-labelledby="known-title">
               <h2 id="known-title">Known Issues</h2>
             <ul>
-              <li>Solver ranks come from the official WCA API and are cached for 24 hours. If the request fails, the site shows a dated snapshot instead.</li>
+              <li>Solver ranks come from the official WCA API and are cached for 24 hours. If a request fails, the site shows a dated snapshot.</li>
               <li>The WCA doesn't record which method a competitor uses, so each solver entry links to a public source for the method claim.</li>
             </ul>
             </aside>
@@ -89,10 +94,12 @@
             <nav class="toc" aria-label="On this page">
               <p class="toc-title">On This Page</p>
               <ol>
+                <li><a href="#the-idea">The Idea</a></li>
                 <li><a href="#what-it-does">What It Does</a></li>
-                <li><a href="#how-i-built-it">How I Built It</a></li>
-                <li><a href="#f2l-coverage">F2L Coverage</a></li>
-                <li><a href="#design">Design</a></li>
+                <li><a href="#how-its-built">How It's Built</a></li>
+                <li><a href="#checking-the-algorithms">Checking the Algorithms</a></li>
+                <li><a href="#pictures">Pictures from the Cube State</a></li>
+                <li><a href="#speed">Speed</a></li>
                 <li><a href="#known-title">Known Issues</a></li>
               </ol>
             </nav>
