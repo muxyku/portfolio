@@ -20,7 +20,7 @@ What's new is a set of PowerShell scripts for TCL Google TVs, a package list I t
 - **Home screen.** dumbtv home shows your apps, inputs, Live TV and a clock, has no internet permission, and glides smoothly between rows.
 - **Undo.** `snapshot.ps1` saves the TV's state and `restore.ps1` puts it back to any snapshot.
 
-## How I Worked {#how-i-worked}
+## How It Works {#how-it-works}
 
 1. **Read before touching anything.** A snapshot saves the package lists, settings, app-ops and microphone grants first.
 2. **Check the TV for anything suspicious.** Which apps can install other apps, which have accessibility, device admin, VPN or notification access, and what's in the Download folder. Only Downloader could install apps, and the cleanup takes that away.
