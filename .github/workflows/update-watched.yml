@@ -1,21 +1,28 @@
-# Refreshes the "Recently watched" strip from Letterboxd once a day.
-# Needs a repository secret named LETTERBOXD_USER (Settings > Secrets and variables > Actions).
-name: Update recently watched
+# Builds the site and publishes it to GitHub Pages. Once a day it also pulls the latest
+# Letterboxd diary into the "Recently watched" strip, so nothing new is committed to the repo.
+# Needs a repository secret named LETTERBOXD_USER (Settings > Secrets and variables > Actions)
+# and Settings > Pages > Source set to "GitHub Actions".
+name: Build and deploy
 
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: "0 22 * * *" # 06:00 in Singapore
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
+  actions: write
 
 concurrency:
-  group: update-watched
-  cancel-in-progress: true
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  update:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,24 +31,40 @@ jobs:
         with:
           node-version: 22
 
+      # If Letterboxd is down or the secret is missing, the site still deploys with the strip
+      # that is saved in the repo.
       - name: Pull latest diary entries
+        continue-on-error: true
         env:
           LETTERBOXD_USER: ${{ secrets.LETTERBOXD_USER }}
         run: |
           if [ -z "$LETTERBOXD_USER" ]; then
-            echo "::error::Add a repository secret named LETTERBOXD_USER first."
+            echo "::warning::Add a repository secret named LETTERBOXD_USER first."
             exit 1
           fi
           node scripts/update-watched.mjs "$LETTERBOXD_USER" 12
 
-      - name: Commit if anything changed
-        run: |
-          git add index.html data/watched.json img/watched
-          if git diff --cached --quiet; then
-            echo "Nothing new."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update recently watched"
-          git push
+      # GitHub switches off scheduled workflows after 60 days without repository activity.
+      # Enabling the workflow again each day restarts that clock.
+      - name: Keep the schedule alive
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable update-watched.yml --repo "$GITHUB_REPOSITORY"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

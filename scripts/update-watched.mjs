@@ -10,7 +10,9 @@ const count = Number(countArg) || 12;
 const root = join(import.meta.dirname, '..');
 const ua = { 'User-Agent': 'Mozilla/5.0 (portfolio build script)' };
 
-const xml = await (await fetch(`https://letterboxd.com/${user}/rss/`, { headers: ua })).text();
+const feed = await fetch(`https://letterboxd.com/${user}/rss/`, { headers: ua });
+if (!feed.ok) { console.error(`Letterboxd answered ${feed.status}, keeping the current strip.`); process.exit(1); }
+const xml = await feed.text();
 const tag = (s, t) => (s.match(new RegExp(`<${t}>([\\s\\S]*?)</${t}>`)) || [])[1]?.trim();
 const decode = (s) => s?.replace(/&amp;/g, '&').replace(/&#039;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 
@@ -26,6 +28,8 @@ const entries = xml.split('<item>').slice(1)
   }))
   .filter((e) => e.title && e.watched)
   .slice(0, count);
+
+if (!entries.length) { console.error('The feed had no diary entries, keeping the current strip.'); process.exit(1); }
 
 const dir = join(root, 'img', 'watched');
 mkdirSync(dir, { recursive: true });
