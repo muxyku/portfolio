@@ -4,9 +4,9 @@ I built CubeLab as one place to learn the 3x3 cube, practise algorithms and time
 
 ## What It Does {#what-it-does}
 
-- **Learn** Seven beginner steps. Each step shows a picture of what to look for, the same state on the 3D cube, and the moves to run.
+- **Learn** Cube basics, move notation and seven beginner steps. Each step is split into short parts with one idea each. A part shows the same state on the 3D cube, highlights the pieces to look at, and lists the moves to run.
 - **Algorithms** 2-look OLL and PLL, all 41 F2L cases, all 57 OLL cases, all 21 PLL cases, 40 COLL cases and 472 ZBLL cases. Pick a case to see it on the cube, replay the moves, copy them and mark your progress. Each algorithm page lists solvers who use that stage, with their current WCA world rank.
-- **Timer** WCA-style inspection, ao5, ao12 and ao100, +2 and DNF, practice scrambles for OLL and PLL, and JSON and CSV export and import.
+- **Timer** WCA-style inspection, ao5, ao12 and ao100, +2 and DNF, practice scrambles for OLL and PLL, JSON and CSV export and import, full screen, and undo after you delete a solve.
 
 ## How It's Built {#how-its-built}
 
