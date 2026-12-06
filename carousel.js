@@ -35,8 +35,8 @@
   function update() {
     var canScroll = embla.canScrollPrev() || embla.canScrollNext();
     controls.hidden = !canScroll; // nothing to scroll to, so no controls
-    prev.disabled = !embla.canScrollPrev();
-    next.disabled = !embla.canScrollNext();
+    prev.setAttribute("aria-disabled", String(!embla.canScrollPrev()));
+    next.setAttribute("aria-disabled", String(!embla.canScrollNext()));
     var current = embla.selectedScrollSnap();
     dots.forEach(function (d, i) {
       if (i === current) d.setAttribute('aria-current', 'true');
