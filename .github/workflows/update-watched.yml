@@ -1,7 +1,10 @@
 # Builds the site and publishes it to GitHub Pages. Once a day it also pulls the latest
-# Letterboxd diary into the "Recently watched" strip, so nothing new is committed to the repo.
+# Letterboxd diary into the "Recently watched" strip and the movie reviews page (movies/).
+# Nothing new is committed to main: the full film list and its posters live on the
+# "films-data" branch, which this workflow creates on its first run and updates after that.
 # Needs a repository secret named LETTERBOXD_USER (Settings > Secrets and variables > Actions)
 # and Settings > Pages > Source set to "GitHub Actions".
+# Optional secret TMDB_KEY: a TMDB API key, used to find posters for films from a Letterboxd export.
 name: Build and deploy
 
 on:
@@ -12,7 +15,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # to push the films-data branch
   pages: write
   id-token: write
   actions: write
@@ -43,6 +46,44 @@ jobs:
             exit 1
           fi
           node scripts/update-watched.mjs "$LETTERBOXD_USER" 12
+
+      # The film list lives on the films-data branch. New diary entries and reviews from the RSS
+      # feed are added to it, and the branch gets a commit only when something changed.
+      - name: Update the film list
+        continue-on-error: true
+        env:
+          LETTERBOXD_USER: ${{ secrets.LETTERBOXD_USER }}
+          TMDB_KEY: ${{ secrets.TMDB_KEY }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth 1 origin films-data:films-data; then
+            git worktree add .films-data films-data
+          else
+            git worktree add --orphan -b films-data .films-data
+          fi
+          if [ -z "$LETTERBOXD_USER" ]; then
+            echo "::warning::Add a repository secret named LETTERBOXD_USER first."
+            exit 1
+          fi
+          node scripts/update-films.mjs "$LETTERBOXD_USER" .films-data
+          cd .films-data
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Update film list"
+            git push origin films-data
+          fi
+
+      # If the branch could not be read, the movie page that is saved in main is deployed.
+      - name: Build the movie page
+        continue-on-error: true
+        run: |
+          if [ -f .films-data/films.json ]; then node scripts/build-movies.mjs .films-data; fi
+
+      - name: Remove the film list folder from the site
+        if: always()
+        run: |
+          git worktree remove --force .films-data 2>/dev/null || rm -rf .films-data
 
       # GitHub switches off scheduled workflows after 60 days without repository activity.
       # Enabling the workflow again each day restarts that clock.
