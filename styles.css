@@ -872,21 +872,22 @@ html, body { overflow-x: clip; }
 
 /* ---------- nav: current page, and the arrival animation of a section ---------- */
 .site-header nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
-/* the section gets a soft panel behind it that fades in, holds and fades out, and its blocks
-   rise a little and settle. the blocks never change opacity and start from their own place,
-   so nothing blinks or jumps */
-.section { position: relative; isolation: isolate; }
-.section::before {
-  content: ""; position: absolute; z-index: -1; inset: -1.25rem -0.75rem; border-radius: 16px;
-  background: color-mix(in srgb, var(--ink) 2.5%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent);
-  opacity: 0; pointer-events: none;
+/* the section heading gets a marker stroke that sweeps in behind its text, holds and fades out,
+   and the blocks of the section rise a little and settle. the blocks never change opacity and
+   start from their own place, so nothing blinks or jumps */
+.title-mark { position: relative; isolation: isolate; }
+.title-mark::before {
+  content: ""; position: absolute; z-index: -1; inset: 0.08em -0.2em 0.02em; border-radius: 0.2em;
+  background: color-mix(in srgb, var(--ink) 13%, transparent);
+  transform: scaleX(0); transform-origin: left center; opacity: 0; pointer-events: none;
 }
-.section.is-arriving::before { animation: arrive-glow 2s ease-in-out both; }
-@keyframes arrive-glow {
-  0% { opacity: 0; }
-  20%, 65% { opacity: 1; }
-  100% { opacity: 0; }
+[dir="rtl"] .title-mark::before { transform-origin: right center; }
+.is-arriving .title-mark::before { animation: arrive-mark 2s cubic-bezier(0.33, 1, 0.68, 1) both; }
+@keyframes arrive-mark {
+  0% { transform: scaleX(0); opacity: 1; }
+  25% { transform: scaleX(1); opacity: 1; }
+  70% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
 }
 .is-arriving .arrive-item {
   animation: arrive-pop 0.7s cubic-bezier(0.33, 1, 0.68, 1);
@@ -897,9 +898,14 @@ html, body { overflow-x: clip; }
   40% { transform: translateY(-6px) scale(1.015); }
   100% { transform: none; }
 }
-/* reduced motion: no movement, only the panel behind the section */
+/* reduced motion: no movement. the marker shows at full width and fades out */
 @media (prefers-reduced-motion: reduce) {
   .is-arriving .arrive-item { animation: none; }
+  .is-arriving .title-mark::before { animation-name: arrive-mark-fade; }
+}
+@keyframes arrive-mark-fade {
+  0%, 70% { transform: none; opacity: 1; }
+  100% { transform: none; opacity: 0; }
 }
 
 /* ---------- expertise: on hover a card lifts, and its pills get logos and brand colours ---------- */
