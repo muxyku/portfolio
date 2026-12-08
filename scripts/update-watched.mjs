@@ -1,7 +1,7 @@
 // pulls my latest letterboxd diary entries into data/watched.json and saves small posters to img/watched/.
 // usage: node scripts/update-watched.mjs <letterboxd-username> [count]
 // the username is passed in, not stored, so it never ends up on the site.
-import { mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const [user, countArg] = process.argv.slice(2);
@@ -24,6 +24,7 @@ const entries = xml.split('<item>').slice(1)
     liked: tag(it, 'letterboxd:memberLike') === 'Yes',
     watched: tag(it, 'letterboxd:watchedDate'),
     kind: /<tmdb:tvId>/.test(it) ? 'tv' : 'film',
+    tmdb: tag(it, 'tmdb:movieId') || tag(it, 'tmdb:tvId'),
     poster: (it.match(/<img src="([^"]+)"/) || [])[1],
   }))
   .filter((e) => e.title && e.watched)
@@ -33,21 +34,28 @@ if (!entries.length) { console.error('The feed had no diary entries, keeping the
 
 const dir = join(root, 'img', 'watched');
 mkdirSync(dir, { recursive: true });
-for (const f of readdirSync(dir)) rmSync(join(dir, f));
 
+// each poster file is named after its film, not after its place in the strip. with place names
+// (00.jpg, 01.jpg) a new entry gave the old file names new pictures, and a browser that still
+// had an old picture in its cache showed it next to the stars of a different film.
+const slug = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const out = [];
-for (const [i, e] of entries.entries()) {
+for (const e of entries) {
   let file = null;
   if (e.poster) {
-    const url = e.poster.replace(/-0-\d+-0-\d+-crop/, '-0-230-0-345-crop');
-    const res = await fetch(url, { headers: ua });
-    if (res.ok) {
-      file = `img/watched/${String(i).padStart(2, '0')}.jpg`;
-      writeFileSync(join(root, file), Buffer.from(await res.arrayBuffer()));
+    file = `img/watched/${e.tmdb ? `${e.kind}-${e.tmdb}` : `${slug(e.title)}-${e.year}`}.jpg`;
+    if (!existsSync(join(root, file))) {
+      const url = e.poster.replace(/-0-\d+-0-\d+-crop/, '-0-230-0-345-crop');
+      const res = await fetch(url, { headers: ua });
+      if (res.ok) writeFileSync(join(root, file), Buffer.from(await res.arrayBuffer()));
+      else file = null;
     }
   }
   out.push({ title: e.title, year: e.year, rating: e.rating, liked: e.liked, watched: e.watched, kind: e.kind, poster: file });
 }
+// remove the posters of films that left the strip
+const keep = new Set(out.map((e) => e.poster && e.poster.split('/').pop()));
+for (const f of readdirSync(dir)) if (!keep.has(f)) rmSync(join(dir, f));
 mkdirSync(join(root, 'data'), { recursive: true });
 writeFileSync(join(root, 'data', 'watched.json'), JSON.stringify(out, null, 2) + '\n');
 

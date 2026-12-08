@@ -40,24 +40,41 @@ export function save(dir, list) {
   return list;
 }
 
-// Adds new entries and updates the ones it already has. Entries match on title, year and watch date.
-// A value that is missing in the new entry never erases a value that is already saved.
-export function merge(list, incoming) {
-  const by = new Map(list.map((e) => [e.key, e]));
+// Adds new entries and updates the ones it already has. Entries match on their Letterboxd entry id
+// when both have one, else on title, year and watch date. The id keeps an entry the same entry when
+// its watch date is changed on Letterboxd.
+// A value that is missing in the new entry never erases a value that is already saved, except for
+// the keys in `clear`: the RSS feed always says the current rating, so a removed rating is removed.
+export function merge(list, incoming, { clear = [] } = {}) {
+  const byKey = new Map(list.map((e) => [e.key, e]));
+  const byId = new Map(list.filter((e) => e.id).map((e) => [e.id, e]));
   let added = 0, updated = 0;
   for (const n of incoming) {
     n.key = keyOf(n);
-    const old = by.get(n.key);
-    if (!old) { by.set(n.key, n); added++; continue; }
+    const old = (n.id && byId.get(n.id)) || byKey.get(n.key);
+    if (!old) { list.push(n); byKey.set(n.key, n); if (n.id) byId.set(n.id, n); added++; continue; }
     const before = JSON.stringify(old);
     for (const [k, v] of Object.entries(n)) {
-      if (v === null || v === undefined) continue;
+      if ((v === null || v === undefined) && !clear.includes(k)) continue;
       if ((k === 'poster' || k === 'posterFrom' || k === 'posterUrl') && old.poster) continue;
-      old[k] = v;
+      old[k] = v ?? null;
     }
+    byKey.set(old.key, old);
+    if (old.id) byId.set(old.id, old);
     if (JSON.stringify(old) !== before) updated++;
   }
-  return { list: [...by.values()], added, updated };
+  return { list, added, updated };
+}
+
+// Removes saved entries that were deleted on Letterboxd. Only entries with an id that are at least
+// as new as the oldest entry in the feed can be checked, because the feed has only the latest 50.
+export function dropDeleted(list, incoming) {
+  const ids = new Set(incoming.map((n) => n.id).filter(Boolean));
+  const orders = incoming.map((n) => n.order).filter(Boolean);
+  if (!ids.size || !orders.length) return { list, removed: 0 };
+  const oldest = Math.min(...orders);
+  const kept = list.filter((e) => !(e.id && !ids.has(e.id) && (e.order ?? 0) >= oldest));
+  return { list: kept, removed: list.length - kept.length };
 }
 
 // ---------- review text --------------------------------------------------------------------------

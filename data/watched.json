@@ -1,12 +1,48 @@
 [
   {
+    "title": "Oddity",
+    "year": "2024",
+    "rating": 2.5,
+    "liked": false,
+    "watched": "2026-12-08",
+    "kind": "film",
+    "poster": "img/watched/film-1216191.jpg"
+  },
+  {
+    "title": "The Lighthouse",
+    "year": "2019",
+    "rating": 4,
+    "liked": false,
+    "watched": "2026-12-08",
+    "kind": "film",
+    "poster": "img/watched/film-503919.jpg"
+  },
+  {
+    "title": "Perfect Days",
+    "year": "2023",
+    "rating": 5,
+    "liked": true,
+    "watched": "2026-12-06",
+    "kind": "film",
+    "poster": "img/watched/film-976893.jpg"
+  },
+  {
+    "title": "The Grand Budapest Hotel",
+    "year": "2014",
+    "rating": 4.5,
+    "liked": true,
+    "watched": "2026-12-06",
+    "kind": "film",
+    "poster": "img/watched/film-120467.jpg"
+  },
+  {
     "title": "The Departed",
     "year": "2006",
     "rating": 5,
     "liked": true,
     "watched": "2026-12-03",
     "kind": "film",
-    "poster": "img/watched/00.jpg"
+    "poster": "img/watched/film-1422.jpg"
   },
   {
     "title": "Full Metal Jacket",
@@ -15,7 +51,7 @@
     "liked": false,
     "watched": "2026-11-18",
     "kind": "film",
-    "poster": "img/watched/01.jpg"
+    "poster": "img/watched/film-600.jpg"
   },
   {
     "title": "A Clockwork Orange",
@@ -24,7 +60,7 @@
     "liked": true,
     "watched": "2026-11-11",
     "kind": "film",
-    "poster": "img/watched/02.jpg"
+    "poster": "img/watched/film-185.jpg"
   },
   {
     "title": "The Usual Suspects",
@@ -33,7 +69,7 @@
     "liked": true,
     "watched": "2026-11-08",
     "kind": "film",
-    "poster": "img/watched/03.jpg"
+    "poster": "img/watched/film-629.jpg"
   },
   {
     "title": "Inglourious Basterds",
@@ -42,7 +78,7 @@
     "liked": true,
     "watched": "2026-11-02",
     "kind": "film",
-    "poster": "img/watched/04.jpg"
+    "poster": "img/watched/film-16869.jpg"
   },
   {
     "title": "Kill Bill: Vol. 2",
@@ -51,7 +87,7 @@
     "liked": false,
     "watched": "2026-11-02",
     "kind": "film",
-    "poster": "img/watched/05.jpg"
+    "poster": "img/watched/film-393.jpg"
   },
   {
     "title": "Kill Bill: Vol. 1",
@@ -60,7 +96,7 @@
     "liked": false,
     "watched": "2026-11-02",
     "kind": "film",
-    "poster": "img/watched/06.jpg"
+    "poster": "img/watched/film-24.jpg"
   },
   {
     "title": "Pulp Fiction",
@@ -69,42 +105,6 @@
     "liked": true,
     "watched": "2026-11-02",
     "kind": "film",
-    "poster": "img/watched/07.jpg"
-  },
-  {
-    "title": "The King",
-    "year": "2019",
-    "rating": 4,
-    "liked": false,
-    "watched": "2026-11-02",
-    "kind": "film",
-    "poster": "img/watched/08.jpg"
-  },
-  {
-    "title": "28 Years Later: The Bone Temple",
-    "year": "2026",
-    "rating": 3.5,
-    "liked": false,
-    "watched": "2026-11-02",
-    "kind": "film",
-    "poster": "img/watched/09.jpg"
-  },
-  {
-    "title": "Prisoners",
-    "year": "2013",
-    "rating": 4.5,
-    "liked": true,
-    "watched": "2026-11-02",
-    "kind": "film",
-    "poster": "img/watched/10.jpg"
-  },
-  {
-    "title": "Se7en",
-    "year": "1995",
-    "rating": 5,
-    "liked": true,
-    "watched": "2026-11-02",
-    "kind": "film",
-    "poster": "img/watched/11.jpg"
+    "poster": "img/watched/film-680.jpg"
   }
 ]

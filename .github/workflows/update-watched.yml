@@ -1,4 +1,4 @@
-# Builds the site and publishes it to GitHub Pages. Once a day it also pulls the latest
+# Builds the site and publishes it to GitHub Pages. Every 3 hours it also pulls the latest
 # Letterboxd diary into the "Recently watched" strip and the movie reviews page (movies/).
 # Nothing new is committed to main: the full film list and its posters live on the
 # "films-data" branch, which this workflow creates on its first run and updates after that.
@@ -11,7 +11,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "0 22 * * *" # 06:00 in Singapore
+    - cron: "17 */3 * * *" # every 3 hours, so a new diary entry shows up the same day
   workflow_dispatch:
 
 permissions:

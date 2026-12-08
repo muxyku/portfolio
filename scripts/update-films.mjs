@@ -4,7 +4,7 @@
 // It also gets posters from Letterboxd film pages for films that have none.
 // Favourite films come from the export (profile.csv), because the profile page blocks scripts. Set TMDB_KEY to try TMDB for any that are still missing.
 // The username is passed in, not stored, so it never ends up on the site.
-import { load, save, merge, savePosters, letterboxdPosters, tmdbPosters, cleanHtml, decode, slugFromUrl, UA } from './films-store.mjs';
+import { load, save, merge, dropDeleted, savePosters, letterboxdPosters, tmdbPosters, cleanHtml, decode, slugFromUrl, UA } from './films-store.mjs';
 
 const [user, dir] = process.argv.slice(2);
 if (!user || !dir) { console.error('usage: node scripts/update-films.mjs <letterboxd-username> <data-folder>'); process.exit(1); }
@@ -25,6 +25,7 @@ const incoming = xml.split('<item>').slice(1).map((it) => {
   const isReview = guid.startsWith('letterboxd-review-') && !/^\s*<p>\s*Watched on [^<]*<\/p>\s*$/.test(body);
   const rating = tag(it, 'letterboxd:memberRating');
   return {
+    id: (guid.match(/^letterboxd-(?:watch|review)-(\d+)$/) || [])[1] || null,
     title: decode(tag(it, 'letterboxd:filmTitle') || ''),
     year: tag(it, 'letterboxd:filmYear'),
     watched: tag(it, 'letterboxd:watchedDate'),
@@ -43,9 +44,12 @@ const incoming = xml.split('<item>').slice(1).map((it) => {
 
 if (!incoming.length) { console.error('The feed had no diary entries, the film list did not change.'); process.exit(1); }
 
-const { list, added, updated } = merge(load(dir), incoming);
+// the feed says the current rating of each entry, so a rating removed on Letterboxd is removed here
+const merged = merge(load(dir), incoming, { clear: ['rating'] });
+const { added, updated } = merged;
+const { list, removed } = dropDeleted(merged.list, incoming);
 const fromFeed = await savePosters(dir, list);
 const fromPages = await letterboxdPosters(dir, list);
 const fromTmdb = await tmdbPosters(dir, list, process.env.TMDB_KEY);
 const saved = save(dir, list);
-console.log(`feed had ${incoming.length} entries: ${added} new, ${updated} changed. ${fromFeed + fromPages + fromTmdb} new posters. ${saved.length} entries in total.`);
+console.log(`feed had ${incoming.length} entries: ${added} new, ${updated} changed, ${removed} removed. ${fromFeed + fromPages + fromTmdb} new posters. ${saved.length} entries in total.`);
