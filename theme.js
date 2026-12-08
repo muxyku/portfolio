@@ -71,4 +71,60 @@
     header.insertBefore(toggle, header.querySelector('.theme-toggle'));
     apply();
   }
+
+  // Arrival animation: when a link (from this page or another one) opens a section such as
+  // #contact, the section's heading and blocks rise and settle one after another, once the
+  // scroll stops. Only the blocks on screen take part.
+  var BLOCKS = '.section-title, .skill, .carousel .card, .see-all, .timeline-legend, .timeline > li, .contact-card';
+  var timer = 0;
+  function highlight(id) {
+    var section = id && document.getElementById(id);
+    if (!section || section.tagName !== 'SECTION') return;
+    var started = false, poll = 0, cap = 0, lastY = -1;
+    var start = function () {
+      if (started) return;
+      started = true;
+      clearTimeout(poll);
+      clearTimeout(cap);
+      clearTimeout(timer);
+      document.querySelectorAll('.is-arriving').forEach(function (el) { el.classList.remove('is-arriving'); });
+      document.querySelectorAll('.arrive-item').forEach(function (el) { el.classList.remove('arrive-item'); });
+      var n = 0;
+      Array.prototype.forEach.call(section.querySelectorAll(BLOCKS), function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.bottom <= 0 || r.top >= window.innerHeight || r.right <= 0 || r.left >= window.innerWidth) return;
+        el.style.setProperty('--arrive-i', Math.min(n++, 8));
+        el.classList.add('arrive-item');
+      });
+      void section.offsetWidth; // restart the animation when the same link is used again
+      section.classList.add('is-arriving');
+      timer = setTimeout(function () {
+        section.classList.remove('is-arriving');
+        section.querySelectorAll('.arrive-item').forEach(function (el) { el.classList.remove('arrive-item'); });
+      }, 1400);
+    };
+    // start when the section has reached its scroll position (or the page can scroll no further)
+    // and the page has stopped moving. this does not depend on scroll events, which a smooth
+    // scroll may send late. after 3 seconds it starts anyway.
+    var check = function () {
+      var top = section.getBoundingClientRect().top;
+      var margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+      var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      var there = Math.abs(top - margin) < 4 || (atEnd && top < window.innerHeight);
+      if (there && window.scrollY === lastY) return start();
+      lastY = window.scrollY;
+      poll = setTimeout(check, 100);
+    };
+    poll = setTimeout(check, 100);
+    cap = setTimeout(start, 3000);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.pathname !== location.pathname || a.host !== location.host) return;
+    // a new hash fires hashchange, which does the work. the same hash again does not, so do it here
+    if (a.hash === location.hash) highlight(decodeURIComponent(a.hash.slice(1)));
+  });
+  window.addEventListener('hashchange', function () { highlight(decodeURIComponent(location.hash.slice(1))); });
+  if (location.hash) highlight(decodeURIComponent(location.hash.slice(1)));
 })();

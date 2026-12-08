@@ -15,7 +15,7 @@
   "date": "2026-12",
   "description": "How I cleaned up a TCL Google TV over ADB: ads, tracking and the microphone switched off, a faster home screen, and snapshots that undo every change. Built on dumbtv.",
   "ogDescription": "Ads, tracking and the always-listening mic taken out of a TCL Google TV, with every change undoable.",
-  "lede": "A set of scripts that takes the ads, the tracking, the always-listening microphone and the cluttered home screen out of a TCL Google TV. It works over ADB and doesn't need root.",
+  "lede": "A set of scripts that takes the ads, the tracking, the always-listening microphone and the cluttered home screen out of a TCL Google TV. It works over ADB and doesn’t need root.",
   "thumb": {
     "anim": "img/dtv-thumb.webp",
     "still": "img/dtv-thumb-still.webp",

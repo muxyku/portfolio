@@ -1,6 +1,6 @@
 ## The Idea {#the-idea}
 
-I built CubeLab as one place to learn the 3x3 cube, practise algorithms and time your solves. It has three pages: Learn, Algorithms and Timer. There are no accounts, and your times are saved in your browser.
+I built CubeLab as one place to learn the 3×3 cube, practise algorithms and time your solves. It has three pages: Learn, Algorithms and Timer. There are no accounts, and your times are saved in your browser.
 
 ## What It Does {#what-it-does}
 
@@ -8,7 +8,7 @@ I built CubeLab as one place to learn the 3x3 cube, practise algorithms and time
 - **Algorithms** 2-look OLL and PLL, all 41 F2L cases, all 57 OLL cases, all 21 PLL cases, 40 COLL cases and 472 ZBLL cases. Pick a case to see it on the cube, replay the moves, copy them and mark your progress. Each algorithm page lists solvers who use that stage, with their current WCA world rank.
 - **Timer** WCA-style inspection, ao5, ao12 and ao100, +2 and DNF, practice scrambles for OLL and PLL, JSON and CSV export and import, full screen, and undo after you delete a solve.
 
-## How It's Built {#how-its-built}
+## How It’s Built {#how-its-built}
 
 CubeLab uses Vite, strict TypeScript and plain DOM code, and it builds to static files. [cubing.js](https://js.cubing.net/cubing/) provides the 3D cube, the random-state scrambles and the cube maths. idb-keyval stores the timer data in IndexedDB.
 
@@ -34,4 +34,4 @@ The 3D library loads on demand, scrambles are generated in a Web Worker, and thu
 ## Known Issues
 
 - Solver ranks come from the official WCA API and are cached for 24 hours. If a request fails, the site shows a dated snapshot.
-- The WCA doesn't record which method a competitor uses, so each solver entry links to a public source for the method claim.
+- The WCA doesn’t record which method a competitor uses, so each solver entry links to a public source for the method claim.

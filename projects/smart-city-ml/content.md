@@ -1,16 +1,16 @@
 ## The Problem {#the-problem}
 
-This was a group project with a real client who needed road data for a whole city: lane counts, signs, traffic lights, crossings and so on. Nobody can survey that by hand. Our approach was to combine what's already mapped in OpenStreetMap with what can be seen in street-level photos, and to use vision-language models to read the photos.
+This was a group project with a real client who needed road data for a whole city: lane counts, signs, traffic lights, crossings and so on. Nobody can survey that by hand. Our approach was to combine what’s already mapped in OpenStreetMap with what can be seen in street-level photos, and to use vision-language models to read the photos.
 
-I built the ML side: the pipeline that goes from the client's road network to the final dataset, plus the tests, the model comparison and a review of the risks in our design.
+I built the ML side: the pipeline that goes from the client’s road network to the final dataset, plus the tests, the model comparison and a review of the risks in our design.
 
 ## How It Works {#how-it-works}
 
-1. **Roads** Load the client's GeoJSON (an area or their own road network) and match each link to OpenStreetMap, carrying over its tags. Segments are split wherever the lane count, one-way status or name changes.
+1. **Roads** Load the client’s GeoJSON (an area or their own road network) and match each link to OpenStreetMap, carrying over its tags. Segments are split wherever the lane count, one-way status or name changes.
 2. **Photos** Find Mapillary images along each road through its vector tiles and Graph API, then assign each one to a segment. Photos taken against the direction of a one-way road are penalised, since on a dual carriageway the nearest road is often the wrong side.
 3. **Views** Split each 360° panorama into four views (front, right, back, left) aligned to the road, not the camera, so "front" always looks along the street.
 4. **Read** Send each view to a vision-language model with a strict JSON schema for lanes, signs, lights, crossings and bus stops, with a bounding box for every object.
-5. **Fuse** Merge OpenStreetMap, Mapillary's own detections and the model's answers into one table of roads and one of features, each with a confidence score.
+5. **Fuse** Merge OpenStreetMap, Mapillary’s own detections and the model’s answers into one table of roads and one of features, each with a confidence score.
 6. **Export** Write Excel (with a data dictionary and sources sheet), Shapefile, GeoPackage and GeoJSON, plus an interactive map for checking the results.
 
 Every step saves a checkpoint, so a run that fails halfway can simply be re-run, and model calls that already succeeded are never paid for twice.
@@ -19,11 +19,11 @@ Every step saves a checkpoint, so a run that fails halfway can simply be re-run,
 
 A single photo tells you the direction to an object, not how far away it is. So when two or more photos see the same object, the pipeline intersects their sight lines to place it, accurate to about 10 m. When only one photo sees it, the object is placed a fixed distance along that line and labelled as bearing-only, with about 25 m precision, so nobody mistakes a guess for a measurement.
 
-Not every Mapillary image is a 360° panorama. Many are phone or action-camera photos, some with fisheye lenses. Panoramas are split into views; ordinary photos are sent as they are. A fisheye photo's pixel columns don't map cleanly to compass bearings, so only calibrated photos are used for locating objects, and the lens is corrected in the bearing maths.
+Not every Mapillary image is a 360° panorama. Many are phone or action-camera photos, some with fisheye lenses. Panoramas are split into views; ordinary photos are sent as they are. A fisheye photo’s pixel columns don’t map cleanly to compass bearings, so only calibrated photos are used for locating objects, and the lens is corrected in the bearing maths.
 
 ## The Confidence Score {#confidence}
 
-The confidence score isn't the model's own opinion of itself. Each source (OpenStreetMap, Mapillary, each photo the model read) has a reliability, and the score combines them:
+The confidence score isn’t the model’s own opinion of itself. Each source (OpenStreetMap, Mapillary, each photo the model read) has a reliability, and the score combines them:
 
 ```
 confidence = 100 × noisy_or(agreeing) × (1 − 0.5 × noisy_or(disagreeing))
@@ -46,7 +46,7 @@ No single model was best at everything, which is why the pipeline keeps the prov
 
 The README walks through seven levels of testing, each only needing the previous one to pass: offline tests on synthetic data with a mock model, an environment check, live smoke tests, a step-by-step run on a small area, a capped model trial, a full run, and finally accuracy against hand-labelled views. The offline suite runs the whole pipeline in about five seconds without keys or internet.
 
-Calls scale with segments × photos per segment × views per photo, so the cost is worked out from measured tokens per view rather than guessed. The pipeline also handles Gemini's free-tier rate limits and falls back across Overpass servers when one is down.
+Calls scale with segments × photos per segment × views per photo, so the cost is worked out from measured tokens per view rather than guessed. The pipeline also handles Gemini’s free-tier rate limits and falls back across Overpass servers when one is down.
 
 ## Reviewing the Design {#reviewing-the-design}
 
@@ -54,9 +54,9 @@ While building it, I wrote a review of the ML section of our report, listing the
 
 - The cost estimate counted 40,000 images, but four views per panorama means 160,000 model calls.
 - There was no ground-truth plan, so I added a labelling sheet and an evaluation command for per-class precision and recall.
-- The SDK we planned to use was unmaintained, so the pipeline calls Mapillary's API directly.
+- The SDK we planned to use was unmaintained, so the pipeline calls Mapillary’s API directly.
 - OSMnx drops turn-lane tags by default and merges segments with different lane counts, so both were fixed.
-- The data inherits OpenStreetMap's ODbL and Mapillary's CC BY-SA licences, which the client needed to know.
+- The data inherits OpenStreetMap’s ODbL and Mapillary’s CC BY-SA licences, which the client needed to know.
 
 ## Known Issues
 

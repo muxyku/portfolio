@@ -1,6 +1,6 @@
 {
   "title": "CubeLab",
-  "summary": "A free 3x3 Rubik's Cube site with a step-by-step beginner guide, every OLL and PLL on an interactive 3D cube, and a timer that keeps your times on your device.",
+  "summary": "A free 3×3 Rubik’s Cube site with a step-by-step beginner guide, every OLL and PLL on an interactive 3D cube, and a timer that keeps your times on your device.",
   "team": "Personal Project",
   "stack": [
     "TypeScript",
@@ -13,9 +13,9 @@
   "featured": true,
   "order": 3,
   "date": "2026-12",
-  "description": "How I built CubeLab, a Rubik's Cube site with a beginner guide, a 3D algorithm library and a timer. A virtual cube checks every algorithm.",
-  "ogDescription": "A beginner guide, a 3D algorithm library and a timer for the 3x3 Rubik's Cube.",
-  "lede": "CubeLab is a free 3x3 Rubik's Cube site I built. It has a step-by-step guide for beginners, an algorithm library on an interactive 3D cube, and a timer with random-state scrambles. Everything runs in your browser, and your times stay on your device.",
+  "description": "How I built CubeLab, a Rubik’s Cube site with a beginner guide, a 3D algorithm library and a timer. A virtual cube checks every algorithm.",
+  "ogDescription": "A beginner guide, a 3D algorithm library and a timer for the 3×3 Rubik’s Cube.",
+  "lede": "CubeLab is a free 3×3 Rubik’s Cube site I built. It has a step-by-step guide for beginners, an algorithm library on an interactive 3D cube, and a timer with random-state scrambles. Everything runs in your browser, and your times stay on your device.",
   "thumb": {
     "anim": "img/cubelab-thumb.webp",
     "still": "img/cubelab-thumb-still.webp",

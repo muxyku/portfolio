@@ -55,7 +55,7 @@ writeFileSync(join(root, 'data', 'watched.json'), JSON.stringify(out, null, 2) +
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const stars = (r) => (r == null ? '' : '★'.repeat(Math.floor(r)) + (r % 1 ? '½' : ''));
 const items = out.map((e) => {
-  const label = `${e.title} (${e.year})${e.rating != null ? `, rated ${e.rating} out of 5` : ''}`;
+  const label = `${e.title} (${e.year})${e.rating != null ? `, rated ${e.rating} out of 5` : ''}${e.liked ? ', liked' : ''}`;
   return `        <li title="${esc(label)}">
           ${e.poster ? `<img src="${e.poster}" width="230" height="345" alt="${esc(label)}" loading="lazy" decoding="async">` : `<span class="no-poster">${esc(e.title)}</span>`}
           <span class="stars" aria-hidden="true">${stars(e.rating)}${e.liked ? ' <span class="heart">♥</span>' : ''}</span>

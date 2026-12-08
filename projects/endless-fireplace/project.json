@@ -15,7 +15,7 @@
   "date": "2026-11",
   "description": "How I built a fireplace website that never goes out: hand-written WebGL2 made to look like a PS2 game, textures painted in code, and an hour of real recordings that never repeats.",
   "ogDescription": "A fireplace that never goes out, drawn like an old PS2 game.",
-  "lede": "A website that's just a fireplace that never goes out. You pick a stone fireplace, a wood stove or a campfire in the woods, turn on rain or forest sounds if you want, and leave it running.",
+  "lede": "A website that’s just a fireplace that never goes out. You pick a stone fireplace, a wood stove or a campfire in the woods, turn on rain or forest sounds if you want, and leave it running.",
   "thumb": {
     "anim": "img/fireplace-thumb.webp",
     "still": "img/fireplace-thumb-still.webp",

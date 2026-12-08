@@ -113,8 +113,8 @@ const slides = reviewed.map((e, i) => `            <li class="review" aria-roled
 const reviews = reviewed.length ? `
       <section class="films-reviews" aria-labelledby="reviews-title">
         <h2 id="reviews-title">Reviews</h2>
-        <div class="review-slider" aria-roledescription="carousel" aria-labelledby="reviews-title">
-          <div class="review-viewport" tabindex="0">
+        <div class="review-slider">
+          <div class="review-viewport" role="region" aria-roledescription="carousel" aria-label="Reviews" tabindex="0">
             <ol class="review-track" aria-live="off">
 ${slides}
             </ol>
@@ -170,6 +170,10 @@ ${favourites}
             </select></label>
           </div>
         </div>
+        <div class="films-empty" hidden>
+          <p></p>
+          <button class="chip" type="button">Show all films</button>
+        </div>
         <p class="filter-count" aria-live="polite">${count(list.length, 'entry', 'entries')}</p>
         <div class="diary">
 ${diary || '        <p>No films yet.</p>'}
@@ -201,6 +205,8 @@ ${reviews}${tmdb ? `
       var count = document.querySelector('.films-diary .filter-count');
       var pager = document.querySelector('.diary-pages');
       var nums = pager.querySelector('ol');
+      var empty = document.querySelector('.films-empty');
+      var search = tools.querySelector('.films-search');
       var homes = groups.map(function (g) { var ul = g.querySelector('ul'); return { ul: ul, items: [].slice.call(ul.children) }; });
       var all = homes.reduce(function (a, h) { return a.concat(h.items); }, []);
       var state = { filter: 'all', q: '', sort: 'new', page: 0 };
@@ -238,6 +244,11 @@ ${reviews}${tmdb ? `
         count.textContent = hits.length > PAGE
           ? 'Showing ' + (from + 1) + ' to ' + Math.min(to, hits.length) + ' of ' + hits.length + ' entries'
           : hits.length + (hits.length === 1 ? ' entry' : ' entries');
+        // nothing matches: say what was searched and offer a way back to the full list
+        empty.hidden = hits.length > 0;
+        if (!hits.length) empty.querySelector('p').textContent = state.q
+          ? 'No films match “' + search.value.trim() + '”' + (state.filter !== 'all' ? ' in ' + state.filter + ' films.' : '.')
+          : 'No ' + state.filter + ' films yet.';
         pager.hidden = pages < 2;
         nums.innerHTML = '';
         for (var i = 0; i < pages; i++) {
@@ -256,6 +267,12 @@ ${reviews}${tmdb ? `
         tools.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); });
         apply();
       });
+      empty.querySelector('button').addEventListener('click', function () {
+        search.value = ''; state.q = ''; state.filter = 'all'; state.page = 0;
+        tools.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.filter === 'all')); });
+        apply();
+        search.focus();
+      });
       tools.querySelector('.films-search').addEventListener('input', function (e) { state.q = e.target.value.trim().toLowerCase(); state.page = 0; apply(); });
       var resized = null;
       window.addEventListener('resize', function () {
@@ -271,6 +288,8 @@ ${reviews}${tmdb ? `
         var p = b.dataset.page;
         state.page = p === 'prev' ? state.page - 1 : p === 'next' ? state.page + 1 : Number(p);
         apply();
+        // the page buttons are rebuilt and Previous or Next may now be disabled: keep focus in the pager
+        if (!pager.contains(b) || b.disabled) nums.querySelector('[aria-current]').focus({ preventScroll: true });
         document.getElementById('diary-title').scrollIntoView({ block: 'start' });
       });
       apply();

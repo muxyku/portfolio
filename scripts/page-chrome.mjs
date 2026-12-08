@@ -33,7 +33,9 @@ export function head({ up, title, description, ogTitle, ogDescription, type = 'a
   <script src="${up}theme.js?v=${assetHash}" defer></script>
 </head>`;
 }
-export function header(up) {
+// On every page but the home page, Projects opens the All Projects page. `current` names the page
+// the header sits on, so that page's own link gets aria-current.
+export function header(up, current = '') {
   return `<body>
   <a class="skip" href="#main">Skip to content</a>
 
@@ -42,7 +44,7 @@ export function header(up) {
     <div class="header-end">
       <nav aria-label="Sections">
         <ul>
-          <li><a href="${up}index.html#projects">Projects</a></li>
+          <li><a href="${up}projects/index.html"${current === 'projects' ? ' aria-current="page"' : ''}>Projects</a></li>
           <li><a href="${up}index.html#expertise">Expertise</a></li>
           <li><a href="${up}index.html#journey">Journey</a></li>
           <li><a href="${up}index.html#contact">Contact</a></li>

@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CubeLab · Max Liu</title>
-  <meta name="description" content="How I built CubeLab, a Rubik's Cube site with a beginner guide, a 3D algorithm library and a timer. A virtual cube checks every algorithm.">
+  <meta name="description" content="How I built CubeLab, a Rubik’s Cube site with a beginner guide, a 3D algorithm library and a timer. A virtual cube checks every algorithm.">
   <meta name="color-scheme" content="light">
   <script>(function(){var t=null;try{t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark'){localStorage.setItem('theme',t)}else{t=localStorage.getItem('theme')}}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.theme=t})()</script>
   <meta property="og:type" content="article">
   <meta property="og:title" content="CubeLab">
-  <meta property="og:description" content="A beginner guide, a 3D algorithm library and a timer for the 3x3 Rubik's Cube.">
+  <meta property="og:description" content="A beginner guide, a 3D algorithm library and a timer for the 3×3 Rubik’s Cube.">
   <meta property="og:image" content="https://muxyku.github.io/portfolio/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../styles.css?v=879b74d">
-  <script src="../../theme.js?v=879b74d" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=385f133">
+  <script src="../../theme.js?v=385f133" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -24,7 +24,7 @@
     <div class="header-end">
       <nav aria-label="Sections">
         <ul>
-          <li><a href="../../index.html#projects">Projects</a></li>
+          <li><a href="../../projects/index.html">Projects</a></li>
           <li><a href="../../index.html#expertise">Expertise</a></li>
           <li><a href="../../index.html#journey">Journey</a></li>
           <li><a href="../../index.html#contact">Contact</a></li>
@@ -44,7 +44,7 @@
           <p class="crumb"><a href="../index.html">← All Projects</a></p>
           <header class="page-head">
             <h1>CubeLab</h1>
-            <p class="lede">CubeLab is a free 3x3 Rubik's Cube site I built. It has a step-by-step guide for beginners, an algorithm library on an interactive 3D cube, and a timer with random-state scrambles. Everything runs in your browser, and your times stay on your device.</p>
+            <p class="lede">CubeLab is a free 3×3 Rubik’s Cube site I built. It has a step-by-step guide for beginners, an algorithm library on an interactive 3D cube, and a timer with random-state scrambles. Everything runs in your browser, and your times stay on your device.</p>
           </header>
           <figure class="figure">
             <img src="../../img/cubelab-home.webp" width="1280" height="800" alt="The CubeLab home page: the heading Solve the cube, step by step, buttons for Start learning and Browse algorithms, and a 3D cube beside them." decoding="async">
@@ -52,14 +52,14 @@
           </figure>
           <div class="prose">
             <h2 id="the-idea">The Idea</h2>
-            <p>I built CubeLab as one place to learn the 3x3 cube, practise algorithms and time your solves. It has three pages: Learn, Algorithms and Timer. There are no accounts, and your times are saved in your browser.</p>
+            <p>I built CubeLab as one place to learn the 3×3 cube, practise algorithms and time your solves. It has three pages: Learn, Algorithms and Timer. There are no accounts, and your times are saved in your browser.</p>
             <h2 id="what-it-does">What It Does</h2>
             <ul>
               <li><strong>Learn</strong> Cube basics, move notation and seven beginner steps. Each step is split into short parts with one idea each. A part shows the same state on the 3D cube, highlights the pieces to look at, and lists the moves to run.</li>
               <li><strong>Algorithms</strong> 2-look OLL and PLL, all 41 F2L cases, all 57 OLL cases, all 21 PLL cases, 40 COLL cases and 472 ZBLL cases. Pick a case to see it on the cube, replay the moves, copy them and mark your progress. Each algorithm page lists solvers who use that stage, with their current WCA world rank.</li>
               <li><strong>Timer</strong> WCA-style inspection, ao5, ao12 and ao100, +2 and DNF, practice scrambles for OLL and PLL, JSON and CSV export and import, full screen, and undo after you delete a solve.</li>
             </ul>
-            <h2 id="how-its-built">How It's Built</h2>
+            <h2 id="how-its-built">How It’s Built</h2>
             <p>CubeLab uses Vite, strict TypeScript and plain DOM code, and it builds to static files. <a href="https://js.cubing.net/cubing/" rel="noopener">cubing.js</a> provides the 3D cube, the random-state scrambles and the cube maths. idb-keyval stores the timer data in IndexedDB.</p>
             <p>The structure follows how speedcubers learn: the layer-by-layer method first, then CFOP in stages. The algorithms come from widely published community lists, and the README credits every source.</p>
             <h2 id="checking-the-algorithms">Checking the Algorithms</h2>
@@ -78,7 +78,7 @@
               <h2 id="known-title">Known Issues</h2>
             <ul>
               <li>Solver ranks come from the official WCA API and are cached for 24 hours. If a request fails, the site shows a dated snapshot.</li>
-              <li>The WCA doesn't record which method a competitor uses, so each solver entry links to a public source for the method claim.</li>
+              <li>The WCA doesn’t record which method a competitor uses, so each solver entry links to a public source for the method claim.</li>
             </ul>
             </aside>
           </div>
@@ -100,7 +100,7 @@
               <ol>
                 <li><a href="#the-idea">The Idea</a></li>
                 <li><a href="#what-it-does">What It Does</a></li>
-                <li><a href="#how-its-built">How It's Built</a></li>
+                <li><a href="#how-its-built">How It’s Built</a></li>
                 <li><a href="#checking-the-algorithms">Checking the Algorithms</a></li>
                 <li><a href="#pictures">Pictures from the Cube State</a></li>
                 <li><a href="#speed">Speed</a></li>
