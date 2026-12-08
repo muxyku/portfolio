@@ -1,5 +1,22 @@
 [
  {
+  "title": "Oddity",
+  "year": "2024",
+  "watched": "2026-12-08",
+  "rating": 2.5,
+  "liked": false,
+  "rewatch": false,
+  "review": null,
+  "spoiler": null,
+  "kind": "film",
+  "tmdb": 1216191,
+  "order": 1796744943000,
+  "slug": "oddity-2024",
+  "key": "oddity|2024|2026-12-08",
+  "poster": "film-1216191.jpg",
+  "posterFrom": "letterboxd"
+ },
+ {
   "title": "The Lighthouse",
   "year": "2019",
   "watched": "2026-12-08",
