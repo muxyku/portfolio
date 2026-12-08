@@ -7,13 +7,14 @@
   "liked": true,
   "rewatch": false,
   "kind": "film",
-  "order": 1796561322000,
+  "order": 1796601600000,
   "review": "<p>Next time is next time, now is now.</p>",
   "key": "perfect days|2023|2026-12-06",
   "spoiler": false,
   "tmdb": 976893,
   "poster": "film-976893.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/hF01DD"
  },
  {
   "title": "The Grand Budapest Hotel",
@@ -23,11 +24,12 @@
   "liked": true,
   "rewatch": false,
   "kind": "film",
-  "order": 1796543817000,
+  "order": 1796515200000,
   "key": "the grand budapest hotel|2014|2026-12-06",
   "tmdb": 120467,
   "poster": "film-120467.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/hER3Br"
  },
  {
   "title": "The Departed",
@@ -37,11 +39,12 @@
   "liked": true,
   "rewatch": false,
   "kind": "film",
-  "order": 1796287132000,
+  "order": 1796256000000,
   "key": "the departed|2006|2026-12-03",
   "tmdb": 1422,
   "poster": "film-1422.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/hBZJ2d"
  },
  {
   "title": "Full Metal Jacket",
@@ -51,11 +54,12 @@
   "liked": false,
   "rewatch": false,
   "kind": "film",
-  "order": 1795016033000,
+  "order": 1795046400000,
   "key": "full metal jacket|1987|2026-11-18",
   "tmdb": 600,
   "poster": "film-600.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/hnz30h"
  },
  {
   "title": "A Clockwork Orange",
@@ -65,11 +69,12 @@
   "liked": true,
   "rewatch": false,
   "kind": "film",
-  "order": 1794412924000,
+  "order": 1794441600000,
   "key": "a clockwork orange|1971|2026-11-11",
   "tmdb": 185,
   "poster": "film-185.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/hgLRML"
  },
  {
   "title": "The Usual Suspects",
@@ -79,127 +84,14 @@
   "liked": true,
   "rewatch": false,
   "kind": "film",
-  "order": 1794158564000,
+  "order": 1794182400000,
   "review": "<p>Who is keyser soze?</p>",
   "key": "the usual suspects|1995|2026-11-08",
   "spoiler": false,
   "tmdb": 629,
   "poster": "film-629.jpg",
-  "posterFrom": "letterboxd"
- },
- {
-  "title": "Inglourious Basterds",
-  "year": "2009",
-  "watched": "2026-11-02",
-  "rating": 5,
-  "liked": true,
-  "rewatch": false,
-  "kind": "film",
-  "order": 1793602057000,
-  "key": "inglourious basterds|2009|2026-11-02",
-  "tmdb": 16869,
-  "poster": "film-16869.jpg",
-  "posterFrom": "letterboxd"
- },
- {
-  "title": "Kill Bill: Vol. 2",
-  "year": "2004",
-  "watched": "2026-11-02",
-  "rating": 4,
-  "liked": false,
-  "rewatch": false,
-  "kind": "film",
-  "order": 1793602047000,
-  "key": "kill bill: vol. 2|2004|2026-11-02",
-  "tmdb": 393,
-  "poster": "film-393.jpg",
-  "posterFrom": "letterboxd"
- },
- {
-  "title": "Kill Bill: Vol. 1",
-  "year": "2003",
-  "watched": "2026-11-02",
-  "rating": 4,
-  "liked": false,
-  "rewatch": false,
-  "kind": "film",
-  "order": 1793602013000,
-  "key": "kill bill: vol. 1|2003|2026-11-02",
-  "tmdb": 24,
-  "poster": "film-24.jpg",
-  "posterFrom": "letterboxd"
- },
- {
-  "title": "Pulp Fiction",
-  "year": "1994",
-  "watched": "2026-11-02",
-  "rating": 5,
-  "liked": true,
-  "rewatch": false,
-  "kind": "film",
-  "order": 1793601936000,
-  "review": "<p>Did you just order a $5 shake?</p>",
-  "key": "pulp fiction|1994|2026-11-02",
-  "spoiler": false,
-  "tmdb": 680,
-  "poster": "film-680.jpg",
-  "posterFrom": "letterboxd"
- },
- {
-  "title": "The King",
-  "year": "2019",
-  "watched": "2026-11-02",
-  "rating": 4,
-  "liked": false,
-  "rewatch": false,
-  "kind": "film",
-  "order": 1793601122000,
-  "key": "the king|2019|2026-11-02",
-  "tmdb": 504949,
-  "poster": "film-504949.jpg",
-  "posterFrom": "letterboxd"
- },
- {
-  "title": "28 Years Later: The Bone Temple",
-  "year": "2026",
-  "watched": "2026-11-02",
-  "rating": 3.5,
-  "liked": false,
-  "rewatch": false,
-  "kind": "film",
-  "order": 1793601030000,
-  "key": "28 years later: the bone temple|2026|2026-11-02",
-  "tmdb": 1272837,
-  "poster": "film-1272837.jpg",
-  "posterFrom": "letterboxd"
- },
- {
-  "title": "Prisoners",
-  "year": "2013",
-  "watched": "2026-11-02",
-  "rating": 4.5,
-  "liked": true,
-  "rewatch": false,
-  "kind": "film",
-  "order": 1793600860000,
-  "key": "prisoners|2013|2026-11-02",
-  "tmdb": 146233,
-  "poster": "film-146233.jpg",
-  "posterFrom": "letterboxd"
- },
- {
-  "title": "Se7en",
-  "year": "1995",
-  "watched": "2026-11-02",
-  "rating": 5,
-  "liked": true,
-  "rewatch": false,
-  "kind": "film",
-  "order": 1793600778000,
-  "key": "se7en|1995|2026-11-02",
-  "tmdb": 807,
-  "poster": "film-807.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/hdR8ef"
  },
  {
   "title": "(500) Days of Summer",
@@ -209,83 +101,27 @@
   "liked": true,
   "rewatch": false,
   "kind": "film",
-  "order": 1793600759000,
+  "order": 1793577600000,
   "key": "(500) days of summer|2009|2026-11-02",
   "tmdb": 19913,
   "poster": "film-19913.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/h7Dj5L"
  },
  {
-  "title": "The Notebook",
-  "year": "2004",
+  "title": "28 Years Later: The Bone Temple",
+  "year": "2026",
   "watched": "2026-11-02",
-  "rating": 4.5,
-  "liked": true,
-  "rewatch": false,
-  "kind": "film",
-  "order": 1793600747000,
-  "key": "the notebook|2004|2026-11-02",
-  "tmdb": 11036,
-  "poster": "film-11036.jpg",
-  "posterFrom": "letterboxd"
- },
- {
-  "title": "Hacksaw Ridge",
-  "year": "2016",
-  "watched": "2026-11-02",
-  "rating": 4.5,
+  "rating": 3.5,
   "liked": false,
   "rewatch": false,
   "kind": "film",
-  "order": 1793600632000,
-  "key": "hacksaw ridge|2016|2026-11-02",
-  "tmdb": 324786,
-  "poster": "film-324786.jpg",
-  "posterFrom": "letterboxd"
- },
- {
-  "title": "Saving Private Ryan",
-  "year": "1998",
-  "watched": "2026-11-02",
-  "rating": 4.5,
-  "liked": true,
-  "rewatch": false,
-  "kind": "film",
-  "order": 1793600483000,
-  "key": "saving private ryan|1998|2026-11-02",
-  "tmdb": 857,
-  "poster": "film-857.jpg",
-  "posterFrom": "letterboxd"
- },
- {
-  "title": "Shutter Island",
-  "year": "2010",
-  "watched": "2026-11-02",
-  "rating": 4.5,
-  "liked": true,
-  "rewatch": false,
-  "kind": "film",
-  "order": 1793600448000,
-  "key": "shutter island|2010|2026-11-02",
-  "tmdb": 11324,
-  "poster": "film-11324.jpg",
-  "posterFrom": "letterboxd"
- },
- {
-  "title": "The Big Short",
-  "year": "2015",
-  "watched": "2026-11-02",
-  "rating": 5,
-  "liked": true,
-  "rewatch": false,
-  "kind": "film",
-  "order": 1793600432000,
-  "review": "<p>He’s my quant</p>",
-  "key": "the big short|2015|2026-11-02",
-  "spoiler": false,
-  "tmdb": 318846,
-  "poster": "film-318846.jpg",
-  "posterFrom": "letterboxd"
+  "order": 1793577600000,
+  "key": "28 years later: the bone temple|2026|2026-11-02",
+  "tmdb": 1272837,
+  "poster": "film-1272837.jpg",
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/h7Ds6D"
  },
  {
   "title": "American Gangster",
@@ -295,13 +131,14 @@
   "liked": true,
   "rewatch": false,
   "kind": "film",
-  "order": 1793600406000,
+  "order": 1793577600000,
   "review": "<p>Mah man</p>",
   "key": "american gangster|2007|2026-11-02",
   "spoiler": false,
   "tmdb": 4982,
   "poster": "film-4982.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/h7D74B"
  },
  {
   "title": "Blade Runner 2049",
@@ -311,25 +148,72 @@
   "liked": false,
   "rewatch": false,
   "kind": "film",
-  "order": 1793600381000,
+  "order": 1793577600000,
   "key": "blade runner 2049|2017|2026-11-02",
   "tmdb": 335984,
   "poster": "film-335984.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/h7D6eZ"
  },
  {
-  "title": "The Substance",
-  "year": "2024",
+  "title": "Hacksaw Ridge",
+  "year": "2016",
   "watched": "2026-11-02",
   "rating": 4.5,
+  "liked": false,
+  "rewatch": false,
+  "kind": "film",
+  "order": 1793577600000,
+  "key": "hacksaw ridge|2016|2026-11-02",
+  "tmdb": 324786,
+  "poster": "film-324786.jpg",
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/h7DeHF"
+ },
+ {
+  "title": "Inglourious Basterds",
+  "year": "2009",
+  "watched": "2026-11-02",
+  "rating": 5,
   "liked": true,
   "rewatch": false,
   "kind": "film",
-  "order": 1793600296000,
-  "key": "the substance|2024|2026-11-02",
-  "tmdb": 933260,
-  "poster": "film-933260.jpg",
-  "posterFrom": "letterboxd"
+  "order": 1793577600000,
+  "key": "inglourious basterds|2009|2026-11-02",
+  "tmdb": 16869,
+  "poster": "film-16869.jpg",
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/h7DYZl"
+ },
+ {
+  "title": "Kill Bill: Vol. 1",
+  "year": "2003",
+  "watched": "2026-11-02",
+  "rating": 4,
+  "liked": false,
+  "rewatch": false,
+  "kind": "film",
+  "order": 1793577600000,
+  "key": "kill bill: vol. 1|2003|2026-11-02",
+  "tmdb": 24,
+  "poster": "film-24.jpg",
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/h7DXAf"
+ },
+ {
+  "title": "Kill Bill: Vol. 2",
+  "year": "2004",
+  "watched": "2026-11-02",
+  "rating": 4,
+  "liked": false,
+  "rewatch": false,
+  "kind": "film",
+  "order": 1793577600000,
+  "key": "kill bill: vol. 2|2004|2026-11-02",
+  "tmdb": 393,
+  "poster": "film-393.jpg",
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/h7DYEx"
  },
  {
   "title": "Midsommar",
@@ -339,11 +223,151 @@
   "liked": true,
   "rewatch": false,
   "kind": "film",
-  "order": 1793600284000,
+  "order": 1793577600000,
   "key": "midsommar|2019|2026-11-02",
   "tmdb": 530385,
   "poster": "film-530385.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/h7D31D"
+ },
+ {
+  "title": "Prisoners",
+  "year": "2013",
+  "watched": "2026-11-02",
+  "rating": 4.5,
+  "liked": true,
+  "rewatch": false,
+  "kind": "film",
+  "order": 1793577600000,
+  "key": "prisoners|2013|2026-11-02",
+  "tmdb": 146233,
+  "poster": "film-146233.jpg",
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/h7DmAH"
+ },
+ {
+  "title": "Pulp Fiction",
+  "year": "1994",
+  "watched": "2026-11-02",
+  "rating": 5,
+  "liked": true,
+  "rewatch": false,
+  "kind": "film",
+  "order": 1793577600000,
+  "review": "<p>Did you just order a $5 shake?</p>",
+  "key": "pulp fiction|1994|2026-11-02",
+  "spoiler": false,
+  "tmdb": 680,
+  "poster": "film-680.jpg",
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/h7DV8t"
+ },
+ {
+  "title": "Saving Private Ryan",
+  "year": "1998",
+  "watched": "2026-11-02",
+  "rating": 4.5,
+  "liked": true,
+  "rewatch": false,
+  "kind": "film",
+  "order": 1793577600000,
+  "key": "saving private ryan|1998|2026-11-02",
+  "tmdb": 857,
+  "poster": "film-857.jpg",
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/h7D9Ff"
+ },
+ {
+  "title": "Se7en",
+  "year": "1995",
+  "watched": "2026-11-02",
+  "rating": 5,
+  "liked": true,
+  "rewatch": false,
+  "kind": "film",
+  "order": 1793577600000,
+  "key": "se7en|1995|2026-11-02",
+  "tmdb": 807,
+  "poster": "film-807.jpg",
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/h7DjMP"
+ },
+ {
+  "title": "Shutter Island",
+  "year": "2010",
+  "watched": "2026-11-02",
+  "rating": 4.5,
+  "liked": true,
+  "rewatch": false,
+  "kind": "film",
+  "order": 1793577600000,
+  "key": "shutter island|2010|2026-11-02",
+  "tmdb": 11324,
+  "poster": "film-11324.jpg",
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/h7D8r7"
+ },
+ {
+  "title": "The Big Short",
+  "year": "2015",
+  "watched": "2026-11-02",
+  "rating": 5,
+  "liked": true,
+  "rewatch": false,
+  "kind": "film",
+  "order": 1793577600000,
+  "review": "<p>He’s my quant</p>",
+  "key": "the big short|2015|2026-11-02",
+  "spoiler": false,
+  "tmdb": 318846,
+  "poster": "film-318846.jpg",
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/h7D7Vl"
+ },
+ {
+  "title": "The King",
+  "year": "2019",
+  "watched": "2026-11-02",
+  "rating": 4,
+  "liked": false,
+  "rewatch": false,
+  "kind": "film",
+  "order": 1793577600000,
+  "key": "the king|2019|2026-11-02",
+  "tmdb": 504949,
+  "poster": "film-504949.jpg",
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/h7Dvel"
+ },
+ {
+  "title": "The Notebook",
+  "year": "2004",
+  "watched": "2026-11-02",
+  "rating": 4.5,
+  "liked": true,
+  "rewatch": false,
+  "kind": "film",
+  "order": 1793577600000,
+  "key": "the notebook|2004|2026-11-02",
+  "tmdb": 11036,
+  "poster": "film-11036.jpg",
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/h7DiEZ"
+ },
+ {
+  "title": "The Substance",
+  "year": "2024",
+  "watched": "2026-11-02",
+  "rating": 4.5,
+  "liked": true,
+  "rewatch": false,
+  "kind": "film",
+  "order": 1793577600000,
+  "key": "the substance|2024|2026-11-02",
+  "tmdb": 933260,
+  "poster": "film-933260.jpg",
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/h7D3sJ"
  },
  {
   "title": "12 Angry Men",
@@ -353,13 +377,14 @@
   "liked": true,
   "rewatch": false,
   "kind": "film",
-  "order": 1792852714000,
+  "order": 1792886400000,
   "review": "<p>I have reasonable doubt now</p>",
   "key": "12 angry men|1957|2026-10-24",
   "spoiler": false,
   "tmdb": 389,
   "poster": "film-389.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/gWraET"
  },
  {
   "title": "The Revenant",
@@ -369,11 +394,12 @@
   "liked": false,
   "rewatch": false,
   "kind": "film",
-  "order": 1792835328000,
+  "order": 1792800000000,
   "key": "the revenant|2015|2026-10-24",
   "tmdb": 281957,
   "poster": "film-281957.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/gWgygz"
  },
  {
   "title": "Green Book",
@@ -383,13 +409,14 @@
   "liked": true,
   "rewatch": false,
   "kind": "film",
-  "order": 1792740395000,
+  "order": 1792713600000,
   "review": "<p>Get this man a plate</p>",
   "key": "green book|2018|2026-10-23",
   "spoiler": false,
   "tmdb": 490132,
   "poster": "film-490132.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/gVf3Ht"
  },
  {
   "title": "Casino",
@@ -399,11 +426,12 @@
   "liked": false,
   "rewatch": false,
   "kind": "film",
-  "order": 1792332706000,
+  "order": 1792368000000,
   "key": "casino|1995|2026-10-18",
   "tmdb": 524,
   "poster": "film-524.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/gQGxNb"
  },
  {
   "title": "The Intern",
@@ -413,11 +441,12 @@
   "liked": false,
   "rewatch": false,
   "kind": "film",
-  "order": 1792063290000,
+  "order": 1792108800000,
   "key": "the intern|2015|2026-10-15",
   "tmdb": 257211,
   "poster": "film-257211.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/gNxmRB"
  },
  {
   "title": "Nosferatu",
@@ -427,11 +456,12 @@
   "liked": true,
   "rewatch": false,
   "kind": "film",
-  "order": 1791990451000,
+  "order": 1792022400000,
   "key": "nosferatu|2024|2026-10-14",
   "tmdb": 426063,
   "poster": "film-426063.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/gMMAZP"
  },
  {
   "title": "Eyes Wide Shut",
@@ -441,39 +471,12 @@
   "liked": true,
   "rewatch": false,
   "kind": "film",
-  "order": 1791914572000,
+  "order": 1791936000000,
   "key": "eyes wide shut|1999|2026-10-13",
   "tmdb": 345,
   "poster": "film-345.jpg",
-  "posterFrom": "letterboxd"
- },
- {
-  "title": "The Hangover",
-  "year": "2009",
-  "watched": "2026-10-13",
-  "rating": 3.5,
-  "liked": false,
-  "rewatch": false,
-  "kind": "film",
-  "order": 1791882240000,
-  "key": "the hangover|2009|2026-10-13",
-  "tmdb": 18785,
-  "poster": "film-18785.jpg",
-  "posterFrom": "letterboxd"
- },
- {
-  "title": "The Irishman",
-  "year": "2019",
-  "watched": "2026-10-13",
-  "rating": 5,
-  "liked": true,
-  "rewatch": false,
-  "kind": "film",
-  "order": 1791882072000,
-  "key": "the irishman|2019|2026-10-13",
-  "tmdb": 398978,
-  "poster": "film-398978.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/gLZNxL"
  },
  {
   "title": "GoodFellas",
@@ -483,13 +486,44 @@
   "liked": true,
   "rewatch": false,
   "kind": "film",
-  "order": 1791877485000,
+  "order": 1791849600000,
   "review": "<p>Egg noodles and ketchup</p>",
   "key": "goodfellas|1990|2026-10-13",
   "spoiler": false,
   "tmdb": 769,
   "poster": "film-769.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/gLGjEz"
+ },
+ {
+  "title": "The Hangover",
+  "year": "2009",
+  "watched": "2026-10-13",
+  "rating": 3.5,
+  "liked": false,
+  "rewatch": false,
+  "kind": "film",
+  "order": 1791849600000,
+  "key": "the hangover|2009|2026-10-13",
+  "tmdb": 18785,
+  "poster": "film-18785.jpg",
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/gLIiGN"
+ },
+ {
+  "title": "The Irishman",
+  "year": "2019",
+  "watched": "2026-10-13",
+  "rating": 5,
+  "liked": true,
+  "rewatch": false,
+  "kind": "film",
+  "order": 1791849600000,
+  "key": "the irishman|2019|2026-10-13",
+  "tmdb": 398978,
+  "poster": "film-398978.jpg",
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/gLIfe7"
  },
  {
   "title": "Project Hail Mary",
@@ -499,11 +533,12 @@
   "liked": false,
   "rewatch": false,
   "kind": "film",
-  "order": 1791822884000,
+  "order": 1791849600000,
   "key": "project hail mary|2026|2026-10-12",
   "tmdb": 687163,
   "poster": "film-687163.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/gKUvnz"
  },
  {
   "title": "Spider-Man: Brand New Day",
@@ -513,11 +548,12 @@
   "liked": false,
   "rewatch": false,
   "kind": "film",
-  "order": 1791822822000,
+  "order": 1791849600000,
   "key": "spider-man: brand new day|2026|2026-10-12",
   "tmdb": 969681,
   "poster": "film-969681.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/gKUsDp"
  },
  {
   "title": "The Shining",
@@ -527,13 +563,14 @@
   "liked": true,
   "rewatch": false,
   "kind": "film",
-  "order": 1791822770000,
+  "order": 1791849600000,
   "review": "<p>HERES JONNY</p>",
   "key": "the shining|1980|2026-10-12",
   "spoiler": false,
   "tmdb": 694,
   "poster": "film-694.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/gKUqmh"
  },
  {
   "title": "28 Years Later",
@@ -543,11 +580,12 @@
   "liked": false,
   "rewatch": false,
   "kind": "film",
-  "order": 1791091340000,
+  "order": 1791072000000,
   "key": "28 years later|2025|2026-10-04",
   "tmdb": 1100988,
   "poster": "film-1100988.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/gCA3Tb"
  },
  {
   "title": "Backrooms",
@@ -557,11 +595,12 @@
   "liked": false,
   "rewatch": false,
   "kind": "film",
-  "order": 1790819175000,
+  "order": 1790812800000,
   "key": "backrooms|2026|2026-10-01",
   "tmdb": 1083381,
   "poster": "film-1083381.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/gzsokj"
  },
  {
   "title": "Platoon",
@@ -571,11 +610,12 @@
   "liked": false,
   "rewatch": false,
   "kind": "film",
-  "order": 1790819151000,
+  "order": 1790812800000,
   "key": "platoon|1986|2026-10-01",
   "tmdb": 792,
   "poster": "film-792.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/gzsnl1"
  },
  {
   "title": "Resident Evil",
@@ -585,11 +625,12 @@
   "liked": false,
   "rewatch": false,
   "kind": "film",
-  "order": 1790819140000,
+  "order": 1790812800000,
   "key": "resident evil|2026|2026-09-25",
   "tmdb": 1423191,
   "poster": "film-1423191.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/gzsmSD"
  },
  {
   "title": "The Whisper Man",
@@ -599,11 +640,12 @@
   "liked": false,
   "rewatch": false,
   "kind": "film",
-  "order": 1788754811000,
+  "order": 1788739200000,
   "key": "the whisper man|2026|2026-09-07",
   "tmdb": 860508,
   "poster": "film-860508.jpg",
-  "posterFrom": "letterboxd"
+  "posterFrom": "letterboxd",
+  "uri": "https://boxd.it/gdMViR"
  },
  {
   "title": "Fight Club",
@@ -613,7 +655,11 @@
   "liked": true,
   "rewatch": false,
   "kind": "film",
-  "key": "fight club|1999|"
+  "key": "fight club|1999|",
+  "uri": "https://boxd.it/2a9q",
+  "poster": "fight-club-1999.jpg",
+  "posterFrom": "letterboxd",
+  "slug": "fight-club"
  },
  {
   "title": "Interstellar",
@@ -623,7 +669,11 @@
   "liked": true,
   "rewatch": false,
   "kind": "film",
-  "key": "interstellar|2014|"
+  "key": "interstellar|2014|",
+  "uri": "https://boxd.it/4VZ8",
+  "poster": "interstellar-2014.jpg",
+  "posterFrom": "letterboxd",
+  "slug": "interstellar"
  },
  {
   "title": "La La Land",
@@ -633,7 +683,11 @@
   "liked": true,
   "rewatch": false,
   "kind": "film",
-  "key": "la la land|2016|"
+  "key": "la la land|2016|",
+  "uri": "https://boxd.it/a5fa",
+  "poster": "la-la-land-2016.jpg",
+  "posterFrom": "letterboxd",
+  "slug": "la-la-land"
  },
  {
   "title": "Obsession",
@@ -643,7 +697,11 @@
   "liked": true,
   "rewatch": false,
   "kind": "film",
-  "key": "obsession|2025|"
+  "key": "obsession|2025|",
+  "uri": "https://boxd.it/PNqo",
+  "poster": "obsession-2025.jpg",
+  "posterFrom": "letterboxd",
+  "slug": "obsession-2025"
  },
  {
   "title": "Parasite",
@@ -653,7 +711,11 @@
   "liked": false,
   "rewatch": false,
   "kind": "film",
-  "key": "parasite|2019|"
+  "key": "parasite|2019|",
+  "uri": "https://boxd.it/hTha",
+  "poster": "parasite-2019.jpg",
+  "posterFrom": "letterboxd",
+  "slug": "parasite-2019"
  },
  {
   "title": "Sinners",
@@ -663,7 +725,11 @@
   "liked": false,
   "rewatch": false,
   "kind": "film",
-  "key": "sinners|2025|"
+  "key": "sinners|2025|",
+  "uri": "https://boxd.it/KQMM",
+  "poster": "sinners-2025.jpg",
+  "posterFrom": "letterboxd",
+  "slug": "sinners-2025"
  },
  {
   "title": "The Odyssey",
@@ -673,6 +739,10 @@
   "liked": true,
   "rewatch": false,
   "kind": "film",
-  "key": "the odyssey|2026|"
+  "key": "the odyssey|2026|",
+  "uri": "https://boxd.it/QFQU",
+  "poster": "the-odyssey-2026.jpg",
+  "posterFrom": "letterboxd",
+  "slug": "the-odyssey-2026"
  }
 ]
