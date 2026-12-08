@@ -868,9 +868,21 @@ html, body { overflow-x: clip; }
 .watched-head { margin-bottom: 0.5rem; }
 
 .films { padding-bottom: 4rem; }
-.films-head h1 { margin: 0 0 0.75rem; font-size: clamp(2rem, 1.5rem + 2.5vw, 2.75rem); text-wrap: balance; }
-.films-lede { margin: 0 0 3rem; color: var(--muted); font-size: 1.0625rem; max-width: var(--measure); }
-.films-lede strong { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+.films-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1.75rem 3rem;
+  margin-bottom: 3.5rem;
+}
+.films-head h1 { margin: 0 0 0.5rem; font-size: clamp(2rem, 1.5rem + 2.5vw, 2.75rem); text-wrap: balance; }
+.films-lede { margin: 0; color: var(--muted); font-size: 1.0625rem; }
+/* the three numbers sit beside the title on wide screens and under it on narrow ones */
+.films-stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.films-stats dt { color: var(--muted); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; }
+.films-stats dd { margin: 0.15rem 0 0; }
+.stat-num {
+  display: inline-block; font-size: clamp(2.25rem, 1.8rem + 1.6vw, 3rem); font-weight: 700; line-height: 1;
+  letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+}
+@media (max-width: 48rem) { .films-head { grid-template-columns: minmax(0, 1fr); } }
 .films h2 { margin: 0 0 1.25rem; font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.75rem); font-weight: 650; letter-spacing: -0.01em; }
 .films .year { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
 .films .stars { color: var(--muted); letter-spacing: 0.02em; }
@@ -910,7 +922,7 @@ html, body { overflow-x: clip; }
 .review-meta { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.875rem; }
 .review-body p, .review-body blockquote { margin: 0 0 0.75rem; }
 .review-body > :last-child, .review-body details > :last-child { margin-bottom: 0; }
-.review-body blockquote { padding-left: 1rem; border-left: 2px solid var(--rule); color: var(--muted); }
+.review-body blockquote { padding-inline-start: 1rem; border-inline-start: 2px solid var(--rule); color: var(--muted); }
 .review-body details summary { display: inline-block; padding-block: 0.4rem; cursor: pointer; font-weight: 600; font-size: 0.9375rem; }
 .review-body details[open] > summary { margin-bottom: 0.5rem; }
 .review-pause .i-play, .review-pause[aria-pressed="true"] .i-pause { display: none; }
@@ -927,7 +939,9 @@ html, body { overflow-x: clip; }
 .diary-pages .carousel-btn:disabled { opacity: 0.35; cursor: default; }
 .diary-pages .carousel-btn:disabled:hover { background: var(--surface); }
 .review-slider .carousel-controls { flex-wrap: wrap; row-gap: 0.75rem; }
-.review-slider .carousel-arrows { margin-left: auto; }
+.review-slider .carousel-arrows { margin-inline-start: auto; }
+/* previous and next arrows point the other way in a right-to-left page (not the pause and play icons) */
+[dir="rtl"] .carousel-btn:is([data-prev], [data-next], [data-page]) svg { transform: scaleX(-1); }
 .review-slider .carousel-dots { flex-wrap: wrap; }
 
 .films-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem 1.5rem; margin-bottom: 0.75rem; }

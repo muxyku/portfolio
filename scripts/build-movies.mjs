@@ -17,7 +17,7 @@ const favs = existsSync(favFile) ? JSON.parse(readFileSync(favFile, 'utf8')) : [
 const year = new Date().getUTCFullYear();
 // a favourite whose own poster failed to download can use the poster from the diary
 for (const f of favs) if (!f.poster) f.poster = list.find((e) => e.poster && filmOf(e) === filmOf(f))?.poster || null;
-const PAGE = 24; // diary entries a page: fills rows of 2, 3, 4, 6 and 8
+const PAGE = 24; // about this many diary entries a page; the script rounds it to whole rows
 
 // ---------- posters ------------------------------------------------------------------------------
 const imgDir = join(root, 'img', 'films');
@@ -136,7 +136,6 @@ const films = new Set(list.map(filmOf)).size;
 const thisYear = new Set(list.filter((e) => e.watched?.startsWith(String(year))).map(filmOf)).size;
 const tmdb = list.some((e) => e.posterFrom === 'tmdb');
 const title = 'Every film I’ve watched so far';
-const shown = Math.min(PAGE, list.length);
 
 const page = `${head({ up: '../', title: `${title} · Max Liu`, description: 'Films Max Liu has logged on Letterboxd, with his reviews.', ogTitle: `${title} · Max Liu`, ogDescription: 'Films logged on Letterboxd, with reviews.', type: 'website', noindex: true })}
 ${header('../')}
@@ -144,8 +143,14 @@ ${header('../')}
     <section class="wide films" aria-labelledby="films-title">
       <p class="crumb"><a href="../index.html">← Home</a></p>
       <header class="films-head">
-        <h1 id="films-title">${title}</h1>
-        <p class="films-lede"><strong>${count(films, 'film', 'films')}</strong> and <strong>${count(reviewed.length, 'review', 'reviews')}</strong> logged on Letterboxd. <strong>${thisYear}</strong> watched in ${year}.</p>
+        <div>
+          <h1 id="films-title">${title}</h1>
+          <p class="films-lede">Logged on Letterboxd.</p>
+        </div>
+        <dl class="films-stats">
+${[[films, films === 1 ? 'Film' : 'Films'], [reviewed.length, reviewed.length === 1 ? 'Review' : 'Reviews'], [thisYear, `Watched in ${year}`]]
+  .map(([v, label]) => `          <div><dt>${label}</dt><dd><span class="sr-only">${v}</span><span class="stat-num" aria-hidden="true" data-to="${v}" style="min-width:${String(v).length}ch">${v}</span></dd></div>`).join('\n')}
+        </dl>
       </header>
 ${favourites}
       <section class="films-diary" aria-labelledby="diary-title">
@@ -184,7 +189,13 @@ ${reviews}${tmdb ? `
     // diary: filter, search, sort and pages
     (function () {
       var tools = document.querySelector('.films-tools'); if (!tools) return;
-      var PAGE = ${PAGE};
+      var TARGET = ${PAGE}, PAGE = TARGET, cols = 0;
+      // a page holds whole rows, so it never ends on a part row: about TARGET entries
+      function pageSize() {
+        var grid = [].slice.call(document.querySelectorAll('.diary .film-grid')).filter(function (g) { return g.offsetParent; })[0];
+        if (grid) cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+        return cols ? cols * Math.max(2, Math.round(TARGET / cols)) : TARGET;
+      }
       var groups = [].slice.call(document.querySelectorAll('.diary-year'));
       var flat = document.querySelector('.film-grid--flat');
       var count = document.querySelector('.films-diary .filter-count');
@@ -216,6 +227,7 @@ ${reviews}${tmdb ? `
           order.forEach(function (li) { flat.appendChild(li); });
         }
         var hits = order.filter(match);
+        PAGE = pageSize();
         var pages = Math.max(1, Math.ceil(hits.length / PAGE));
         state.page = Math.min(state.page, pages - 1);
         var from = state.page * PAGE, to = from + PAGE;
@@ -245,6 +257,14 @@ ${reviews}${tmdb ? `
         apply();
       });
       tools.querySelector('.films-search').addEventListener('input', function (e) { state.q = e.target.value.trim().toLowerCase(); state.page = 0; apply(); });
+      var resized = null;
+      window.addEventListener('resize', function () {
+        clearTimeout(resized);
+        resized = setTimeout(function () {
+          var first = state.page * PAGE, before = PAGE;
+          if (pageSize() !== before) { state.page = Math.floor(first / pageSize()); apply(); }
+        }, 150);
+      });
       tools.querySelector('.films-sort').addEventListener('change', function (e) { state.sort = e.target.value; state.page = 0; apply(); });
       pager.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b || b.disabled) return;
@@ -254,6 +274,24 @@ ${reviews}${tmdb ? `
         document.getElementById('diary-title').scrollIntoView({ block: 'start' });
       });
       apply();
+    })();
+
+    // stats count up from 0 when the page opens. The real number is in the page for screen
+    // readers and for visitors without scripts; reduced motion shows it at once.
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var nums = [].slice.call(document.querySelectorAll('.stat-num'));
+      var start = null, D = 1200;
+      nums.forEach(function (n) { n.textContent = '0'; });
+      function step(t) {
+        if (start === null) start = t;
+        var k = Math.min(1, (t - start) / D), e = 1 - Math.pow(1 - k, 3);
+        nums.forEach(function (n) { n.textContent = String(Math.round(Number(n.dataset.to) * e)); });
+        if (k < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      // a background tab pauses animation frames: make sure the real numbers always end up shown
+      setTimeout(function () { nums.forEach(function (n) { n.textContent = n.dataset.to; }); }, D + 300);
     })();
 
     // reviews: a slider that moves on its own every 7 seconds. It stops while the pointer or
@@ -268,7 +306,7 @@ ${reviews}${tmdb ? `
       var prev = root.querySelector('[data-prev]'), next = root.querySelector('[data-next]');
       var pause = root.querySelector('.review-pause');
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var paused = reduce, hover = false, focus = false, page = 0, per = 1, pages = 1, timer = null, settle = null;
+      var paused = reduce, hover = false, focus = false, page = 0, per = 1, pages = 1, timer = null, settle = null, busy = 0;
       root.classList.add('is-enhanced');
       function measure() {
         per = Math.max(1, Math.round(view.clientWidth / slides[0].getBoundingClientRect().width));
@@ -287,6 +325,7 @@ ${reviews}${tmdb ? `
       function go(p, user) {
         page = (p + pages) % pages;
         var s = slides[Math.min(page * per, slides.length - 1)];
+        busy = Date.now() + 1000; // our own scroll: the swipe check below leaves it alone
         view.scrollTo({ left: s.offsetLeft - slides[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
         [].forEach.call(dotsBox.children, function (d, i) { if (i === page) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
         if (user) restart();
@@ -306,14 +345,17 @@ ${reviews}${tmdb ? `
       next.addEventListener('click', function () { go(page + 1, true); });
       pause.addEventListener('click', function () { setPaused(!paused); });
       view.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowLeft') { e.preventDefault(); go(page - 1, true); }
-        if (e.key === 'ArrowRight') { e.preventDefault(); go(page + 1, true); }
+        // in a right-to-left page the next reviews are to the left
+        var back = getComputedStyle(view).direction === 'rtl' ? 'ArrowRight' : 'ArrowLeft';
+        if (e.key === back) { e.preventDefault(); go(page - 1, true); }
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); go(page + 1, true); }
       });
       // a swipe moves the slider by hand: keep the dots in step with it
       view.addEventListener('scroll', function () {
         clearTimeout(settle);
+        if (Date.now() < busy) return;
         settle = setTimeout(function () {
-          var i = Math.round(view.scrollLeft / (slides[0].getBoundingClientRect().width || 1) / per);
+          var i = Math.round(Math.abs(view.scrollLeft) / (slides[0].getBoundingClientRect().width || 1) / per);
           if (i !== page) { page = i; go(i, true); }
         }, 120);
       });
