@@ -605,38 +605,65 @@ body { background: transparent; }
   }
 }
 
-/* ---------- grainy grey haze at the top of the All Projects and movie pages ---------- */
-/* the page stays plain. at the top of the page (it scrolls away with the page), soft grey shapes (radial gradients, no blur filter) drift
-   slowly, and grain shows only inside them: the grain layer has the same shapes as its mask.
-   both layers move with the same transform animation, so the browser moves ready layers and
-   never repaints. the grain is a small svg noise tile that is drawn once */
+/* ---------- grainy grey balls at the top of the All Projects and movie pages ---------- */
+/* the page stays plain. at the top of the page (they scroll away with it) a few soft round balls
+   of darker and lighter grey drift slowly, and grain shows only inside them: the grain layer uses
+   the ball shapes as its mask. both layers move with the same transform animation, so the browser
+   moves ready layers and never repaints. the layers are as wide as the page, and each ball fades
+   out further from the side edges than the layers move, so no edge ever shows */
 .has-backdrop::before, .has-backdrop::after {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
-  left: 0; right: 0; top: -25vh; height: 95vh;
-  --haze:
-    radial-gradient(55% 45% at 22% 30%, #000 0%, rgb(0 0 0 / 0.55) 45%, transparent 72%),
-    radial-gradient(40% 38% at 68% 42%, rgb(0 0 0 / 0.8) 0%, rgb(0 0 0 / 0.35) 50%, transparent 75%),
-    radial-gradient(70% 30% at 50% 18%, rgb(0 0 0 / 0.6) 0%, transparent 70%);
+  left: 0; right: 0; top: -30vh; height: 110vh;
+  /* ball sizes and places. each ball ends at least 5vw from the side edges */
+  --r1: 15vw; --p1: 27% 42%;
+  --r2: 19vw; --p2: 52% 38%;
+  --r3: 12vw; --p3: 74% 52%;
+  --r4: 10vw; --p4: 42% 60%;
   will-change: transform;
-  animation: backdrop-drift 40s ease-in-out infinite alternate;
+  animation: backdrop-drift 36s ease-in-out infinite alternate;
 }
-/* the grey: the haze shapes, painted in a light grey */
+/* phones: fewer, bigger, overlapping balls, so they read as haze and not as spots */
+@media (max-width: 40rem) {
+  .has-backdrop::before, .has-backdrop::after {
+    --r1: 26vw; --p1: 31% 44%;
+    --r2: 28vw; --p2: 58% 38%;
+    --r3: 20vw; --p3: 72% 50%;
+    --r4: 18vw; --p4: 45% 54%;
+  }
+}
+/* the balls, each a different grey. the grey is the ink colour, so in dark mode they glow light */
 .has-backdrop::before {
-  background: color-mix(in srgb, var(--ink) 11%, transparent);
-  -webkit-mask-image: var(--haze); mask-image: var(--haze);
+  --b1: color-mix(in srgb, var(--ink) 22%, transparent);
+  --b2: color-mix(in srgb, var(--ink) 8%, transparent);
+  --b3: color-mix(in srgb, var(--ink) 16%, transparent);
+  --b4: color-mix(in srgb, var(--ink) 11%, transparent);
+  background:
+    radial-gradient(circle var(--r1) at var(--p1), var(--b1), transparent),
+    radial-gradient(circle var(--r2) at var(--p2), var(--b2), transparent),
+    radial-gradient(circle var(--r3) at var(--p3), var(--b3), transparent),
+    radial-gradient(circle var(--r4) at var(--p4), var(--b4), transparent);
 }
-/* the grain, cut to the same shapes */
+/* the grain, cut to the same balls */
 .has-backdrop::after {
   background: url("img/grain.svg") 0 0 / 160px 160px;
-  -webkit-mask-image: var(--haze); mask-image: var(--haze);
-  opacity: 0.22;
+  -webkit-mask-image:
+    radial-gradient(circle var(--r1) at var(--p1), #000, transparent),
+    radial-gradient(circle var(--r2) at var(--p2), rgb(0 0 0 / 0.5), transparent),
+    radial-gradient(circle var(--r3) at var(--p3), rgb(0 0 0 / 0.8), transparent),
+    radial-gradient(circle var(--r4) at var(--p4), rgb(0 0 0 / 0.6), transparent);
+  mask-image:
+    radial-gradient(circle var(--r1) at var(--p1), #000, transparent),
+    radial-gradient(circle var(--r2) at var(--p2), rgb(0 0 0 / 0.5), transparent),
+    radial-gradient(circle var(--r3) at var(--p3), rgb(0 0 0 / 0.8), transparent),
+    radial-gradient(circle var(--r4) at var(--p4), rgb(0 0 0 / 0.6), transparent);
+  opacity: 0.3;
 }
-:root[data-theme="dark"] .has-backdrop::before { background: color-mix(in srgb, var(--ink) 9%, transparent); }
-:root[data-theme="dark"] .has-backdrop::after { opacity: 0.2; filter: invert(1); }
+:root[data-theme="dark"] .has-backdrop::before { opacity: 0.7; }
+:root[data-theme="dark"] .has-backdrop::after { opacity: 0.22; filter: invert(1); }
 @keyframes backdrop-drift {
-  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50% { transform: translate3d(5%, 3vh, 0) rotate(1.5deg); }
-  100% { transform: translate3d(-4%, 1vh, 0) rotate(-1deg); }
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(4vw, 3vh, 0); }
+  100% { transform: translate3d(-3vw, 5vh, 0); }
 }
 @media (prefers-reduced-motion: reduce) { .has-backdrop::before, .has-backdrop::after { animation: none; } }
 :root[data-motion="paused"] .has-backdrop::before, :root[data-motion="paused"] .has-backdrop::after { animation: none; }
