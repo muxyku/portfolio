@@ -138,7 +138,7 @@ const tmdb = list.some((e) => e.posterFrom === 'tmdb');
 const title = 'Every film I’ve watched so far';
 
 const page = `${head({ up: '../', title: `${title} · Max Liu`, description: 'Films Max Liu has logged on Letterboxd, with his reviews.', ogTitle: `${title} · Max Liu`, ogDescription: 'Films logged on Letterboxd, with reviews.', type: 'website', noindex: true })}
-${header('../', '', { backdrop: true })}
+${header('../')}
   <main id="main">
     <section class="wide films" aria-labelledby="films-title">
       <p class="crumb"><a href="../index.html">← Home</a></p>

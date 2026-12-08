@@ -220,7 +220,7 @@ writeFileSync(join(root, 'index.html'), home);
 const chips = [['all', 'All'], ...Object.entries(CATEGORIES).filter(([k]) => projects.some((p) => p.categories.includes(k)))]
   .map(([k, label]) => `          <button class="chip" type="button" data-filter="${k}" aria-pressed="${k === 'all'}">${esc(label)}</button>`).join('\n');
 const all = `${head({ up: '../', title: 'All Projects · Max Liu', description: 'Every project by Max Liu, with how each one was built.', ogTitle: 'All Projects · Max Liu', ogDescription: 'Every project by Max Liu, with how each one was built.', type: 'website' })}
-${header('../', 'projects', { backdrop: true })}
+${header('../', 'projects')}
   <main id="main">
     <section class="wide all-projects" aria-labelledby="all-title">
       <p class="crumb"><a href="../index.html">← Home</a></p>

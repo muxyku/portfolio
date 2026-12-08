@@ -11,7 +11,7 @@ export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 export const assetHash = createHash('sha1')
   .update(['styles.css', 'theme.js', 'motion.js', 'carousel.js', 'contour.js'].map((f) => (existsSync(join(root, f)) ? read(f) : '')).join(''))
   .digest('hex').slice(0, 7);
-const THEME_BOOT = `<script>(function(){var t=null;try{t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark'){localStorage.setItem('theme',t)}else{t=localStorage.getItem('theme')}}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;try{if(localStorage.getItem('motion')==='paused')document.documentElement.dataset.motion='paused'}catch(e){}})()</script>`;
+const THEME_BOOT = `<script>(function(){var t=null;try{t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark'){localStorage.setItem('theme',t)}else{t=localStorage.getItem('theme')}}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.theme=t})()</script>`;
 
 export function head({ up, title, description, ogTitle, ogDescription, type = 'article', noindex = false }) {
   return `<!doctype html>
@@ -34,10 +34,9 @@ export function head({ up, title, description, ogTitle, ogDescription, type = 'a
 </head>`;
 }
 // On every page but the home page, Projects opens the All Projects page. `current` names the page
-// the header sits on, so that page's own link gets aria-current. `backdrop` gives the page the faint
-// moving grain behind its content (styles.css, .has-backdrop).
-export function header(up, current = '', { backdrop = false } = {}) {
-  return `<body${backdrop ? ' class="has-backdrop"' : ''}>
+// the header sits on, so that page's own link gets aria-current.
+export function header(up, current = '') {
+  return `<body>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header wide">
