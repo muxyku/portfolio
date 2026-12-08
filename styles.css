@@ -89,7 +89,11 @@ a {
   padding-block: 0.9rem;
 }
 .site-header .name { margin: 0; font-size: 1.5rem; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; }
-.site-header .name a { text-decoration: none; display: inline-block; padding-block: 0.6rem; }
+.site-header .name a { text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; padding-block: 0.6rem; }
+/* small avatar beside the name on every page but the home page (the home page has the big one) */
+.name-avatar { height: 2.25rem; width: auto; }
+/* less padding around the link when the avatar is there, so the header keeps its height */
+.site-header .name a:has(.name-avatar) { padding-block: 0.35rem; }
 .header-end { display: flex; align-items: center; gap: 0.75rem; }
 .site-header ul {
   display: flex;
@@ -361,6 +365,7 @@ pre code { background: none; padding: 0; font-size: inherit; }
   .site-header nav ul { justify-content: space-between; gap: 0.5rem; }
   .site-header nav a { padding-block: 0.7rem; font-size: 0.9375rem; }
   .site-header .name { font-size: 1.25rem; }
+  .name-avatar { height: 2rem; }
 }
 
 /* expertise: cards with an icon, a line on what i do with it, and the tech */
@@ -604,6 +609,35 @@ body { background: transparent; }
     mask-composite: intersect;
   }
 }
+
+/* ---------- faint moving grain behind the All Projects and movie pages ---------- */
+/* two fixed layers behind the content. the shading is soft radial gradients (no blur filter) that
+   drift slowly; only transform is animated, so the browser moves a ready layer and never repaints.
+   the grain is a small svg noise tile that the browser draws once and does not move */
+.has-backdrop::before, .has-backdrop::after { content: ""; position: fixed; pointer-events: none; }
+.has-backdrop::before {
+  inset: -20%; z-index: -2;
+  background:
+    radial-gradient(42% 48% at 12% 18%, color-mix(in srgb, var(--ink) 9%, transparent), transparent 70%),
+    radial-gradient(38% 42% at 88% 82%, color-mix(in srgb, var(--ink) 7%, transparent), transparent 70%),
+    radial-gradient(30% 34% at 70% 30%, color-mix(in srgb, var(--surface) 60%, transparent), transparent 70%);
+  will-change: transform;
+  animation: backdrop-drift 48s ease-in-out infinite alternate;
+}
+.has-backdrop::after {
+  inset: 0; z-index: -1;
+  background: url("img/grain.svg") 0 0 / 160px 160px;
+  opacity: 0.06;
+}
+:root[data-theme="dark"] .has-backdrop::after { opacity: 0.09; filter: invert(1); }
+@keyframes backdrop-drift {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(4%, 3%, 0) rotate(2deg); }
+  100% { transform: translate3d(-3%, 5%, 0) rotate(-1.5deg); }
+}
+@media (prefers-reduced-motion: reduce) { .has-backdrop::before { animation: none; } }
+:root[data-motion="paused"] .has-backdrop::before { animation: none; }
+@media print { .has-backdrop::before, .has-backdrop::after { display: none; } }
 
 /* safety net: nothing should ever make the page scroll sideways. `clip` (unlike `hidden`)
    doesn't create a scroll container, so the sticky panel on article pages keeps working */

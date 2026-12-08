@@ -60,6 +60,9 @@
         if (!img.dataset.moving) img.dataset.moving = img.getAttribute('src');
         img.setAttribute('src', paused ? p.querySelector('source[media*="reduced-motion"]').getAttribute('srcset') : img.dataset.moving);
       });
+      // the grain backdrop (styles.css, .has-backdrop) stops too
+      if (paused) document.documentElement.dataset.motion = 'paused';
+      else delete document.documentElement.dataset.motion;
       toggle.innerHTML = paused ? PLAY : PAUSE;
       toggle.setAttribute('aria-label', paused ? 'Play animations' : 'Pause animations');
     };
