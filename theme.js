@@ -101,7 +101,7 @@
       timer = setTimeout(function () {
         section.classList.remove('is-arriving');
         section.querySelectorAll('.arrive-item').forEach(function (el) { el.classList.remove('arrive-item'); });
-      }, 1400);
+      }, 2100);
     };
     // start when the section has reached its scroll position (or the page can scroll no further)
     // and the page has stopped moving. this does not depend on scroll events, which a smooth

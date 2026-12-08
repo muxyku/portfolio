@@ -154,7 +154,10 @@ ${[[films, films === 1 ? 'Film' : 'Films'], [reviewed.length, reviewed.length ==
       </header>
 ${favourites}
       <section class="films-diary" aria-labelledby="diary-title">
-        <h2 id="diary-title">Diary</h2>
+        <div class="diary-head">
+          <h2 id="diary-title">Diary</h2>
+          <p class="filter-count" aria-live="polite">${count(list.length, 'entry', 'entries')}</p>
+        </div>
         <div class="films-tools" hidden>
           <div class="chips" role="group" aria-label="Show">
             <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
@@ -162,8 +165,8 @@ ${favourites}
             <button class="chip" type="button" data-filter="reviewed" aria-pressed="false">Reviewed</button>
           </div>
           <div class="films-fields">
-            <label>Search titles <input type="search" class="films-search" autocomplete="off" spellcheck="false"></label>
-            <label>Sort <select class="films-sort">
+            <label class="films-find"><span class="sr-only">Search titles</span><svg class="find-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" class="films-search" placeholder="Search titles" autocomplete="off" spellcheck="false"></label>
+            <label><span class="sr-only">Sort</span><select class="films-sort">
               <option value="new">Newest first</option>
               <option value="old">Oldest first</option>
               <option value="rating">Highest rated</option>
@@ -174,7 +177,6 @@ ${favourites}
           <p></p>
           <button class="chip" type="button">Show all films</button>
         </div>
-        <p class="filter-count" aria-live="polite">${count(list.length, 'entry', 'entries')}</p>
         <div class="diary">
 ${diary || '        <p>No films yet.</p>'}
           <ul class="film-grid film-grid--flat" hidden></ul>

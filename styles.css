@@ -754,7 +754,12 @@ html, body { overflow-x: clip; }
 .films-head h1 { margin: 0 0 0.5rem; font-size: clamp(2rem, 1.5rem + 2.5vw, 2.75rem); text-wrap: balance; }
 .films-lede { margin: 0; color: var(--muted); font-size: 1.0625rem; }
 /* the three numbers sit beside the title on wide screens and under it on narrow ones */
-.films-stats { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 0; }
+.films-stats { display: flex; flex-wrap: wrap; row-gap: 0.75rem; margin: 0; }
+/* thin lines between the numbers */
+.films-stats > div { padding-inline: clamp(0.75rem, 4vw, 1.75rem); }
+.films-stats > div:first-child { padding-inline-start: 0; }
+.films-stats > div:last-child { padding-inline-end: 0; }
+.films-stats > div + div { border-inline-start: 1px solid var(--rule); }
 .films-stats dt { color: var(--muted); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; }
 .films-stats dd { margin: 0.15rem 0 0; }
 .stat-num {
@@ -823,11 +828,26 @@ html, body { overflow-x: clip; }
 [dir="rtl"] .carousel-btn:is([data-prev], [data-next], [data-page]) svg { transform: scaleX(-1); }
 .review-slider .carousel-dots { flex-wrap: wrap; }
 
-.films-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem 1.5rem; margin-bottom: 0.75rem; }
+/* the entry count labels the list, so it sits beside the Diary heading */
+.diary-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; margin-bottom: 1.25rem; }
+.films .diary-head h2 { margin: 0; }
+.diary-head .filter-count { margin: 0; }
+/* one toolbar row: filters on the left, search and sort on the right */
+.films-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin-bottom: 1.5rem; }
 .films-tools[hidden] { display: none; }
 .films-tools .chips { margin: 0; }
-.films-fields { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; }
-.films-fields label { display: flex; flex-direction: column; gap: 0.25rem; color: var(--muted); font-size: 0.8125rem; font-weight: 600; }
+.films-fields { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.films-fields label { display: flex; }
+.films-find { position: relative; align-items: center; }
+.find-icon { position: absolute; inset-inline-start: 0.75rem; color: var(--muted); pointer-events: none; }
+.films-fields .films-search { padding-inline-start: 2.25rem; }
+.films-search::placeholder { color: var(--muted); opacity: 1; }
+/* phones: search and sort share the second row, and the search box takes the free width */
+@media (max-width: 40rem) {
+  .films-fields { flex: 1 1 100%; flex-wrap: nowrap; }
+  .films-find { flex: 1 1 auto; min-width: 0; }
+  .films-fields .films-search { width: 100%; }
+}
 .films-fields input, .films-fields select {
   min-height: 2.75rem; padding: 0 0.75rem; border: 1px solid color-mix(in srgb, var(--ink) 55%, var(--surface)); border-radius: 8px;
   background: var(--surface); color: var(--ink); font: inherit; font-size: 1rem; font-weight: 400;
@@ -852,25 +872,35 @@ html, body { overflow-x: clip; }
 
 /* ---------- nav: current page, and the arrival animation of a section ---------- */
 .site-header nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+/* the section gets a soft panel behind it that fades in, holds and fades out, and its blocks
+   rise a little and settle. the blocks never change opacity and start from their own place,
+   so nothing blinks or jumps */
+.section { position: relative; isolation: isolate; }
+.section::before {
+  content: ""; position: absolute; z-index: -1; inset: -1.25rem -0.75rem; border-radius: 16px;
+  background: color-mix(in srgb, var(--ink) 2.5%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent);
+  opacity: 0; pointer-events: none;
+}
+.section.is-arriving::before { animation: arrive-glow 2s ease-in-out both; }
+@keyframes arrive-glow {
+  0% { opacity: 0; }
+  20%, 65% { opacity: 1; }
+  100% { opacity: 0; }
+}
 .is-arriving .arrive-item {
-  animation: arrive-pop 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--arrive-i, 0) * 60ms);
+  animation: arrive-pop 0.7s cubic-bezier(0.33, 1, 0.68, 1);
+  animation-delay: calc(var(--arrive-i, 0) * 50ms);
 }
-/* the block dips, rises a little past its place and settles */
 @keyframes arrive-pop {
-  0% { opacity: 0.2; transform: translateY(18px) scale(0.96); }
-  55% { opacity: 1; transform: translateY(-3px) scale(1.015); }
-  100% { opacity: 1; transform: none; }
+  0% { transform: none; }
+  40% { transform: translateY(-6px) scale(1.015); }
+  100% { transform: none; }
 }
-/* reduced motion: no movement, the blocks fade back in */
+/* reduced motion: no movement, only the panel behind the section */
 @media (prefers-reduced-motion: reduce) {
-  .is-arriving .arrive-item { animation-name: arrive-fade; }
+  .is-arriving .arrive-item { animation: none; }
 }
-@keyframes arrive-fade {
-  0% { opacity: 0.3; }
-  100% { opacity: 1; }
-}
-
 
 /* ---------- expertise: on hover a card lifts, and its pills get logos and brand colours ---------- */
 /* logos and colours come from scripts/tech-logos.mjs. a pill with no logo uses the ink colour */
