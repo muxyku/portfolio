@@ -41,7 +41,7 @@ export function header(up, current = '', { backdrop = false } = {}) {
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header wide">
-    <p class="name"><a href="${up}index.html"><img class="name-avatar" src="${up}img/avatar-nav.webp" width="79" height="72" alt="" decoding="async">Max Liu</a></p>
+    <p class="name"><a href="${up}index.html">Max Liu</a></p>
     <div class="header-end">
       <nav aria-label="Sections">
         <ul>
