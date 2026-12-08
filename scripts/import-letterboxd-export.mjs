@@ -1,12 +1,13 @@
 // Adds my full Letterboxd history to the film list behind movies/index.html.
 // Get the export at letterboxd.com > Settings > Import & Export > Export your data, then unzip it.
 // usage: node scripts/import-letterboxd-export.mjs <unzipped-export-folder> <data-folder>
-// It reads diary.csv, reviews.csv, watched.csv, ratings.csv and likes/films.csv.
-// Set TMDB_KEY to find posters too (it does up to 2000 films a run, slowly).
+// It reads diary.csv, reviews.csv, watched.csv, ratings.csv, likes/films.csv and the favourite films
+// in profile.csv.
+// Posters come from the Letterboxd film pages (one a second). Set TMDB_KEY to try TMDB for any left.
 // Run it again with a newer export to pick up edits to old reviews.
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { load, save, merge, tmdbPosters, textToHtml, filmOf, keyOf } from './films-store.mjs';
+import { load, save, merge, letterboxdPosters, tmdbPosters, saveFavourites, textToHtml, filmOf, keyOf } from './films-store.mjs';
 
 const [src, dir] = process.argv.slice(2);
 if (!src || !dir) { console.error('usage: node scripts/import-letterboxd-export.mjs <unzipped-export-folder> <data-folder>'); process.exit(1); }
@@ -47,6 +48,7 @@ for (const r of csv('diary.csv')) {
   const e = {
     ...film(r), watched: r['Watched Date'] || r.Date || null, rating: Number(r.Rating) || null,
     liked: liked.has(filmOf(film(r))), rewatch: r.Rewatch === 'Yes', kind: 'film', order: Date.parse(r.Date) || null,
+    uri: r['Letterboxd URI'] || null,
   };
   entries.set(r['Letterboxd URI'] || keyOf(e), e);
 }
@@ -68,12 +70,13 @@ let undated = 0;
 for (const r of csv('watched.csv')) {
   const f = film(r);
   if (inDiary.has(filmOf(f))) continue;
-  entries.set(r['Letterboxd URI'] || filmOf(f), { ...f, watched: null, rating: ratings.get(filmOf(f)) ?? null, liked: liked.has(filmOf(f)), rewatch: false, kind: 'film' });
+  entries.set(r['Letterboxd URI'] || filmOf(f), { ...f, watched: null, rating: ratings.get(filmOf(f)) ?? null, liked: liked.has(filmOf(f)), rewatch: false, kind: 'film', uri: r['Letterboxd URI'] || null });
   undated++;
 }
 
 const { list, added, updated } = merge(load(dir), [...entries.values()].filter((e) => e.title && e.year));
-const posters = await tmdbPosters(dir, list, process.env.TMDB_KEY, 2000);
+const posters = (await letterboxdPosters(dir, list, 2000)) + (await tmdbPosters(dir, list, process.env.TMDB_KEY, 2000));
 const saved = save(dir, list);
-console.log(`export had ${entries.size} entries (${reviews} reviews, ${undated} with no date): ${added} new, ${updated} changed. ${posters} new posters. ${saved.length} entries in total.`);
-if (!process.env.TMDB_KEY) console.log('No TMDB_KEY, so films from the export have no posters yet. The daily update adds them once the secret is set.');
+const favUris = (csv('profile.csv')[0]?.['Favorite Films'] || '').split(/[\s,]+/).filter((u) => /^https?:/.test(u));
+const favs = await saveFavourites(dir, favUris);
+console.log(`export had ${entries.size} entries (${reviews} reviews, ${undated} with no date): ${added} new, ${updated} changed. ${posters} new posters. ${saved.length} entries in total. ${favs.length} favourites.`);

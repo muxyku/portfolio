@@ -1,9 +1,10 @@
 // Adds my latest Letterboxd diary entries and reviews to the film list behind movies/index.html.
 // usage: node scripts/update-films.mjs <letterboxd-username> <data-folder>
 // The RSS feed has only the 50 latest entries, so older ones come from import-letterboxd-export.mjs.
-// Set TMDB_KEY to also find posters for films that still have none.
+// It also gets posters from Letterboxd film pages for films that have none.
+// Favourite films come from the export (profile.csv), because the profile page blocks scripts. Set TMDB_KEY to try TMDB for any that are still missing.
 // The username is passed in, not stored, so it never ends up on the site.
-import { load, save, merge, savePosters, tmdbPosters, cleanHtml, decode, UA } from './films-store.mjs';
+import { load, save, merge, savePosters, letterboxdPosters, tmdbPosters, cleanHtml, decode, slugFromUrl, UA } from './films-store.mjs';
 
 const [user, dir] = process.argv.slice(2);
 if (!user || !dir) { console.error('usage: node scripts/update-films.mjs <letterboxd-username> <data-folder>'); process.exit(1); }
@@ -35,6 +36,7 @@ const incoming = xml.split('<item>').slice(1).map((it) => {
     kind: /<tmdb:tvId>/.test(it) ? 'tv' : 'film',
     tmdb: Number(tag(it, 'tmdb:movieId') || tag(it, 'tmdb:tvId')) || null,
     order: Date.parse(tag(it, 'pubDate') || '') || null,
+    slug: slugFromUrl(tag(it, 'link')),
     posterUrl,
   };
 }).filter((e) => e.title && e.watched);
@@ -43,6 +45,7 @@ if (!incoming.length) { console.error('The feed had no diary entries, the film l
 
 const { list, added, updated } = merge(load(dir), incoming);
 const fromFeed = await savePosters(dir, list);
+const fromPages = await letterboxdPosters(dir, list);
 const fromTmdb = await tmdbPosters(dir, list, process.env.TMDB_KEY);
 const saved = save(dir, list);
-console.log(`feed had ${incoming.length} entries: ${added} new, ${updated} changed. ${fromFeed + fromTmdb} new posters. ${saved.length} entries in total.`);
+console.log(`feed had ${incoming.length} entries: ${added} new, ${updated} changed. ${fromFeed + fromPages + fromTmdb} new posters. ${saved.length} entries in total.`);

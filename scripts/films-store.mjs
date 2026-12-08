@@ -124,6 +124,70 @@ export async function savePosters(dir, list) {
   return saved;
 }
 
+// ---------- Letterboxd pages ---------------------------------------------------------------------
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+export const slugFromUrl = (u) => (String(u || '').match(/\/film\/([^/?#]+)/) || [])[1] || null;
+
+// Finds the film's slug from a boxd.it short link in the export (it redirects to the film page).
+async function resolveSlug(uri) {
+  const res = await fetch(uri, { headers: UA, redirect: 'manual' }).catch(() => null);
+  return slugFromUrl(res?.headers.get('location'));
+}
+
+// The poster address and name ("Title (Year)") on a Letterboxd film page, from its page data.
+async function filmPage(slug, size = '0-230-0-345') {
+  const res = await fetch(`https://letterboxd.com/film/${slug}/`, { headers: UA }).catch(() => null);
+  if (!res?.ok) return null;
+  const html = await res.text();
+  const url = (html.match(/"image":"(https:\/\/a\.ltrbxd\.com\/resized\/film-poster\/[^"]+)"/) || [])[1];
+  const name = (html.match(/<meta property="og:title" content="([^"]+)"/) || [])[1];
+  return { poster: url ? url.replace(/-0-\d+-0-\d+-crop/, `-${size}-crop`) : null, name: name ? decode(name) : null };
+}
+const filmPoster = async (slug, size) => (await filmPage(slug, size))?.poster || null;
+
+// Gets posters from Letterboxd film pages for films that still have none, for example the
+// undated films from the export. At most `limit` pages a run, one a second.
+export async function letterboxdPosters(dir, list, limit = 40) {
+  const pdir = join(dir, 'posters');
+  mkdirSync(pdir, { recursive: true });
+  const todo = new Map();
+  for (const e of list) if (!e.poster && !todo.has(filmOf(e)) && (e.slug || e.uri)) todo.set(filmOf(e), e);
+  let saved = 0, tried = 0;
+  for (const e of todo.values()) {
+    if (tried++ >= limit) break;
+    const slug = e.slug || (await resolveSlug(e.uri));
+    if (!slug) continue;
+    const url = await filmPoster(slug);
+    const name = posterName(e);
+    if (url && (await download(url, join(pdir, name)))) {
+      for (const f of list) if (filmOf(f) === filmOf(e)) { f.poster = name; f.posterFrom = 'letterboxd'; f.slug = f.slug || slug; }
+      saved++;
+    }
+    await wait(1000);
+  }
+  return saved;
+}
+
+// Saves favourites.json and the favourite posters from the "Favorite Films" short links in the
+// export's profile.csv. An empty list removes the favourites from the page.
+export async function saveFavourites(dir, uris) {
+  const pdir = join(dir, 'posters');
+  mkdirSync(pdir, { recursive: true });
+  const films = [];
+  for (const uri of uris.slice(0, 4)) {
+    const slug = slugFromUrl(uri) || (await resolveSlug(uri));
+    if (!slug) continue;
+    const page = await filmPage(slug, '0-460-0-690');
+    const m = (page?.name || '').match(/^(.*) \((\d{4})\)$/);
+    const f = { title: m ? m[1] : page?.name || slug, year: m ? m[2] : '', slug, poster: `fav-${slug}.jpg` };
+    if (!existsSync(join(pdir, f.poster)) && !(page?.poster && (await download(page.poster, join(pdir, f.poster))))) f.poster = null;
+    films.push(f);
+    await wait(1000);
+  }
+  writeFileSync(join(dir, 'favourites.json'), JSON.stringify(films, null, 1) + '\n');
+  return films;
+}
+
 // Finds posters on TMDB for films that still have none (most of them come from the export).
 // Needs TMDB_KEY: a TMDB API key or a read access token. Does at most `limit` films a run.
 export async function tmdbPosters(dir, list, key, limit = 60) {
