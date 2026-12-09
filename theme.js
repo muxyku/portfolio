@@ -78,7 +78,7 @@
   var BLOCKS = '.section-title, .skill, .carousel .card, .see-all, .timeline-legend, .timeline > li, .contact-card';
   // every kind of block uses the same rise and the same stagger. a timeline entry carries its own
   // piece of the line (li::after), so its dot and its line move together
-  var timer = 0, peeks = [];
+  var timer = 0;
   function highlight(id) {
     var section = id && document.getElementById(id);
     if (!section || section.tagName !== 'SECTION') return;
@@ -91,36 +91,18 @@
       clearTimeout(timer);
       document.querySelectorAll('.is-arriving').forEach(function (el) { el.classList.remove('is-arriving'); });
       document.querySelectorAll('.arrive-item').forEach(function (el) { el.classList.remove('arrive-item'); });
-      peeks.forEach(clearTimeout);
-      peeks = [];
-      document.querySelectorAll('.is-peeking').forEach(function (el) { el.classList.remove('is-peeking'); });
-      var n = 0, cardAt = -1;
+      var n = 0;
       Array.prototype.forEach.call(section.querySelectorAll(BLOCKS), function (el) {
         var r = el.getBoundingClientRect();
         if (r.bottom <= 0 || r.top >= window.innerHeight || r.right <= 0 || r.left >= window.innerWidth) return;
-        // the Expertise cards all start at the same moment: they share one place in the order
-        var at;
-        if (el.classList.contains('skill')) { if (cardAt < 0) cardAt = n++; at = cardAt; }
-        else at = n++;
-        el.style.setProperty('--arrive-i', Math.min(at, 8));
+        el.style.setProperty('--arrive-i', Math.min(n++, 8));
         el.classList.add('arrive-item');
       });
       void section.offsetWidth; // restart the animation when the same link is used again
       section.classList.add('is-arriving');
-      // Expertise: the hover effect of the cards (lift, logos, brand colours) runs on all of them
-      // at the same moment as their rise. Not with reduced motion.
-      if (section.id === 'expertise' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        var first = section.querySelector('.skill.arrive-item');
-        var delay = first ? Number(first.style.getPropertyValue('--arrive-i')) * 50 : 0;
-        Array.prototype.forEach.call(section.querySelectorAll('.skill'), function (card) {
-          peeks.push(setTimeout(function () { card.classList.add('is-peeking'); }, delay));
-          peeks.push(setTimeout(function () { card.classList.remove('is-peeking'); }, delay + 1100));
-        });
-      }
       timer = setTimeout(function () {
         section.classList.remove('is-arriving');
         section.querySelectorAll('.arrive-item').forEach(function (el) { el.classList.remove('arrive-item'); });
-        section.querySelectorAll('.is-peeking').forEach(function (el) { el.classList.remove('is-peeking'); });
       }, 2100);
     };
     // start when the section has reached its scroll position (or the page can scroll no further)
