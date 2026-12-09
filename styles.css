@@ -912,21 +912,17 @@ html, body { overflow-x: clip; }
 }
 
 /* ---------- expertise: on hover a card lifts, and its pills get logos and brand colours ---------- */
-/* logos and colours come from scripts/tech-logos.mjs. a pill with no logo uses the ink colour.
-   nothing changes size on hover: a pill with a logo is a little roomier at rest, and its logo
-   sits in that room (hidden until hover). so no pill moves to another row, the card keeps its
-   height, and the hover only changes colour, opacity, translate and scale */
+/* logos and colours come from scripts/tech-logos.mjs. a pill with no logo uses the ink colour */
 .skill .tags li {
   --brand: var(--brand-light, var(--ink));
+  display: inline-flex; align-items: center;
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
-.skill .tags li:has(.tag-logo) { position: relative; padding-inline: calc(0.6rem + 0.55em); }
 :root[data-theme="dark"] .skill .tags li { --brand: var(--brand-dark, var(--ink)); }
 .tag-logo {
-  position: absolute; top: 50%; inset-inline-start: calc((0.6rem + 0.55em - 0.85em) / 2);
-  width: 0.85em; height: 0.85em; translate: 0 -50%;
+  flex: none; width: 0; height: 0.95em; margin-inline-end: 0;
   fill: var(--brand); opacity: 0;
-  transition: opacity 0.25s ease;
+  transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1), margin 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
 }
 /* translate and scale, not transform: motion.js leaves an inline transform on the card */
 .skill { position: relative; transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1), scale 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease; }
@@ -937,7 +933,7 @@ html, body { overflow-x: clip; }
     border-color: color-mix(in srgb, var(--brand) 45%, var(--rule));
     background: color-mix(in srgb, var(--brand) 10%, var(--surface));
   }
-  .skill:hover .tag-logo { opacity: 1; }
+  .skill:hover .tag-logo { width: 0.95em; margin-inline-end: 0.35em; opacity: 1; }
 }
 /* the same look as hover, set by theme.js while Expertise opens from a nav link (any pointer) */
 .skill.is-peeking { z-index: 1; translate: 0 -4px; scale: 1.02; box-shadow: 0 18px 36px -18px rgb(0 0 0 / 0.35); }
@@ -946,7 +942,7 @@ html, body { overflow-x: clip; }
   border-color: color-mix(in srgb, var(--brand) 45%, var(--rule));
   background: color-mix(in srgb, var(--brand) 10%, var(--surface));
 }
-.skill.is-peeking .tag-logo { opacity: 1; }
+.skill.is-peeking .tag-logo { width: 0.95em; margin-inline-end: 0.35em; opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .skill, .tag-logo, .skill .tags li { transition: none; }
   .skill:hover { translate: none; scale: none; }

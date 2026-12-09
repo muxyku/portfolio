@@ -94,21 +94,27 @@
       peeks.forEach(clearTimeout);
       peeks = [];
       document.querySelectorAll('.is-peeking').forEach(function (el) { el.classList.remove('is-peeking'); });
-      var n = 0;
+      var n = 0, cardAt = -1;
       Array.prototype.forEach.call(section.querySelectorAll(BLOCKS), function (el) {
         var r = el.getBoundingClientRect();
         if (r.bottom <= 0 || r.top >= window.innerHeight || r.right <= 0 || r.left >= window.innerWidth) return;
-        el.style.setProperty('--arrive-i', Math.min(n++, 8));
+        // the Expertise cards all start at the same moment: they share one place in the order
+        var at;
+        if (el.classList.contains('skill')) { if (cardAt < 0) cardAt = n++; at = cardAt; }
+        else at = n++;
+        el.style.setProperty('--arrive-i', Math.min(at, 8));
         el.classList.add('arrive-item');
       });
       void section.offsetWidth; // restart the animation when the same link is used again
       section.classList.add('is-arriving');
-      // Expertise: the hover effect of the cards (lift, logos, brand colours) runs through them
-      // one by one. Not with reduced motion.
+      // Expertise: the hover effect of the cards (lift, logos, brand colours) runs on all of them
+      // at the same moment as their rise. Not with reduced motion.
       if (section.id === 'expertise' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        Array.prototype.forEach.call(section.querySelectorAll('.skill'), function (card, i) {
-          peeks.push(setTimeout(function () { card.classList.add('is-peeking'); }, 250 + i * 220));
-          peeks.push(setTimeout(function () { card.classList.remove('is-peeking'); }, 250 + i * 220 + 900));
+        var first = section.querySelector('.skill.arrive-item');
+        var delay = first ? Number(first.style.getPropertyValue('--arrive-i')) * 50 : 0;
+        Array.prototype.forEach.call(section.querySelectorAll('.skill'), function (card) {
+          peeks.push(setTimeout(function () { card.classList.add('is-peeking'); }, delay));
+          peeks.push(setTimeout(function () { card.classList.remove('is-peeking'); }, delay + 1100));
         });
       }
       timer = setTimeout(function () {
