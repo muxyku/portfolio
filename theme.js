@@ -75,9 +75,9 @@
   // Arrival animation: when a link (from this page or another one) opens a section such as
   // #contact, the section's heading and blocks rise and settle one after another, once the
   // scroll stops. Only the blocks on screen take part.
-  var BLOCKS = '.section-title, .skill, .carousel .card, .see-all, .timeline-legend, .timeline, .contact-card';
-  // the timeline moves as one block: its line (.timeline::before) belongs to the list, so entries
-  // that moved on their own would leave their dots off the line
+  var BLOCKS = '.section-title, .skill, .carousel .card, .see-all, .timeline-legend, .timeline > li, .contact-card';
+  // every kind of block uses the same rise and the same stagger. a timeline entry carries its own
+  // piece of the line (li::after), so its dot and its line move together
   var timer = 0, peeks = [];
   function highlight(id) {
     var section = id && document.getElementById(id);
