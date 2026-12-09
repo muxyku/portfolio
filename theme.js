@@ -78,7 +78,7 @@
   var BLOCKS = '.section-title, .skill, .carousel .card, .see-all, .timeline-legend, .timeline, .contact-card';
   // the timeline moves as one block: its line (.timeline::before) belongs to the list, so entries
   // that moved on their own would leave their dots off the line
-  var timer = 0;
+  var timer = 0, peeks = [];
   function highlight(id) {
     var section = id && document.getElementById(id);
     if (!section || section.tagName !== 'SECTION') return;
@@ -91,6 +91,9 @@
       clearTimeout(timer);
       document.querySelectorAll('.is-arriving').forEach(function (el) { el.classList.remove('is-arriving'); });
       document.querySelectorAll('.arrive-item').forEach(function (el) { el.classList.remove('arrive-item'); });
+      peeks.forEach(clearTimeout);
+      peeks = [];
+      document.querySelectorAll('.is-peeking').forEach(function (el) { el.classList.remove('is-peeking'); });
       var n = 0;
       Array.prototype.forEach.call(section.querySelectorAll(BLOCKS), function (el) {
         var r = el.getBoundingClientRect();
@@ -100,9 +103,18 @@
       });
       void section.offsetWidth; // restart the animation when the same link is used again
       section.classList.add('is-arriving');
+      // Expertise: the hover effect of the cards (lift, logos, brand colours) runs through them
+      // one by one. Not with reduced motion.
+      if (section.id === 'expertise' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        Array.prototype.forEach.call(section.querySelectorAll('.skill'), function (card, i) {
+          peeks.push(setTimeout(function () { card.classList.add('is-peeking'); }, 250 + i * 220));
+          peeks.push(setTimeout(function () { card.classList.remove('is-peeking'); }, 250 + i * 220 + 900));
+        });
+      }
       timer = setTimeout(function () {
         section.classList.remove('is-arriving');
         section.querySelectorAll('.arrive-item').forEach(function (el) { el.classList.remove('arrive-item'); });
+        section.querySelectorAll('.is-peeking').forEach(function (el) { el.classList.remove('is-peeking'); });
       }, 2100);
     };
     // start when the section has reached its scroll position (or the page can scroll no further)
