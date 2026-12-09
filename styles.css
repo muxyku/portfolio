@@ -901,31 +901,10 @@ html, body { overflow-x: clip; }
   40% { transform: translateY(-6px) scale(1.015); }
   100% { transform: none; }
 }
-/* Expertise: while a card rises, its pills show their logo and brand colour for the length of that
-   rise. It uses the card's own --arrive-i, so it starts and ends with the card, one card after
-   another. This is its own animation, separate from the hover state */
-.is-arriving .skill.arrive-item .tags li {
-  animation: arrive-pill 0.7s cubic-bezier(0.33, 1, 0.68, 1);
-  animation-delay: calc(var(--arrive-i, 0) * 50ms);
-}
-.is-arriving .skill.arrive-item .tag-logo {
-  animation: arrive-logo 0.7s cubic-bezier(0.33, 1, 0.68, 1);
-  animation-delay: calc(var(--arrive-i, 0) * 50ms);
-}
-@keyframes arrive-pill {
-  0%, 100% { border-color: var(--rule); background: var(--surface); }
-  30%, 65% {
-    border-color: color-mix(in srgb, var(--brand) 45%, var(--rule));
-    background: color-mix(in srgb, var(--brand) 10%, var(--surface));
-  }
-}
-@keyframes arrive-logo {
-  0%, 100% { width: 0; margin-inline-end: 0; opacity: 0; }
-  30%, 65% { width: 0.95em; margin-inline-end: 0.35em; opacity: 1; }
-}
+
 /* reduced motion: no movement. the marker shows at full width and fades out */
 @media (prefers-reduced-motion: reduce) {
-  .is-arriving .arrive-item, .is-arriving .skill.arrive-item .tags li, .is-arriving .skill.arrive-item .tag-logo { animation: none; }
+  .is-arriving .arrive-item { animation: none; }
   .is-arriving .title-mark::before { animation-name: arrive-mark-fade; }
 }
 @keyframes arrive-mark-fade {
