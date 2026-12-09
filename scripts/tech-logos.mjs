@@ -28,6 +28,16 @@ const LOGOS = {
   'Git': 'git', 'Figma': 'figma',
 };
 
+// Brands whose logo is black or very dark would show as grey on hover. These pills use an accent
+// colour from the brand's own published colours instead:
+//   pandas  pink, pandas.pydata.org/about/citing (the logo also has navy #150458 and yellow #FFCA00)
+//   Rust    Rust Orange, Rust Foundation brand guide
+//   Java    Java Orange, Oracle Java licensing logo guidelines
+//   NumPy   the light blue of the NumPy logo (seen in a mirror of the numpy.org repository, not checked against the press kit)
+// Next.js, Express, Ollama, Actix-web and Prisma have no accent colour that we could confirm.
+// Their brand is black, white or dark slate, so they stay grey.
+const ACCENT = { 'pandas': '#e70488', 'Rust': '#d34516', 'Java': '#ed8b00', 'NumPy': '#4dabcf' };
+
 // the pill sits on --surface. light #f6f6f4, dark #131312 (styles.css :root)
 const SURFACE = { light: '#f6f6f4', dark: '#131312' };
 const lum = (h) => {
@@ -37,7 +47,7 @@ const lum = (h) => {
 const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 const mix = (a, b, p) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - p) + parseInt(b.slice(i, i + 2), 16) * p).toString(16).padStart(2, '0')).join('');
 // move the brand colour towards black (light theme) or white (dark theme) until it has 3:1
-// a black logo (Next.js, Express, Rust) uses the ink colour in dark mode, as those brands do
+// a black logo (Next.js, Express and others) uses the ink colour in dark mode, as those brands do
 const INK = { light: '#1a1a19', dark: '#ebeae6' };
 function readable(hex, theme) {
   if (theme === 'dark' && lum(hex) < 0.02) return INK.dark;
@@ -68,7 +78,7 @@ html = html.replace(/(<article class="skill"[\s\S]*?<ul class="tags"[^>]*>)([\s\
     const slug = LOGOS[text.replace(/&amp;/g, '&')];
     if (!slug) { without++; return `<li>${text}</li>`; }
     withLogo++;
-    const hex = hexOf[slug];
+    const hex = ACCENT[text.replace(/&amp;/g, '&')] || hexOf[slug];
     return `<li style="--brand-light:${readable(hex, 'light')};--brand-dark:${readable(hex, 'dark')}"><svg class="tag-logo" aria-hidden="true"><use href="img/tech-logos.svg#${slug}"/></svg>${text}</li>`;
   });
   return open + items + close;
