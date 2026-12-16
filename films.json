@@ -1,5 +1,23 @@
 [
  {
+  "id": "1633546870",
+  "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+  "year": "1964",
+  "watched": "2026-12-16",
+  "rating": 4.5,
+  "liked": true,
+  "rewatch": false,
+  "review": "<p>Gentlemen, you can’t fight in here! This is the War Room!</p>",
+  "spoiler": false,
+  "kind": "film",
+  "tmdb": 935,
+  "order": 1797433130000,
+  "slug": "dr-strangelove-or-how-i-learned-to-stop-worrying-and-love-the-bomb",
+  "key": "dr. strangelove or: how i learned to stop worrying and love the bomb|1964|2026-12-16",
+  "poster": "film-935.jpg",
+  "posterFrom": "letterboxd"
+ },
+ {
   "id": "1631822337",
   "title": "When Evil Lurks",
   "year": "2023",
